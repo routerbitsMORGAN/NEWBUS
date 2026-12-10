@@ -10,17 +10,18 @@ When the owner says **"new business dash"**, **"jewellery dash"**, **"newbus"** 
 
 ## The business
 
-**Direction changed on 10 Dec 2026.** The hero market is now **women aged 42 to 55**, not young men.
+**Direction changed again on 10 Dec 2026.** The hero market is now **American women aged 40 to 60**. One avatar only for now.
 
-- **Hero avatar:** **Claire, the Woman Coming Into Her Own** (42 to 55, centred on her late 40s). Her full profile is the first tab on the dash.
-- **Product:** a jewellery range. Everyday never-take-off pieces (hoops, chains, pendants, stacking rings) plus one investment sparkle piece, the slim silver square-cut tennis bracelet with a box clasp. The owner can get a custom version for about 7 USD (almost certainly plated with cubic zirconia); a 925 silver with moissanite version is being considered. Materials, price and supplier are **still to confirm**: ask before claiming any.
-- **Positioning:** made for women her age and shown on women her age; built for real life (waterproof, tarnish-proof, a clasp that holds); honest pricing, no fake RRP or fake discounts.
-- **One avatar only for now (owner, 10 Dec 2026).** Parked ideas, not on the dash: men buying for her as a gift, the Tradesman Done Good (men 35 to 55, hard to sell with paid ads), the Woman Who's Earned It (50 to 65, may come back).
-- **After first sales:** call customers (with recording consent) and have Claude read the transcripts to sharpen the avatar and ads.
+- **Hero avatar:** **Jennifer, the Woman Coming Into Her Own** (40 to 60, centred on 45 to 55, US suburbs). Her full profile is the first tab on the dash. Write customer-facing copy in US English.
+- **Product:** a jewelry range. Everyday never-take-off pieces (huggie hoops, chains, pendants, stacking rings) plus one investment sparkle piece, the slim silver square-cut tennis bracelet with a box clasp. The owner can get a custom version for about 7 USD (almost certainly plated with cubic zirconia); a 925 silver with moissanite version is being considered. Materials, price and supplier are **still to confirm**: ask before claiming any.
+- **Positioning:** made for women her age and shown on women her age; built for real life (waterproof, tarnish-proof, a clasp that holds); honest pricing; fast US shipping with duties included.
+- **Selling into the US from the UK:** the US ended duty-free entry for parcels under $800 on 29 Aug 2025. Shipping method (UK with duties paid, or a US 3PL) and US sales tax are still to sort.
+- **Parked ideas, not on the dash:** Claire (UK women 42 to 55), men buying for her as a gift, the Tradesman Done Good, the Woman Who's Earned It.
+- **After first sales:** call customers (with recording consent, following US state laws) and have Claude read the transcripts to sharpen the avatar and ads.
 
 ## Brand voice
 
-Not written yet. Write it for Claire with the owner; do not reuse the old men's-market voice.
+Not written yet. Write it for Jennifer with the owner; do not reuse the old men's-market voice.
 
 ## Still open (ask the owner)
 

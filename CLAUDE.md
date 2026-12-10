@@ -10,20 +10,23 @@ When the owner says **"new business dash"**, **"jewellery dash"**, **"newbus"** 
 
 ## The business
 
-- **Product (first piece):** silver square-cut tennis bracelet with a hidden box clasp. Price and stones (moissanite, lab diamond, cubic zirconia, real diamond) are **still to confirm**: ask before claiming either.
-- **Who it's for:** **men only**. Young entrepreneurs with a *London personality*: sharp, ambitious, understated, quietly confident. Digital nomads who like living a bit flash but **don't have loads of cash yet**. Mostly British expats abroad, but London-minded entrepreneurs anywhere count.
-- **Price angle:** value. "Looks premium, priced fair". Never say "cheap".
-- **Positioning:** British heritage, craftsmanship and class. Flash with taste, never tacky.
-- **Hero avatar:** **Jonathon, the Expat Founder** (21 to 27). One hero ICP first. Further avatars and subsets (Milestone Buyer, Image Builder, Creator, the Gifter) come later, one at a time.
+**Direction changed on 10 Dec 2026.** The hero market is now **women aged 42 to 55**, not young men.
+
+- **Hero avatar:** **Claire, the Woman Coming Into Her Own** (42 to 55, centred on her late 40s). Her full profile is the first tab on the dash.
+- **Product:** a jewellery range. Everyday never-take-off pieces (hoops, chains, pendants, stacking rings) plus one investment sparkle piece, the slim silver square-cut tennis bracelet with a box clasp. The owner can get a custom version for about 7 USD (almost certainly plated with cubic zirconia); a 925 silver with moissanite version is being considered. Materials, price and supplier are **still to confirm**: ask before claiming any.
+- **Positioning:** made for women her age and shown on women her age; built for real life (waterproof, tarnish-proof, a clasp that holds); honest pricing, no fake RRP or fake discounts.
+- **Second audience:** men buying it for her as a gift.
+- **Parked:** Jonathon (men 21 to 27, low order value, crowded), the Tradesman Done Good (men 35 to 55, hard to sell with paid ads), the Woman Who's Earned It (50 to 65, may come back).
+- **After first sales:** call customers (with recording consent) and have Claude read the transcripts to sharpen the avatar and ads.
 
 ## Brand voice (draft, confirm with owner)
 
-British, dry, confident and straight about price. Understated: never shout "luxury". Plain-spoken, short sentences, no hype words ("iconic", "elevated"). A light wink, never at the customer's expense. Sounds like a sharp mate from London who's good with money.
+Draft written for the old men's market; needs rewriting for Claire. Was: British, dry, confident and straight about price. Understated: never shout "luxury". Plain-spoken, short sentences, no hype words ("iconic", "elevated"). A light wink, never at the customer's expense. Sounds like a sharp mate from London who's good with money.
 Sample lines: "Looks like a grand. Doesn't cost one." / "London taste. Nomad budget." / "Dress for where you're going." / "Flash with taste."
 
 ## Still open (ask the owner)
 
-Brand name; price and stones; founder-led (owner on camera) or faceless; brand face and look; whether more avatars/subsets are wanted.
+Brand name; materials, price and supplier; founder-led (owner on camera) or faceless; brand face and look; whether more avatars/subsets are wanted.
 
 ## How the site works
 

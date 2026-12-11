@@ -32,7 +32,7 @@ The owner works on this business daily. Each evening, add a new section to the *
 
 ## Brand voice
 
-Not written yet. Write it for Jennifer with the owner; do not reuse the old men's-market voice.
+Not written yet. Build it from studying US plus-size brands (mostly clothing, lingerie, swimwear, shoes: how they speak to her, words used and avoided) plus real customer comments. Write it with the owner; do not reuse the old men's-market voice.
 
 ## Still open (ask the owner)
 

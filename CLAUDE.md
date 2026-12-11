@@ -30,11 +30,11 @@ Not written yet. Write it for Jennifer with the owner; do not reuse the old men'
 
 ## Still open (ask the owner)
 
-Brand name; materials, price and supplier; founder-led (owner on camera) or faceless; brand face and look; whether to add more avatars later (one only for now).
+Brand name; materials, price and supplier; founder-led (owner on camera) or faceless; brand face and look; whether to add more avatars later (sticking with these four sub-avatars for now).
 
 ## How the site works
 
-- Static site: `public/index.html` holds the whole page (data inline). `wrangler.jsonc` points Cloudflare at `./public`. There is **no build step**.
+- Static site: `public/index.html` holds the whole page (data inline in `const A=[...]`). Layout (11 Dec 2026): one **Avatars** tab showing every avatar as a card (photo, 5 bullets from the `who1`, `worry`, `want`, `sell`, `hook` fields, and a Read more that opens the full profile in place), plus Market, Research and Setup checklist tabs (objects with a `tab` field). Page sections are collapsible. `wrangler.jsonc` points Cloudflare at `./public`. There is **no build step**.
 - Hosted on Cloudflare Workers, project **`newbus`**, connected to this repo, production branch **`main`**. **Build command must stay empty**; deploy command is `npx wrangler deploy`.
 - **Pushing to `main` deploys automatically in about a minute.** To change the site: edit `public/index.html`, push to `main`, then check in an Incognito window (browsers cache).
 - The site is **public** (no login). Do not put private numbers, supplier costs or secrets in it. Offer Cloudflare Access if the content gets sensitive.

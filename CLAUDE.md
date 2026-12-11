@@ -10,6 +10,8 @@ When the owner says **"new business dash"**, **"jewellery dash"**, **"newbus"** 
 
 ## The business
 
+**Niche decided 11 Dec 2026: plus-size jewelry** (rings and bracelets in extended sizes that flatter real hands) for American women 40 to 60. Keep the dash focused on this; remove anything not relevant.
+
 **Direction changed again on 10 Dec 2026.** The hero market is now **American women aged 40 to 60**. One hero avatar, plus four sub-avatars (Michelle, Lisa, Debbie, Megan), all under a possible 'love your hands' brand.
 
 - **Hero avatar:** **Jennifer, the Woman Coming Into Her Own** (40 to 60, centred on 45 to 55, US suburbs). Her full profile is the first tab on the dash. Write customer-facing copy in US English.

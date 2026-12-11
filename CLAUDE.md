@@ -10,7 +10,7 @@ When the owner says **"new business dash"**, **"jewellery dash"**, **"newbus"** 
 
 ## The business
 
-**Direction changed again on 10 Dec 2026.** The hero market is now **American women aged 40 to 60**. One hero avatar, plus three sub-avatars (Michelle, Lisa, Debbie), all under a possible 'love your hands' brand.
+**Direction changed again on 10 Dec 2026.** The hero market is now **American women aged 40 to 60**. One hero avatar, plus four sub-avatars (Michelle, Lisa, Debbie, Megan), all under a possible 'love your hands' brand.
 
 - **Hero avatar:** **Jennifer, the Woman Coming Into Her Own** (40 to 60, centred on 45 to 55, US suburbs). Her full profile is the first tab on the dash. Write customer-facing copy in US English.
 - **Product:** a jewelry range. Everyday never-take-off pieces (huggie hoops, chains, pendants, stacking rings) plus one investment sparkle piece, the slim silver square-cut tennis bracelet with a box clasp. The owner can get a custom version for about 7 USD (almost certainly plated with cubic zirconia); a 925 silver with moissanite version is being considered. Materials, price and supplier are **still to confirm**: ask before claiming any.
@@ -19,6 +19,7 @@ When the owner says **"new business dash"**, **"jewellery dash"**, **"newbus"** 
 - **Sub-avatar (added 10 Dec 2026, owner's request):** **Michelle, rings for fuller fingers**, part of Jennifer's market. Potential product line: wider bands and bold-stone rings (ovals, three-stones, eternity bands) in 925 silver with moissanite, shown on fuller hands with ring size labelled. Never say chubby or fat in ads. Evidence is on the Research tab.
 - **Sub-avatar 2 (added 10 Dec 2026):** **Lisa, jewelry for hands she's self-conscious about (veins)**. Hero product: the slim tennis bracelet (sparkle at the wrist draws the eye from the back of the hand), plus a statement ring. Never say veiny or old in ads.
 - **Sub-avatar 3 (added 10 Dec 2026):** **Debbie, rings that fit over the knuckle** (knuckle bigger than finger base, rings spin). Product idea: 'knuckle fit' rings with sizing beads built in, two-size guide.
+- **Sub-avatar 4 (added 11 Dec 2026):** **Megan, rings for bigger hands** (tall, athletic, practical; dainty rings make her hands look bigger; wants nothing that sticks out). Design idea: wider flat bands, low flush-set stones, signets.
 - **Hero photos** in `public/img/` are reference images the owner supplied; do not use them in ads (not owned).
 - **Parked ideas, not on the dash:** Claire (UK women 42 to 55), men buying for her as a gift, the Tradesman Done Good, the Woman Who's Earned It.
 - **After first sales:** call customers (with recording consent, following US state laws) and have Claude read the transcripts to sharpen the avatar and ads.

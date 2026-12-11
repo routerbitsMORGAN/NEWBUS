@@ -25,6 +25,7 @@ details>div{padding:0 1rem .8rem}
 table{border-collapse:collapse;margin-top:.4rem}th{text-align:left;padding:.2rem 1rem .2rem 0;color:#555;white-space:nowrap;vertical-align:top}
 .full img.side{float:right;width:220px;max-width:40%;border-radius:10px;margin:0 0 .6rem 1rem}
 .back{margin-bottom:.8rem}
+.subs{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.subs .av img{height:170px}
 .five{padding-left:1rem;margin:.2rem 0 .8rem}.five li{margin:.35rem 0}
 .more{margin-top:auto;border:0;background:#f1f5fb}.more>summary{color:var(--blue)}.more[open]{background:#fff;border:1px solid var(--line)}
 .av table th{white-space:normal}
@@ -58,7 +59,7 @@ function go(k,sub){[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.
  if(k==='avatars'){
   if(sub){o.innerHTML=full(A.find(x=>x.key===sub));return}
   const hero=avatars[0],subs=avatars.slice(1);
-  o.innerHTML='<h3 style="margin:.2rem 0 .6rem">Hero avatar</h3><div class="grid">'+card(hero)+'</div><h3 style="margin:.4rem 0 .6rem">Sub-avatars: "love your hands"</h3><div class="grid">'+subs.map(card).join('')+'</div>';return}
+  o.innerHTML='<h3 style="margin:.2rem 0 .6rem">Hero avatar</h3><div class="grid">'+card(hero)+'</div><h3 style="margin:.4rem 0 .6rem">Sub-avatars: "love your hands"</h3><div class="grid subs">'+subs.map(card).join('')+'</div>';return}
  const p=A.find(x=>x.key===k);
  o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+p.sections.map((s,i)=>sec(s,i===0)).join('');}
 const h0=location.hash.slice(1);

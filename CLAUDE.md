@@ -24,6 +24,10 @@ When the owner says **"new business dash"**, **"jewellery dash"**, **"newbus"** 
 - **Parked ideas, not on the dash:** Claire (UK women 42 to 55), men buying for her as a gift, the Tradesman Done Good, the Woman Who's Earned It.
 - **After first sales:** call customers (with recording consent, following US state laws) and have Claude read the transcripts to sharpen the avatar and ads.
 
+## Daily to-do
+
+The owner works on this business daily. Each evening, add a new section to the **To-do** tab (object `key: "todo"`, sections with `todo: true`) for the next day, newest at the top, short and in priority order. Carry over anything unfinished.
+
 ## Brand voice
 
 Not written yet. Write it for Jennifer with the owner; do not reuse the old men's-market voice.

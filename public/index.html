@@ -413,6 +413,7 @@ const MUSTYISSUES=[
 ['When to give up','At what point do you give up on them?','r/CleaningTips, 3y ago'],
 ['Open question on material','what type of material would you recommend for future purchases?','r/CleaningTips, 2y ago']
 ];
+let CONCEPT='musty';
 function conceptsPage(){
  const svg='<svg viewBox="0 0 320 250" style="width:100%;max-width:320px;flex:none" role="img" aria-label="Persona, Angle and Offer overlap to make a concept"><circle cx="112" cy="92" r="72" fill="#0057B8" fill-opacity=".14" stroke="#0057B8" stroke-width="2"/><circle cx="208" cy="92" r="72" fill="#4FA8E8" fill-opacity=".18" stroke="#4FA8E8" stroke-width="2"/><circle cx="160" cy="162" r="72" fill="#ABABAB" fill-opacity=".25" stroke="#8a8a8a" stroke-width="2"/><circle cx="160" cy="118" r="26" fill="#0057B8"/><text x="62" y="66" font-size="15" font-weight="700" fill="#0057B8">Persona</text><text x="226" y="66" font-size="15" font-weight="700" fill="#2b86c9">Angle</text><text x="132" y="226" font-size="15" font-weight="700" fill="#555">Offer</text><text x="160" y="122" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">CONCEPT</text></svg>';
  const li='margin:.35rem 0';
@@ -420,12 +421,24 @@ function conceptsPage(){
  const td='padding:.5rem 0;vertical-align:top';
  const bt='border-top:1px solid var(--line)';
  const q='color:#555;font-size:.92rem;margin-top:.3rem';
- return '<div class="card" style="border:2px solid #0057B8;background:#F3F9FF"><span class="tag">Definition of a concept</span>'+
+ const top='<div class="card" style="border:2px solid #0057B8;background:#F3F9FF"><span class="tag">Definition of a concept</span>'+
  '<div style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;margin-top:.6rem">'+svg+'<div style="flex:1;min-width:260px">'+
  '<p style="margin:0 0 .5rem;font-size:1.05rem;font-weight:700">A concept is one specific person, the reason it matters to them, and how our towel fixes it, all lined up.</p>'+
  '<ul style="margin:0;padding-left:1.1rem"><li style="'+li+'"><b>Persona:</b> who it is for (one of our avatars).</li><li style="'+li+'"><b>Angle:</b> the frustration or reason it matters to them, in their own words.</li><li style="'+li+'"><b>Offer:</b> how our towel fixes it, with proof.</li></ul></div></div></div>'+
- '<div class="card" style="margin-top:1rem;border-left:4px solid #4FA8E8"><span class="tag">Note: formats</span><p style="margin:.5rem 0 0">Adding new formats can help us further a winning concept. A new format can even count as a new concept, because the format may appeal to a different pool of Instagram users and potential buyers.</p></div>'+
- '<h2 style="margin:1.6rem 0 .6rem;font-size:1.35rem;letter-spacing:.02em;color:#0057B8">CONCEPT: Musty-towel haters</h2>'+
+ '<div class="card" style="margin-top:1rem;border-left:4px solid #4FA8E8"><span class="tag">Note: formats</span><p style="margin:.5rem 0 0">Adding new formats can help us further a winning concept. A new format can even count as a new concept, because the format may appeal to a different pool of Instagram users and potential buyers.</p></div>';
+ const subs=[['musty','Musty-towel haters'],['skin','Skin-first scrubbers'],['dry','Properly-Dry Showerer']];
+ const nav='<div class="subnav" style="margin-top:1rem">'+subs.map(x=>'<button class="'+(CONCEPT===x[0]?'on':'')+'" onclick="setConcept(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>';
+ let body;
+ if(CONCEPT==='musty')body=conceptMusty();
+ else body='<div class="card"><h2>'+subs.find(x=>x[0]===CONCEPT)[1]+'</h2><p class="note" style="margin:.3rem 0 0">Nothing here yet.</p></div>';
+ return top+nav+body;
+}
+function setConcept(k){CONCEPT=k;o.innerHTML=conceptsPage();window.scrollTo(0,0)}
+function conceptMusty(){
+ const th='padding:.5rem 1rem .5rem 0;font-weight:700;vertical-align:top;width:120px;color:#0057B8';
+ const td='padding:.5rem 0;vertical-align:top';
+ const bt='border-top:1px solid var(--line)';
+ return '<h2 style="margin:1.6rem 0 .6rem;font-size:1.35rem;letter-spacing:.02em;color:#0057B8">CONCEPT: Musty-towel haters</h2>'+
  '<div class="card" style="border:2px solid #0057B8"><table style="width:100%;border-collapse:collapse">'+
  '<tr><td style="'+th+'">Persona</td><td style="'+td+'">Can’t stand damp, musty towels.</td></tr>'+
  '<tr><td style="'+th+';'+bt+'">Angle</td><td style="'+td+';'+bt+'">The smell comes back within hours, even after washing.</td></tr>'+
@@ -439,6 +452,7 @@ function conceptsPage(){
  MUSTYISSUES.map((r,i)=>'<tr><td style="padding:.5rem 1rem .5rem 0;font-weight:700;vertical-align:top;width:210px;'+(i?bt:'')+'">'+r[0]+'</td><td style="padding:.5rem 0;vertical-align:top;'+(i?bt:'')+'">“'+r[1]+'” <span style="color:#777;font-size:.88rem">('+r[2]+')</span></td></tr>').join('')+
  '</table></div>';
 }
+
 function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar')?'none':'';[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));location.hash=sub||k;window.scrollTo(0,0);
  if(k==='brand'){o.innerHTML=brandPage();return}
  if(k==='avatar'){o.innerHTML=avatarPage();return}

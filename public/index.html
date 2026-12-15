@@ -434,6 +434,15 @@ function conceptsPage(){
  return top+nav+body;
 }
 function setConcept(k){CONCEPT=k;o.innerHTML=conceptsPage();window.scrollTo(0,0)}
+const MUSTYANGLES=[
+['“It’s fine for a day, then the smell is back.”','This is their most common frustration, and nearly word for word.'],
+['A towel that dries before the next shower.','This is the core offer, aimed at towels never drying between uses. It suits a cold, damp house, a flat or no drier.'],
+['No more strip-washing.','Their fixes are long routines of two hot washes, washing soda, borax and vinegar. The angle is “a towel that doesn’t need a ritual”.'],
+['Plush is the problem.','“The luxury towel is why it smells” reverses what they’ve been buying.'],
+['Stop buying towels that don’t fix it.','It’s about money wasted on replacements.'],
+['“What should I buy instead?”','An educational ad that answers the question in the last thread: thin, dries fast, no softener.'],
+['Fresh on your face.','It’s a short, vivid hook for the “grab a fresh towel and it smells” moment.']
+];
 function conceptMusty(){
  const th='padding:.5rem 1rem .5rem 0;font-weight:700;vertical-align:top;width:120px;color:#0057B8';
  const td='padding:.5rem 0;vertical-align:top';
@@ -450,7 +459,8 @@ function conceptMusty(){
  '<div style="flex:1;min-width:240px;border-left:4px solid #0057B8;background:#F3F9FF;padding:.8rem 1rem;border-radius:0 8px 8px 0"><b>Not salvageable:</b> if the dark spots are still there after washing, or it still smells musty, bin it. The stains can stay even when the mould is dead.</div></div></div>'+
  '<div class="card" style="margin-top:1rem"><span class="tag">Issues to work with when making ads</span><table style="width:100%;border-collapse:collapse;margin-top:.5rem">'+
  MUSTYISSUES.map((r,i)=>'<tr><td style="padding:.5rem 1rem .5rem 0;font-weight:700;vertical-align:top;width:210px;'+(i?bt:'')+'">'+r[0]+'</td><td style="padding:.5rem 0;vertical-align:top;'+(i?bt:'')+'">“'+r[1]+'” <span style="color:#777;font-size:.88rem">('+r[2]+')</span></td></tr>').join('')+
- '</table></div>';
+ '</table></div>'+
+ '<div class="card" style="margin-top:1rem"><span class="tag">Potential angles</span><p class="note" style="margin:.4rem 0 .8rem">We are working on potential angles taken from the social proof on Reddit.</p><ol style="margin:0;padding-left:1.3rem">'+MUSTYANGLES.map(r=>'<li style="margin:.55rem 0"><b>'+r[0]+'</b> '+r[1]+'</li>').join('')+'</ol></div>';
 }
 
 function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar')?'none':'';[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));location.hash=sub||k;window.scrollTo(0,0);

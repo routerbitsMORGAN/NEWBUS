@@ -511,7 +511,8 @@ function conceptScratchy(){
  '<div class="card" style="border:2px solid #0057B8"><table style="width:100%;border-collapse:collapse">'+
  '<tr><td style="'+th+'">Persona</td><td style="'+td+'">Like rough, thin towels, and can’t stand fluffy ones.</td></tr>'+
  '<tr><td style="'+th+';'+bt+'">Angle</td><td style="'+td+';'+bt+'">Fluffy towels just move the wet around.</td></tr>'+
- '<tr><td style="'+th+';'+bt+'">Offer</td><td style="'+td+';'+bt+'">Thin and rough, so it actually dries you in one go.</td></tr></table></div>'+
+ '<tr><td style="'+th+';'+bt+'">Offer</td><td style="'+td+';'+bt+'">Thin and rough, so it actually dries you in one go.</td></tr>'+
+  '<tr><td style="'+th+';'+bt+'">Our UP</td><td style="'+td+';'+bt+'">Firm, rough, uncoated cotton that pulls the water off you instead of gliding over it.</td></tr></table></div>'+
  '<div class="card" style="margin-top:1rem"><span class="tag">Social proof backing it up</span><p class="note" style="margin:.4rem 0 .8rem">Click any screenshot to open it full size.</p><div style="column-width:340px;column-gap:.8rem">'+
  SCRATCHIMGS.map(i=>'<a href="img/proof/'+i+'" target="_blank" rel="noopener" style="display:block;margin:0 0 .8rem;break-inside:avoid"><img loading="lazy" src="img/proof/'+i+'" style="width:100%;display:block;border:1px solid var(--line);border-radius:8px"></a>').join('')+
  '</div></div>'+
@@ -563,7 +564,7 @@ function conceptBodyAcne(){
   {t:'Other causes (the pushback)',n:'People say the towel may not be the cause. Keep this in mind.',q:[X('I went to a dermatologist and was told my acne was hormonal and my habits had little effect.','Reddit summary of comments'),X('I live in Texas so I\u2019m not going to stop sweating any time soon.','Reddit summary of comments')]},
   f('Too harsh')
  ].filter(Boolean);
- return poaTable('CONCEPT: Body acne sufferers',[['Persona','Have breakouts on their back or chest.'],['Angle','<span style="color:#777">To decide, in their own words, from the social proof. Open to people who suspect their towel is part of the problem (problem aware).</span>'],['Offer','Thin and rough, so it dries fast and lifts off dead skin that fluffy towels just glide over.']])+
+ return poaTable('CONCEPT: Body acne sufferers',[['Persona','People with breakouts on their back or chest.'],['Angle','Fluffy towels leave dead skin behind, and that’s why they keep breaking out.'],['Offer','A thin, firm towel that takes off the dead skin fluffy towels glide over.'],['Our UP','A thin, firm surface that grips and lifts dead skin, where a fluffy pile just glides over it.']])+
  '<div class="card" style="margin-top:1rem"><span class="tag">Social proof already on the dash</span><p class="note" style="margin:.4rem 0 .8rem">The first acne quotes are in the boxes about acne and body acne. The rest relate to the offer and to how their skin feels.</p>'+qboxes(groups)+'</div>'+
  '<div class="card" style="margin-top:1rem"><span class="tag">Screenshots</span><p class="note" style="margin:.4rem 0 .8rem">Click to open full size. Usernames are blurred.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:.8rem;align-items:start">'+['33-acne-towels-have-bacteria.png','34-acne-smelly-towel-reddit-summary.png'].map(i=>'<a href="img/proof/'+i+'" target="_blank" rel="noopener"><img loading="lazy" src="img/proof/'+i+'" style="width:100%;display:block;border:1px solid var(--line);border-radius:8px"></a>').join('')+'</div></div>'+
  '<div class="card" style="margin-top:1rem"><span class="tag">Issues to work with when making ads</span><table style="width:100%;border-collapse:collapse;margin-top:.5rem">'+BAISSUES.map((r,i)=>'<tr><td style="padding:.5rem 1rem .5rem 0;font-weight:700;vertical-align:top;width:210px;'+(i?'border-top:1px solid var(--line)':'')+'">'+esc(r[0])+'</td><td style="padding:.5rem 0;vertical-align:top;'+(i?'border-top:1px solid var(--line)':'')+'">'+esc(r[1][0])+' <span style="color:#777;font-size:.88rem">('+esc(r[1][1])+')</span></td></tr>').join('')+'</table></div>'+
@@ -588,7 +589,8 @@ function conceptMusty(){
  '<div class="card" style="border:2px solid #0057B8"><table style="width:100%;border-collapse:collapse">'+
  '<tr><td style="'+th+'">Persona</td><td style="'+td+'">Can’t stand damp, musty towels.</td></tr>'+
  '<tr><td style="'+th+';'+bt+'">Angle</td><td style="'+td+';'+bt+'">The smell comes back within hours, even after washing.</td></tr>'+
- '<tr><td style="'+th+';'+bt+'">Offer</td><td style="'+td+';'+bt+'">Thin, so it dries easily and fast, even in a cold, damp house.</td></tr></table></div>'+
+ '<tr><td style="'+th+';'+bt+'">Offer</td><td style="'+td+';'+bt+'">Thin, so it dries easily and fast, even in a cold, damp house.</td></tr>'+
+  '<tr><td style="'+th+';'+bt+'">Our UP</td><td style="'+td+';'+bt+'">Thin, uncoated cotton with nowhere for damp to hide unlike thicker towels, so it’s dry before your next shower.</td></tr></table></div>'+
  '<div class="card" style="margin-top:1rem"><span class="tag">Social proof backing it up</span><p class="note" style="margin:.4rem 0 .8rem">Click any screenshot to open it full size. Usernames are blurred.</p><div style="column-width:340px;column-gap:.8rem">'+
  MUSTYIMGS.map(i=>'<a href="img/proof/'+i+'" target="_blank" rel="noopener" style="display:block;margin:0 0 .8rem;break-inside:avoid"><img loading="lazy" src="img/proof/'+i+'" style="width:100%;display:block;border:1px solid var(--line);border-radius:8px"></a>').join('')+
  '</div></div>'+

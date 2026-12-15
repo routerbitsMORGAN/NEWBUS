@@ -41,6 +41,7 @@ table{border-collapse:collapse;margin-top:.4rem}th{text-align:left;padding:.2rem
 .proofgrid .card h2{font-size:1.15rem}
 .big{white-space:nowrap;font-size:1.9rem;font-weight:800;color:var(--blue);line-height:1.1}
 .stat{display:flex;gap:.8rem;align-items:baseline;margin:.6rem 0}.stat span:last-child{color:var(--muted);font-size:.92rem}
+.q{border-left:4px solid var(--blue);background:#f1f5fb;margin:.5rem 0;padding:.5rem .8rem;border-radius:6px}.q cite{display:block;color:var(--muted);font-size:.8rem;font-style:normal;margin-top:.25rem}.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:.2rem 1rem}.wide{grid-column:1/-1}
 .gap{border-left:4px solid #e5a000;background:#fff8e6;padding:.5rem .8rem;border-radius:6px;margin-top:.8rem;font-size:.92rem}
 </style></head><body>
 <header><h1>New Business Dash</h1><p>Plus-size jewelry for American women 40 to 60: rings and bracelets made for real hands.</p></header>
@@ -72,6 +73,21 @@ function full(a){return '<button class="btn ghost back" onclick="go(\'avatars\')
  '<span class="tag">'+esc(a.role)+'</span><h2>'+esc(a.name)+'</h2><div>'+esc(a.tagline)+'</div><table>'+a.who.map(w=>'<tr><th>'+esc(w.label)+'</th><td>'+esc(w.value)+'</td></tr>').join('')+'</table>'+(a.imageNote?'<p class="note" style="clear:both">'+esc(a.imageNote)+'</p>':'<div style="clear:both"></div>')+'</div>'+
  a.sections.map((s,i)=>sec(s,i<2)).join('')+
  sec({title:'Her words, hooks and angle',items:a.quotes.concat(a.hooks.map(x=>'Hook: '+x)).concat(a.angle.map(x=>'Angle: '+x))},false)}
+const Q=[
+["I love thin, scratchy towels. They actually dry you off properly, give a nice exfoliating scrub, and leave you feeling refreshed. Plus, they’re lightweight and way easier to handle.","r/changemyview, about 1 year ago"],
+["Ever try drying the inside of your ear with one of those thick, fluffy hotel towels? It’s a nightmare. You end up playing towel origami just to get into the crevices.","r/changemyview, about 1 year ago"],
+["I don’t want scratchy but I hate towels that are too soft. I feel like they get wet and cold too fast.","r/TheGirlSurvivalGuide, reply (73 upvotes), about 1 year ago"],
+["Yes! I don’t want microfiber hydrophobic crap. I want it to soak the water off me!","r/TheGirlSurvivalGuide, about 1 year ago"],
+["I put in the wash on cold, leave 24hrs hang dry outside, it’s so scratchy and wonderful for the 1st shower, then it turns back to plush soft. Sometimes I feel others towels while visiting and they always have the towel perfect scratchy… what do I do to make my towels stay like that (without buying new ones)","r/TheGirlSurvivalGuide, “how do i make my towels scratchy”, about 1 year ago"],
+["I have owned expensive ‘high-quality’ towels and I have owned very cheap, threadbare, stiff, scratchy towels. I almost always prefer the cheap towels over the expensive ones and I find that they dry better and dry off faster too.","r/unpopularopinion, “I like scratchy towels”, about 6 years ago"],
+["I really like the feel of a scratchy freshly washed towels but apparently nobody else does so I can’t find much online.","r/NoStupidQuestions, “How do I make my towels scratchy?”, about 7 years ago"],
+["I feel like super soft towels don’t really absorb water as well and I just don’t like the way they feel. Any recommendations? Willing to invest here, so am ok with towels that are pricier.","r/homemaking, “Looking for bath towels that are just a little scratchy”, about 4 years ago"],
+["New towels just feel like they don’t dry you at all, and they feel kinda gross. They’re nice for lying on at the beach but not when used for their intended purpose.","r/unpopularopinion, “I love old scratchy towels and I hate new soft ones”, about 7 years ago"],
+["Totally agree here. The soft towels leave you with that layer of un-dried wetness.","r/unpopularopinion, reply (24 upvotes), about 7 years ago"],
+["I always get fluff all over me when I’m drying off with a soft one and scratchy ones get me dry better without getting towel fluff on my wet arms.","r/unpopularopinion, reply, about 7 years ago"],
+["Yes!! They honestly feel horrible so soft. I prefer old scratchy ones too, I know we aren’t alone either.","r/unpopularopinion, reply, about 7 years ago"],
+["Same with washcloths, I feel like I can’t get clean with the soft ones.","r/unpopularopinion, reply, about 7 years ago"]
+];
 function brandPage(){
  return '<div class="brandhero"><span class="kicker">New brand</span><h2>Scratchy towels that <em>actually dry you</em></h2><p>Crisp, firm, fast-drying towels for people done with damp, heavy, musty plush. Draft concept, not a finished brand.</p></div>'+
  '<h2 class="proofhead">Social proof</h2><p class="note">Proof from the category and from other brands. None of it is our own product yet, and it is marked that way below.</p>'+
@@ -89,9 +105,17 @@ function brandPage(){
  ul(['Wirecutter has recommended Onsen\'s waffle towel since 2018.',
   'Waffle towels sell at every price point, from about $12 to $16 at Target to $59 per bath towel at Onsen, so the category is large and proven.',
   'Plenty of buyers complain about towels that stay damp, smell, or are bulky: the pain is real. (From reviews and forums, not measured by us.)'])+
- '<div class="gap"><b>Not proven yet:</b> nobody sells a towel as "scratchy, but it dries you". Either that is an open gap or nobody wants it. First test: a small ad and a waitlist page to see if people click and sign up.</div></div>'+
+ '<div class="gap"><b>Not proven yet:</b> nobody sells a towel as "scratchy, but it dries you". Real people ask for it on Reddit (below), so it looks like an open gap, but we do not know how big the group is. First test: a small ad and a waitlist page to see if people click and sign up.</div></div>'+
  '</div>'+
- '<p class="note" style="margin-top:1rem">Sources: Wirecutter, CNN Underscored, Homes &amp; Gardens, NBC Select, Today, Kickstarter and Onsen\'s own site, via research on 14 to 15 Dec 2026. Draft, judgement and secondary research, not our own data.</p>'}
+ '<div class="card wide" style="margin-top:1rem"><span class="tag">Proof people already want it</span><h2>Real people, in their own words (Reddit)</h2>'+
+ '<p class="note">Six threads on Reddit, quoted as written, usernames left out. Self-selected posters, so this shows the want exists, not how big it is.</p>'+
+ '<div class="stat"><span class="big">679</span><span>upvotes and 103 comments on r/changemyview: "CMV: scratchy towels are better than soft towel". The poster was awarded a delta (view changed).</span></div>'+
+ '<div class="stat"><span class="big">183</span><span>upvotes on r/unpopularopinion: "I love old scratchy towels and I hate new soft ones".</span></div>'+
+ '<div class="qgrid">'+Q.map(q=>'<div class="q">“'+esc(q[0])+'”<cite>'+esc(q[1])+'</cite></div>').join('')+'</div>'+
+ '<h3 style="margin-top:1rem">Why it works, according to the top reply (216 upvotes)</h3>'+
+ ul(['Softness comes from three things: cotton quality, weave, and coatings or softeners put on to feel soft in the shop.','Coatings make a towel less absorbent and wash out over time, which is why old "scratchy" towels absorb well.','A heavy, high-GSM terry towel with no softener should beat both a thin towel and a shop-soft towel at drying you. This is one Reddit commenter\'s explanation, not tested by us.','Another reply links a 700 GSM, 100% combed organic cotton towel made in Portugal at about 20 euros (out of stock). The original poster said they would buy one but that it "looks like any other towel", so the look of the product matters too.'])+
+ '<div class="gap"><b>What this tells us:</b> people want the feel and the drying, and some will pay more for it (one poster is "willing to invest"). A product to test: uncoated, no-softener cotton with a firm, crisp finish. Pricing, size of the group and who buys are not known yet.</div></div>'+
+ '<p class="note" style="margin-top:1rem">Sources: Wirecutter, CNN Underscored, Homes &amp; Gardens, NBC Select, Today, Kickstarter, Onsen\'s own site, and Reddit (r/changemyview, r/unpopularopinion, r/TheGirlSurvivalGuide, r/NoStupidQuestions, r/homemaking), via research on 14 to 15 Dec 2026. Draft, judgement and secondary research, not our own data.</p>'}
 function go(k,sub){[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));location.hash=sub||k;window.scrollTo(0,0);
  if(k==='brand'){o.innerHTML=brandPage();return}
  if(k==='avatars'){

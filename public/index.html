@@ -56,7 +56,7 @@ const ul=a=>'<ul>'+a.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
 const linkify=s=>esc(s).replace(/(https:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">link</a>');
 const ulL=a=>'<ul>'+a.map(i=>'<li>'+linkify(i)+'</li>').join('')+'</ul>';
 const pages=A.filter(x=>x.tab);
-const TABS=[{k:'brand',n:'Brand'},{k:'avatar',n:'Avatar'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
+const TABS=[{k:'brand',n:'Brand'},{k:'avatar',n:'Avatar'},{k:'soph',n:'Market sophistication'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
 TABS.forEach(x=>{const b=document.createElement('button');b.textContent=x.n;b.onclick=()=>go(x.k);b.dataset.k=x.k;t.appendChild(b)});
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function tick(k,el){store(k,el.checked?'1':'0');el.parentNode.style.textDecoration=el.checked?'line-through':'none';el.parentNode.style.color=el.checked?'#889':''}
@@ -300,12 +300,23 @@ function linksPage(){
  return srch+target+gal+mine}
 const AVGAP=[["Age and gender", "Unknown", "Not shown in the Reddit posts. Find out from a short poll, or from ad audience data once ads run."], ["Country", "Unknown (UK assumed first)", "Decide the first market, then check where the posters and buyers are."], ["Job and income", "Unknown", "Poll or customer questions after the first sales."], ["A day in their life (the shower routine)", "To write", "Talk to 3 to 5 people who prefer rough towels. How often they shower, when, what they do after."], ["What they buy and use now", "Partly known", "They keep old towels, buy soft ones and regret it. Ask where they buy and how much they pay."], ["What they would pay", "Unknown", "One poster is “willing to invest”. Test prices in a poll or in ad tests."], ["What makes them buy (triggers)", "To write", "Replacing old towels, a bad experience with a soft set, moving home? Ask people when they last bought towels and why."], ["Who else is in the household", "Unknown", "Do they buy for a partner or family, and do the others like soft?"]];
 function HERO(){
- return '<div class="card wide" style="margin-bottom:1rem"><div style="font-weight:700;color:var(--blue)">Hero Avatar</div><p style="margin:.4rem 0 0;line-height:1.6"><b>'+esc(AVB.name)+'.</b> Someone who showers every day (age, gender and country still to decide). Soft, fluffy towels move the wet around and never dry them. They want to step out properly dry in one go.</p></div>'}
+ const R=[['1. Main desire','Towels that actually dry them. “Some towels actually dry you and feel drier and rougher to the touch.” (r/Advice)'],['2. Main buying motivator','To decide'],['3. Biggest frustration','To decide'],['4. Trigger moment','To decide'],['5. Must believe','To decide']];
+ return '<div class="card wide" style="margin-bottom:1rem"><div style="font-weight:700;color:var(--blue)">Hero Avatar</div><p style="margin:.4rem 0 .8rem"><b>'+esc(AVB.name)+'</b></p><table style="width:100%;border-collapse:collapse">'+R.map(r=>'<tr><th style="padding:.5rem 1.2rem .5rem 0;border-top:1px solid var(--line);vertical-align:top;white-space:nowrap">'+esc(r[0])+'</th><td style="padding:.5rem 0;border-top:1px solid var(--line)">'+esc(r[1])+'</td></tr>').join('')+'</table></div>'}
 
 function avatarPage(){return HERO()}
+
+const SOPH=[['Onsen','“No more musty towels”, “dries 2x faster than terry”, “up to 45% stronger”, “America’s #1 Waffle Towel”','The towel dries itself'],['Brooklinen Ultralight','Lighter 320 GSM alternative to plush; named fastest drying by one reviewer','The towel dries itself'],['Pottery Barn HydroCotton','Quick-dry plush terry','The towel dries itself'],['Parachute, Brooklinen waffle','Lightweight waffle, long-staple cotton','Light, premium look'],['Frontgate, Boll & Branch','Plush, hotel-soft terry','Softness and luxury'],['The Citizenry','Imabari, Japan-made waffle','Craft and origin'],['Coyuchi','GOTS organic cotton','Sustainability'],['Target Casaluna','Waffle at about $12 to $16','Price']];
+const STAGES=[['1','First to claim it','“A towel that dries you.” Just say it.'],['2','Others copy the claim','Say it bigger: “dries you faster”.'],['3','Claim is believed less, so give the mechanism','“Why” it works: waffle weave, no softener.'],['4','Mechanism is copied, so give proof and numbers','“5 hours vs 15 to 24”, test results.'],['5','Buyers are sceptical of everything','Identify with the buyer, not the product.']];
+function sophPage(){
+ const th='padding:.45rem 1rem .45rem 0;border-top:1px solid var(--line);vertical-align:top;text-align:left';
+ return '<div class="card"><h2>Market sophistication</h2><p class="note" style="margin:.3rem 0 0">What claims the market already makes, so we know how bold our USP has to be.</p></div>'+
+ '<div class="card wide" style="margin-bottom:1rem"><span class="tag">Claims in the market</span><table style="width:100%;border-collapse:collapse;margin-top:.5rem"><tr><th style="'+th+'">Brand</th><th style="'+th+'">What they claim</th><th style="'+th+'">What it is really about</th></tr>'+SOPH.map(r=>'<tr><td style="'+th+';font-weight:700">'+esc(r[0])+'</td><td style="'+th+'">'+esc(r[1])+'</td><td style="'+th+'">'+esc(r[2])+'</td></tr>').join('')+'</table><p class="note" style="margin-top:.7rem">From our earlier Onsen and competitor research, December 2026. Prices and wording change, so recheck before using in ads.</p></div>'+
+ '<div class="card wide" style="margin-bottom:1rem"><span class="tag">What it tells us</span><ul><li>Every “fast-drying” claim is about <b>the towel drying itself</b>. None says it <b>dries you</b>.</li><li>Nobody we found sells <b>rough on purpose</b>. One search only, so check more before relying on it.</li><li>The quick-dry end is already at numbers and proof (“2x faster”, hours to dry). The plush end sells softness and luxury.</li><li>So we do not need an extreme claim. We need a different one: <b>dries you</b>, and <b>why</b> (rough, thin, no softener).</li></ul><p class="note">My read, not measured data.</p></div>'+
+ '<div class="card wide" style="margin-bottom:1rem"><span class="tag">The five stages</span><table style="width:100%;border-collapse:collapse;margin-top:.5rem">'+STAGES.map(r=>'<tr><td style="'+th+';font-weight:700">'+esc(r[0])+'</td><td style="'+th+'">'+esc(r[1])+'</td><td style="'+th+'">'+esc(r[2])+'</td></tr>').join('')+'</table><p class="note" style="margin-top:.7rem">Where it sits: quick-dry is around stage 3 to 4. Plush is around stage 1 to 2. “Dries you” is open. My read.</p></div>'}
 function go(k,sub){[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));location.hash=sub||k;window.scrollTo(0,0);
  if(k==='brand'){o.innerHTML=brandPage();return}
  if(k==='avatar'){o.innerHTML=avatarPage();return}
+ if(k==='soph'){o.innerHTML=sophPage();return}
  const p=A.find(x=>x.key===k);
  if(p.swipes&&!p.swipes.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div><div class="card"><p class="note">No ads saved yet. Towel ads worth learning from (Onsen, Parachute, Brooklinen) will go here.</p></div>';return}
  if(p.swipes){const cur=p.swipes.find(x=>x.key===sub)||p.swipes[0];
@@ -315,5 +326,5 @@ function go(k,sub){[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.
  if(!p.sections.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><p class="note">Nothing here yet.</p></div>';return}
  o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+p.sections.map((s,i)=>sec(s,i===0)).join('');}
 const h0=location.hash.slice(1);
-if(h0==='brand')go('brand');else if(h0==='avatar')go('avatar');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
+if(h0==='brand')go('brand');else if(h0==='avatar')go('avatar');else if(h0==='soph')go('soph');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
 </script></body></html>

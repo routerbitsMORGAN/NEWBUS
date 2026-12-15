@@ -413,7 +413,7 @@ function conceptsPage(){
  return '<div class="card" style="border:2px solid #0057B8;background:#F3F9FF"><span class="tag">Definition of a concept</span>'+
  '<p style="margin:.6rem 0 .5rem;font-size:1.05rem;font-weight:700">A concept is one specific person, one specific frustration, and our one reason the towel fixes it, backed by proof.</p>'+
  '<p style="margin:0">Line up all four and the ad nearly writes itself. One concept per avatar and frustration, so we can test which one wins.</p></div>'+
- '<div class="card" style="margin-top:1rem">'+svg+'</div>'+ex;
+ '<div class="card" style="margin-top:1rem">'+svg+'</div>'+'<div class="card" style="margin-top:1rem;border-left:4px solid #4FA8E8"><span class="tag">Note: formats</span><p style="margin:.5rem 0 0">Adding new formats can help us further a winning concept. A new format can even count as a new concept, because the format may appeal to a different pool of Instagram users and potential buyers.</p></div>'+ex;
 }
 function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar')?'none':'';[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));location.hash=sub||k;window.scrollTo(0,0);
  if(k==='brand'){o.innerHTML=brandPage();return}

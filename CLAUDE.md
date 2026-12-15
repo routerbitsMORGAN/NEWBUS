@@ -22,7 +22,7 @@ When the owner says **"new business dash"**, **"newbus"**, **"the towel brand"**
 
 ## The tabs (15 Dec 2026)
 
-Brand (hero, avatar, UP, pains, product development, social proof, notes), Product links, Tools to use, Expenses, Notes (empty on purpose), Market (empty on purpose), Setup checklist, To-do, Ad swipe (empty).
+Brand (hero, UP, pains, product development, social proof, notes), Avatar (the main avatar sheet and the gaps still to fill), Product links, Tools to use, Expenses, Notes (empty on purpose), Market (empty on purpose), Setup checklist, To-do, Ad swipe (empty).
 
 ## Daily to-do
 

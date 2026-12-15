@@ -56,7 +56,7 @@ const ul=a=>'<ul>'+a.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
 const linkify=s=>esc(s).replace(/(https:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">link</a>');
 const ulL=a=>'<ul>'+a.map(i=>'<li>'+linkify(i)+'</li>').join('')+'</ul>';
 const pages=A.filter(x=>x.tab);
-const TABS=[{k:'brand',n:'Brand'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
+const TABS=[{k:'brand',n:'Brand'},{k:'avatar',n:'Avatar'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
 TABS.forEach(x=>{const b=document.createElement('button');b.textContent=x.n;b.onclick=()=>go(x.k);b.dataset.k=x.k;t.appendChild(b)});
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function tick(k,el){store(k,el.checked?'1':'0');el.parentNode.style.textDecoration=el.checked?'line-through':'none';el.parentNode.style.color=el.checked?'#889':''}
@@ -218,16 +218,6 @@ const WEAVES=[
 ];
 function brandPage(){
  return '<div class="brandhero"><span class="kicker">New brand</span><h2 class="wordmark"><span class="lb">The Rough</span> <em>Towel Company</em></h2><p class="slogan">Soft moves, rough removes.</p><p class="descr">Scratchy towels that actually dry you.</p><p>Crisp, firm, fast-drying towels for people done with damp, heavy, musty plush. Draft concept, not a finished brand. Name and slogan chosen, not yet checked for domain or trademark.</p></div>'+
- '<div class="card wide" style="margin-bottom:1rem"><span class="tag">Avatar building</span><h2>Main avatar: '+esc(AVB.name)+'</h2>'+
- '<p class="note">'+esc(AVB.working)+' Built from what the people in the social proof (below) have in common. Judgement, not measured data.</p>'+
- '<p class="strong" style="font-size:1.05rem;margin:.4rem 0 1rem">'+esc(AVB.line)+'</p>'+
- '<h3>What they all have in common</h3>'+ul(AVB.common)+
- '<h3 style="margin-top:1rem">Snapshot</h3><table>'+AVB.snapshot.map(r=>'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>').join('')+'</table>'+
- '<div class="qgrid" style="margin-top:1rem"><div><h3>Their pains, in their words</h3>'+ul(AVB.pains)+'</div><div><h3>What they want</h3>'+ul(AVB.wants)+'</div>'+
- '<div><h3>What they have already tried</h3>'+ul(AVB.tried)+'</div><div><h3>Objections to answer</h3>'+ul(AVB.objections)+'</div>'+
- '<div><h3>Words to use and avoid</h3>'+ul(AVB.words)+'</div><div><h3>Where to find them</h3>'+ul(AVB.where)+'</div></div>'+
- '<h3 style="margin-top:1rem">Ad hooks to test</h3>'+ul(AVB.hooks)+
- '<div class="gap"><b>Still unknown:</b><ul style="margin:.3rem 0 0">'+AVB.unknown.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>'+
  '<div class="card" style="margin-bottom:1rem"><span class="tag">UP: Unique positioning</span><h2>How the brand will be positioned</h2><ul>'+UP.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="note" style="margin-top:.8rem">Claims to prove with our own drying and smell tests before they go in ads. The smell and drying-speed points are what people say on Reddit, not something we have measured.</p></div>'+
  '<div class="card" style="margin-bottom:1rem"><span class="tag">Our potential positioning</span><h2>Described as pains</h2><ul>'+PAINS.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="note" style="margin-top:.8rem">Positioning note: heavy on social proof.</p></div>'+
  '<div class="card wide" style="margin-bottom:1rem"><span class="tag">Product development</span><h2>Which weave? The roughest towel weave designs</h2>'+
@@ -308,8 +298,21 @@ function linksPage(){
  const mine='<div class="card"><span class="tag">Product links</span><h2>Towels found on 1688 and Alibaba</h2><p class="note">Send Claude a link and it gets added here. Prices and minimum orders are what the listing shows, not a quote.</p>'+
  (PL.length?'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr><th>Product</th><th>Site</th><th>Price</th><th>Min order</th><th>GSM</th><th>Notes</th></tr>'+PL.map(x=>'<tr><td style="padding:.4rem 1rem .4rem 0;border-top:1px solid var(--line)"><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+'</a></td><td>'+esc(x.site)+'</td><td>'+esc(x.price)+'</td><td>'+esc(x.moq)+'</td><td>'+esc(x.gsm)+'</td><td>'+esc(x.notes)+'</td></tr>').join('')+'</table></div>':'<p>No individual product links yet. Send listing links and they go here with the price, minimum order and weight.</p>')+'</div>';
  return srch+target+gal+mine}
+const AVGAP=[["Age and gender", "Unknown", "Not shown in the Reddit posts. Find out from a short poll, or from ad audience data once ads run."], ["Country", "Unknown (UK assumed first)", "Decide the first market, then check where the posters and buyers are."], ["Job and income", "Unknown", "Poll or customer questions after the first sales."], ["A day in their life (the shower routine)", "To write", "Talk to 3 to 5 people who prefer rough towels. How often they shower, when, what they do after."], ["What they buy and use now", "Partly known", "They keep old towels, buy soft ones and regret it. Ask where they buy and how much they pay."], ["What they would pay", "Unknown", "One poster is “willing to invest”. Test prices in a poll or in ad tests."], ["What makes them buy (triggers)", "To write", "Replacing old towels, a bad experience with a soft set, moving home? Ask people when they last bought towels and why."], ["Who else is in the household", "Unknown", "Do they buy for a partner or family, and do the others like soft?"]];
+function avatarPage(){return  '<div class="card wide" style="margin-bottom:1rem"><span class="tag">Avatar sheet</span><h2>Main avatar: '+esc(AVB.name)+'</h2>'+
+ '<p class="note">'+esc(AVB.working)+' Built from what the people in the social proof (below) have in common. Judgement, not measured data.</p>'+
+ '<p class="strong" style="font-size:1.05rem;margin:.4rem 0 1rem">'+esc(AVB.line)+'</p>'+
+ '<h3>What they all have in common</h3>'+ul(AVB.common)+
+ '<h3 style="margin-top:1rem">Snapshot</h3><table>'+AVB.snapshot.map(r=>'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>').join('')+'</table>'+
+ '<div class="qgrid" style="margin-top:1rem"><div><h3>Their pains, in their words</h3>'+ul(AVB.pains)+'</div><div><h3>What they want</h3>'+ul(AVB.wants)+'</div>'+
+ '<div><h3>What they have already tried</h3>'+ul(AVB.tried)+'</div><div><h3>Objections to answer</h3>'+ul(AVB.objections)+'</div>'+
+ '<div><h3>Words to use and avoid</h3>'+ul(AVB.words)+'</div><div><h3>Where to find them</h3>'+ul(AVB.where)+'</div></div>'+
+ '<h3 style="margin-top:1rem">Ad hooks to test</h3>'+ul(AVB.hooks)+
+ '<div class="gap"><b>Still unknown:</b><ul style="margin:.3rem 0 0">'+AVB.unknown.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>'+
+ '<div class="card wide" style="margin-bottom:1rem"><span class="tag">To fill in</span><h2>Avatar sheet: the gaps</h2><p class="note">The proof does not tell us these. Fill them in as we learn. Nothing here is guessed.</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr><th>Field</th><th>Status</th><th>How we find out</th></tr>'+AVGAP.map(r=>'<tr><td style="padding:.45rem 1rem .45rem 0;border-top:1px solid var(--line);vertical-align:top"><b>'+esc(r[0])+'</b></td><td style="padding:.45rem 1rem .45rem 0;border-top:1px solid var(--line);vertical-align:top;white-space:nowrap;color:'+(r[1]==='Partly known'?'#8a6d00':'#b00020')+'"><b>'+esc(r[1])+'</b></td><td style="padding:.45rem 0;border-top:1px solid var(--line);vertical-align:top">'+esc(r[2])+'</td></tr>').join('')+'</table></div></div>'}
 function go(k,sub){[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));location.hash=sub||k;window.scrollTo(0,0);
  if(k==='brand'){o.innerHTML=brandPage();return}
+ if(k==='avatar'){o.innerHTML=avatarPage();return}
  const p=A.find(x=>x.key===k);
  if(p.swipes&&!p.swipes.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div><div class="card"><p class="note">No ads saved yet. Towel ads worth learning from (Onsen, Parachute, Brooklinen) will go here.</p></div>';return}
  if(p.swipes){const cur=p.swipes.find(x=>x.key===sub)||p.swipes[0];
@@ -319,5 +322,5 @@ function go(k,sub){[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.
  if(!p.sections.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><p class="note">Nothing here yet.</p></div>';return}
  o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+p.sections.map((s,i)=>sec(s,i===0)).join('');}
 const h0=location.hash.slice(1);
-if(h0==='brand')go('brand');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
+if(h0==='brand')go('brand');else if(h0==='avatar')go('avatar');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
 </script></body></html>

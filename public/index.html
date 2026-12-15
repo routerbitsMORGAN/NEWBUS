@@ -50,8 +50,8 @@ table{border-collapse:collapse;margin-top:.4rem}th{text-align:left;padding:.2rem
 .cs-top small,.cs-set small{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:700}
 .cs-top b{font-size:1.15rem}
 .cs-line{width:2px;height:26px;background:#b9c7da;margin:0 auto}
-.cs-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;position:relative;padding-top:26px}
-.cs-cols:before{content:"";position:absolute;top:0;left:16.66%;right:16.66%;height:2px;background:#b9c7da}
+.cs-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;position:relative;padding-top:26px}
+.cs-cols:before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:2px;background:#b9c7da}
 .cs-col{position:relative;display:flex;flex-direction:column;align-items:center}
 .cs-col:before{content:"";position:absolute;top:-26px;left:50%;width:2px;height:26px;background:#b9c7da}
 .cs-set{background:#fff;border:2px solid var(--c1);border-radius:12px;padding:.65rem 1rem;width:100%;box-shadow:0 3px 10px rgba(0,87,184,.12)}
@@ -59,7 +59,9 @@ table{border-collapse:collapse;margin-top:.4rem}th{text-align:left;padding:.2rem
 .cs-ads{display:flex;flex-direction:column;gap:.9rem;width:100%}
 .cs-ad{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;text-align:left;box-shadow:0 1px 3px rgba(0,40,90,.07)}
 .cs-stage{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .55rem;border-radius:999px;color:#fff}
-.cs-s1{background:#8a97aa}.cs-s2{background:#4FA8E8}.cs-s3{background:#0057B8}
+.cs-s1{background:#8a97aa}.cs-s2{background:#4FA8E8}.cs-s3{background:#0057B8}.cs-s4{background:#1c2736}
+.cs-rt{border-color:#1c2736;box-shadow:0 3px 10px rgba(28,39,54,.18)}.cs-rt small{color:#1c2736}
+.cs-aud{display:flex;gap:.3rem;justify-content:center;flex-wrap:wrap;margin-top:.35rem}.cs-aud span{font-size:.65rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#eef2f7;color:#1c2736;border-radius:999px;padding:.12rem .5rem}
 .cs-ad p{margin:.4rem 0 .15rem;font-size:.85rem;color:var(--ink);min-height:2.6em}
 .cs-photo{margin-top:.5rem;border:2px dashed #b9c7da;border-radius:10px;min-height:90px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.2rem;cursor:pointer;color:#8aa0bd;font-size:.75rem;font-weight:700;background:#f9fbfe;overflow:hidden;position:relative}
 .cs-photo:hover{border-color:var(--blue);color:var(--blue)}
@@ -446,18 +448,23 @@ const MUSTYISSUES=[
 
 function campaignPage(){
 const sets=[
-['Musty-towel haters','Thin, so it dries fast, even in a cold, damp house.',['Does your towel smell musty a day after washing?','Why your towel never dries between showers','Thin and rough, so it dries before the next shower']],
-['Scratchy-towel fans','Thin and rough, so it dries you in one go.',['You like rough towels. Nobody sells them.','Soft towels just move the wet around','Soft moves, rough removes']],
-['Body acne sufferers','Thin and rough, so it dries fast and lifts off dead skin.',['Is your towel part of your body acne?','A damp towel sits on skin you are trying to keep clean','A thin, dry towel for every shower']]];
+['Musty-towel haters','Cold audience',['Does your towel smell musty a day after washing?','Why your towel never dries between showers','Thin and rough, so it dries before the next shower']],
+['Scratchy-towel fans','Cold audience',['You like rough towels. Nobody sells them.','Soft towels just move the wet around','Soft moves, rough removes']],
+['Body acne sufferers','Cold audience',['Is your towel part of your body acne?','A damp towel sits on skin you are trying to keep clean','A thin, dry towel for every shower']]];
 const st=[['Unaware','cs-s1','ed','Editorial (advertorial) page'],['Problem aware','cs-s2','pdp','Product page (PDP)'],['Solution aware','cs-s3','pdp','Product page (PDP)']];
-let h='<div class="card cs"><h3 style="margin:0 0 .3rem;text-align:left">Campaign structure</h3><p class="muted" style="text-align:left;margin:0 0 1.2rem">One campaign, one ad set per concept, three ads per ad set (one per stage of awareness). Ad wording below is a placeholder for now. Click a dashed box to add a photo of that page; photos stay in your own browser only.</p>';
+const rt=['Scarcity','FOMO','Short review','Sale','Price handling','Guarantee / promise'];
+let h='<div class="card cs"><h3 style="margin:0 0 .3rem;text-align:left">Campaign structure</h3><p class="muted" style="text-align:left;margin:0 0 1.2rem">One campaign. Three cold ad sets (one per concept), each with three ads, one per stage of awareness. A fourth ad set retargets the past 90 days with bottom-of-funnel ads. Ad wording below is a placeholder for now. Click a dashed box to add a photo of that page; photos stay in your own browser only.</p>';
 h+='<div class="cs-top"><small>Campaign level</small><b>The Rough Towel Company</b></div><div class="cs-line"></div><div class="cs-cols">';
 sets.forEach(function(x,si){
 h+='<div class="cs-col"><div class="cs-set"><small>Ad set = concept</small><b>'+esc(x[0])+'</b></div><div class="cs-conn"></div><div class="cs-ads">';
 st.forEach(function(t,i){
 h+='<div class="cs-ad"><span class="cs-stage '+t[1]+'">'+t[0]+'</span><p>'+esc(x[2][i])+'</p><div class="cs-arrow">&#8595;</div><div class="cs-lp '+t[2]+'">'+t[3]+'</div><div class="cs-photo" data-k="'+si+'-'+i+'"></div></div>'});
 h+='</div></div>'});
-h+='</div><div class="cs-key"><span><b style="color:#8a5a00">Dashed</b> = editorial page (unaware ads)</span><span><b style="color:#0057B8">Solid blue</b> = product page (problem and solution aware ads)</span></div></div>';
+h+='<div class="cs-col"><div class="cs-set cs-rt"><small>Ad set = retargeting</small><b>Past 90 days, BOF</b><div class="cs-aud"><span>Product aware</span><span>Most aware</span></div></div><div class="cs-conn"></div><div class="cs-ads">';
+rt.forEach(function(n,i){
+h+='<div class="cs-ad"><span class="cs-stage cs-s4">'+n+'</span><div class="cs-arrow">&#8595;</div><div class="cs-lp pdp">Product page (PDP)</div><div class="cs-photo" data-k="3-'+i+'"></div></div>'});
+h+='</div></div>';
+h+='</div><div class="cs-key"><span><b style="color:#8a5a00">Dashed</b> = editorial page (unaware ads)</span><span><b style="color:#0057B8">Solid blue</b> = product page</span><span><b style="color:#1c2736">Dark</b> = retargeting, BOF ads</span></div></div>';
 setTimeout(csPhotos,0);return h}
 function csPhotos(){document.querySelectorAll('.cs-photo').forEach(function(b){var k='csphoto:'+b.dataset.k,v=null;try{v=localStorage.getItem(k)}catch(e){}
 if(v){b.innerHTML='<img src="'+v+'" alt="Landing page photo"><button class="rm" type="button">Remove</button>';b.querySelector('.rm').onclick=function(ev){ev.stopPropagation();try{localStorage.removeItem(k)}catch(e){}csPhotos()}}

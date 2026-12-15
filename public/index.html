@@ -472,6 +472,28 @@ function poaTable(h,rows){
  const bt='border-top:1px solid var(--line)';
  return '<h2 style="margin:1.6rem 0 .6rem;font-size:1.35rem;letter-spacing:.02em;color:#0057B8">'+h+'</h2><div class="card" style="border:2px solid #0057B8"><table style="width:100%;border-collapse:collapse">'+rows.map((r,i)=>'<tr><td style="'+th+(i?';'+bt:'')+'">'+r[0]+'</td><td style="padding:.5rem 0;vertical-align:top;'+(i?bt:'')+'">'+r[1]+'</td></tr>').join('')+'</table></div>';
 }
+const BAISSUES=[
+['They suspect the towel is dirty',X('Towels have bacteria and if you have acne prone skin they’re not for you.','r/skincareaddictsindia, 2 years ago')],
+['A fresh towel every time, or tissue',X('Every time you wash your face either use a fresh towel or tissue paper!','r/skincareaddictsindia, 2 years ago')],
+['Towels spend too long damp',X('Your towel is likely spending too much time damp allowing mildew and bacteria to grow on the towel.','Reddit summary of comments')],
+['Worry that microfibre stores germs',X('I recently read micro-fibres can absorb ton of bacteria from the bathroom and store germs in them.','r/skincareaddictsindia, 2 years ago')],
+['Washing and rituals to keep it clean',X('I keep my face towels outside the bathroom because I have acne prone skin! I use them twice and put them in the washer','r/skincareaddictsindia, 2 years ago')],
+['The workarounds cost money',X('But how can I have a long term alternative? Don’t tissues waste a lot of money?','r/skincareaddictsindia, 2 years ago')],
+['Laundry residue on the skin',X('similar story: I had body acne from my detergent as well. Cleared up when I switched','Reddit summary of comments')],
+['Dead skin left behind',X('I too prefer a thinner, less thread count towel because I also think it helps schluff any water or soap residue from your skin and helps remove any dead skin or remnants that you didn’t get using your loofah or washcloth.','r/DoesAnybodyElse, about 5 years ago')],
+['Soft towels do not get them clean',X('Same with washcloths, I feel like I can’t get clean with the soft ones.','r/unpopularopinion, about 7 years ago')],
+['Lint and fluff on damp skin',X('Getting blobs of lint and fluff stuck to my damp body… yeah no thanks','r/unpopularopinion, about 4 years ago')],
+['The pushback: it may not be the towel',X('I went to a dermatologist and was told my acne was hormonal and my habits had little effect.','Reddit summary of comments')]
+];
+const BAANGLES=[
+['“Your towel spends all day damp.”','The summary says it outright: “spending too much time damp”. Sets up the damp towel as the suspect. The offer is a thin towel that dries fast.'],
+['A fresh, dry towel every time.','Their own fix is a fresh towel each time, or tissue. This gets them there without the routine.'],
+['Stop drying clean skin with a damp towel.','A dramatic one. You wash your back clean, then wipe a damp towel all over it. It describes the situation, not a result.'],
+['Lifts off what fluffy towels glide over.','Offer-led. One reply says a thin towel helps remove dead skin and remnants. Keep the rub gentle and the claim cosmetic.'],
+['A towel that doesn’t need a routine.','They keep towels outside the bathroom, use them twice, then wash them. “I use them twice and put them in the washer.”'],
+['A towel, not tissues.','The workaround is tissue paper, and they ask if it wastes money. A reusable towel is the long-term answer.'],
+['Cotton, not microfibre.','Some worry microfibre stores germs. Say what the towel is made of. Do not say it is cleaner or kills bacteria.']
+];
 function conceptBodyAcne(){
  const f=t=>SKINPROOF.find(g=>g.t.indexOf(t)===0);
  const groups=[
@@ -488,6 +510,8 @@ function conceptBodyAcne(){
  return poaTable('CONCEPT: Body acne sufferers',[['Persona','Have breakouts on their back or chest.'],['Angle','<span style="color:#777">To decide, in their own words, from the social proof. Open to people who suspect their towel is part of the problem (problem aware).</span>'],['Offer','Thin and rough, so it dries fast and lifts off dead skin that fluffy towels just glide over.']])+
  '<div class="card" style="margin-top:1rem"><span class="tag">Social proof already on the dash</span><p class="note" style="margin:.4rem 0 .8rem">The first acne quotes are in the boxes about acne and body acne. The rest relate to the offer and to how their skin feels.</p>'+qboxes(groups)+'</div>'+
  '<div class="card" style="margin-top:1rem"><span class="tag">Screenshots</span><p class="note" style="margin:.4rem 0 .8rem">Click to open full size. Usernames are blurred.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:.8rem;align-items:start">'+['33-acne-towels-have-bacteria.png','34-acne-smelly-towel-reddit-summary.png'].map(i=>'<a href="img/proof/'+i+'" target="_blank" rel="noopener"><img loading="lazy" src="img/proof/'+i+'" style="width:100%;display:block;border:1px solid var(--line);border-radius:8px"></a>').join('')+'</div></div>'+
+ '<div class="card" style="margin-top:1rem"><span class="tag">Issues to work with when making ads</span><table style="width:100%;border-collapse:collapse;margin-top:.5rem">'+BAISSUES.map((r,i)=>'<tr><td style="padding:.5rem 1rem .5rem 0;font-weight:700;vertical-align:top;width:210px;'+(i?'border-top:1px solid var(--line)':'')+'">'+esc(r[0])+'</td><td style="padding:.5rem 0;vertical-align:top;'+(i?'border-top:1px solid var(--line)':'')+'">'+esc(r[1][0])+' <span style="color:#777;font-size:.88rem">('+esc(r[1][1])+')</span></td></tr>').join('')+'</table></div>'+
+ '<div class="card" style="margin-top:1rem"><span class="tag">Potential angles</span><p class="note" style="margin:.4rem 0 .8rem">Draft angles taken from the social proof on Reddit. We can’t claim it treats acne, prevents breakouts or kills bacteria. Edit freely.</p><ol style="margin:0;padding-left:1.3rem">'+BAANGLES.map(r=>'<li style="margin:.55rem 0"><b>'+r[0]+'</b> '+r[1]+'</li>').join('')+'</ol></div>'+
  '<div class="card" style="margin-top:1rem;border-left:4px solid #4FA8E8"><span class="tag">Careful with</span><ul style="margin:.5rem 0 0;padding-left:1.1rem"><li style="margin:.3rem 0">Do not say it prevents or treats acne. That is a health claim and we have no proof.</li><li style="margin:.3rem 0">Dermatology sites (acne.org, mindbodygreen) warn that physical scrubs and rough towels can irritate acne-prone skin. Keep the rub gentle.</li><li style="margin:.3rem 0">“Lifts off dead skin” rests on one reply and needs our own sample tests.</li></ul></div>';
 }
 function setConcept(k){CONCEPT=k;o.innerHTML=conceptsPage();window.scrollTo(0,0)}

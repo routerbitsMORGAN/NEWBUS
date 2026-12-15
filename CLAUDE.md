@@ -26,6 +26,10 @@ When the owner says **"new business dash"**, **"jewellery dash"**, **"newbus"** 
 - **Parked ideas, not on the dash:** Claire (UK women 42 to 55), men buying for her as a gift, the Tradesman Done Good, the Woman Who's Earned It.
 - **After first sales:** call customers (with recording consent, following US state laws) and have Claude read the transcripts to sharpen the avatar and ads.
 
+## Towel pivot (15 Dec 2026)
+
+The owner said he is **changing products to a towel brand: "Scratchy towels that actually dry you"** (crisp, firm, fast-drying towels). A **Brand** tab (first tab, `brandPage()` in `public/index.html`) holds the headline and the social proof: soft proof of concept and proof there is demand. The proof there is category and competitor evidence (Onsen, Wirecutter and others), not our own; keep "not proven yet" notes until we have samples and ad tests. Target buyer, product spec, supplier and price are **not decided** (women 40 to 60 was floated, with a softness conflict). The jewelry tabs are left in place until the owner says to remove them. Ask before treating towels as the only business.
+
 ## Daily to-do
 
 The owner works on this business daily. Each evening, add a new section to the **To-do** tab (object `key: "todo"`, sections with `todo: true`) for the next day, newest at the top, short and in priority order. Carry over anything unfinished.

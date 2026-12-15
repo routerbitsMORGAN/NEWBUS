@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jewellery: New Business Dash</title>
+<title>New Business Dash</title>
 <style>
 :root{--blue:#0057B8;--ink:#1c2736;--muted:#667;--line:#e3e8ef;--bg:#f6f8fb}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
@@ -31,6 +31,17 @@ table{border-collapse:collapse;margin-top:.4rem}th{text-align:left;padding:.2rem
 .av table th{white-space:normal}
 .subnav{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 1rem}.subnav button{border:1px solid var(--blue);background:#fff;color:var(--blue);padding:.35rem .9rem;border-radius:8px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:600}.subnav button.on{background:var(--blue);color:#fff}
 .ad img{width:100%;max-width:420px;border-radius:10px;display:block;margin-bottom:.6rem}
+.brandhero{background:#fff;border:1px solid var(--line);border-radius:16px;padding:2.2rem 1.5rem 2rem;margin-bottom:1.2rem;text-align:center;box-shadow:0 1px 2px rgba(0,40,90,.05)}
+.brandhero .kicker{display:inline-block;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:999px;padding:.25rem .9rem;font-size:.85rem;margin-bottom:1rem}
+.brandhero h2{font-size:clamp(2.4rem,8vw,5.5rem);line-height:1.02;letter-spacing:-.03em;color:var(--ink);margin:0}
+.brandhero h2 em{font-style:normal;color:var(--blue)}
+.brandhero p{max-width:640px;margin:1rem auto 0;color:var(--muted);font-size:1.05rem}
+.proofhead{margin:1.6rem 0 .2rem;font-size:1.6rem;color:var(--ink)}
+.proofgrid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.proofgrid .card h2{font-size:1.15rem}
+.big{white-space:nowrap;font-size:1.9rem;font-weight:800;color:var(--blue);line-height:1.1}
+.stat{display:flex;gap:.8rem;align-items:baseline;margin:.6rem 0}.stat span:last-child{color:var(--muted);font-size:.92rem}
+.gap{border-left:4px solid #e5a000;background:#fff8e6;padding:.5rem .8rem;border-radius:6px;margin-top:.8rem;font-size:.92rem}
 </style></head><body>
 <header><h1>New Business Dash</h1><p>Plus-size jewelry for American women 40 to 60: rings and bracelets made for real hands.</p></header>
 <main><p class="note">Drafts built from judgement and Reddit research, not measured data. Photos are reference only, not for ads. Product, materials and price still to confirm.</p>
@@ -43,7 +54,7 @@ const ul=a=>'<ul>'+a.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
 const linkify=s=>esc(s).replace(/(https:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">link</a>');
 const ulL=a=>'<ul>'+a.map(i=>'<li>'+linkify(i)+'</li>').join('')+'</ul>';
 const avatars=A.filter(x=>x.short), pages=A.filter(x=>x.tab);
-const TABS=[{k:'avatars',n:'Avatars'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
+const TABS=[{k:'brand',n:'Brand'},{k:'avatars',n:'Avatars'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
 TABS.forEach(x=>{const b=document.createElement('button');b.textContent=x.n;b.onclick=()=>go(x.k);b.dataset.k=x.k;t.appendChild(b)});
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function tick(k,el){store(k,el.checked?'1':'0');el.parentNode.style.textDecoration=el.checked?'line-through':'none';el.parentNode.style.color=el.checked?'#889':''}
@@ -61,7 +72,28 @@ function full(a){return '<button class="btn ghost back" onclick="go(\'avatars\')
  '<span class="tag">'+esc(a.role)+'</span><h2>'+esc(a.name)+'</h2><div>'+esc(a.tagline)+'</div><table>'+a.who.map(w=>'<tr><th>'+esc(w.label)+'</th><td>'+esc(w.value)+'</td></tr>').join('')+'</table>'+(a.imageNote?'<p class="note" style="clear:both">'+esc(a.imageNote)+'</p>':'<div style="clear:both"></div>')+'</div>'+
  a.sections.map((s,i)=>sec(s,i<2)).join('')+
  sec({title:'Her words, hooks and angle',items:a.quotes.concat(a.hooks.map(x=>'Hook: '+x)).concat(a.angle.map(x=>'Angle: '+x))},false)}
+function brandPage(){
+ return '<div class="brandhero"><span class="kicker">New brand</span><h2>Scratchy towels that <em>actually dry you</em></h2><p>Crisp, firm, fast-drying towels for people done with damp, heavy, musty plush. Draft concept, not a finished brand.</p></div>'+
+ '<h2 class="proofhead">Social proof</h2><p class="note">Proof from the category and from other brands. None of it is our own product yet, and it is marked that way below.</p>'+
+ '<div class="grid proofgrid">'+
+ '<div class="card"><span class="tag">Soft proof of concept</span><h2>Do firm, rougher towels dry you properly?</h2>'+
+ '<div class="stat"><span class="big">~5 hrs</span><span>for a waffle towel (Onsen) to dry, vs about 15 to 24 hrs for plush terry towels. Wirecutter home test.</span></div>'+
+ ul(['Rougher weaves are already described as a feature: CNN Underscored calls a waffle weave "an every-time-you-dry exfoliating cloth for both face and body".',
+  'Linen is described as the choice for a "quick, brisk dry": Homes & Gardens.',
+  'Turkish peshtemal towels are lighter, dry faster than thick cotton and have a slightly rougher, gently exfoliating surface: NBC Select and Today.',
+  'Open-weave towels are also much less bulky: Wirecutter found about half the folded bulk of a terry towel.'])+
+ '<div class="gap"><b>Not proven yet:</b> we have no samples, no drying test and no photos of our own. First test: order 2 to 3 sample fabrics and time how long each takes to dry.</div></div>'+
+ '<div class="card"><span class="tag">Proof there is demand</span><h2>Do people pay to fix a damp, musty towel?</h2>'+
+ '<div class="stat"><span class="big">$747,205</span><span>raised on Kickstarter in 2017 by Onsen from 6,209 backers (goal $25,000) with the line "No More Musty Towels".</span></div>'+
+ '<div class="stat"><span class="big">4.7 / 5</span><span>from 4,300+ reviews on Onsen\'s own site (brand-hosted, not independent).</span></div>'+
+ ul(['Wirecutter has recommended Onsen\'s waffle towel since 2018.',
+  'Waffle towels sell at every price point, from about $12 to $16 at Target to $59 per bath towel at Onsen, so the category is large and proven.',
+  'Plenty of buyers complain about towels that stay damp, smell, or are bulky: the pain is real. (From reviews and forums, not measured by us.)'])+
+ '<div class="gap"><b>Not proven yet:</b> nobody sells a towel as "scratchy, but it dries you". Either that is an open gap or nobody wants it. First test: a small ad and a waitlist page to see if people click and sign up.</div></div>'+
+ '</div>'+
+ '<p class="note" style="margin-top:1rem">Sources: Wirecutter, CNN Underscored, Homes &amp; Gardens, NBC Select, Today, Kickstarter and Onsen\'s own site, via research on 14 to 15 Dec 2026. Draft, judgement and secondary research, not our own data.</p>'}
 function go(k,sub){[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));location.hash=sub||k;window.scrollTo(0,0);
+ if(k==='brand'){o.innerHTML=brandPage();return}
  if(k==='avatars'){
   if(sub){o.innerHTML=full(A.find(x=>x.key===sub));return}
   const hero=avatars[0],subs=avatars.slice(1);
@@ -72,5 +104,5 @@ function go(k,sub){[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.
   cur.ads.map((a,i)=>'<div class="card ad"><span class="tag">'+esc(cur.name)+' #'+(i+1)+'</span><h3>'+esc(a.title)+'</h3><img src="'+esc(a.image)+'" alt="'+esc(a.title)+'"><p class="note">Added '+esc(a.added)+'. Source: '+esc(a.source)+'. Reference only, not for our ads.</p><b>What works / how we use it</b>'+ul(a.notes)+'</div>').join('')+'</div>';return}
  o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+p.sections.map((s,i)=>sec(s,i===0)).join('');}
 const h0=location.hash.slice(1);
-if(avatars.some(a=>a.key===h0))go('avatars',h0);else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('avatars');
+if(h0==='brand')go('brand');else if(avatars.some(a=>a.key===h0))go('avatars',h0);else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
 </script></body></html>

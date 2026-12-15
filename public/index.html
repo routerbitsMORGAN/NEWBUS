@@ -60,6 +60,7 @@ table{border-collapse:collapse;margin-top:.4rem}th{text-align:left;padding:.2rem
 .cs-ad{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;text-align:left;box-shadow:0 1px 3px rgba(0,40,90,.07)}
 .cs-stage{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .55rem;border-radius:999px;color:#fff}
 .cs-s1{background:#8a97aa}.cs-s2{background:#4FA8E8}.cs-s3{background:#0057B8}.cs-s4{background:#1c2736}
+.cs-type{display:inline-block;margin-left:.4rem;font-size:.68rem;font-weight:700;color:#8a5a00;background:#fff4e0;border:1px solid #f0d9a8;border-radius:999px;padding:.12rem .55rem}
 .cs-rt{border-color:#1c2736;box-shadow:0 3px 10px rgba(28,39,54,.18)}.cs-rt small{color:#1c2736}
 .cs-aud{display:flex;gap:.3rem;justify-content:center;flex-wrap:wrap;margin-top:.35rem}.cs-aud span{font-size:.65rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#eef2f7;color:#1c2736;border-radius:999px;padding:.12rem .5rem}
 .cs-ad p{margin:.4rem 0 .15rem;font-size:.85rem;color:var(--ink);min-height:2.6em}
@@ -458,7 +459,7 @@ h+='<div class="cs-top"><small>Campaign level</small><b>The Rough Towel Company<
 sets.forEach(function(x,si){
 h+='<div class="cs-col"><div class="cs-set"><small>Ad set = concept</small><b>'+esc(x[0])+'</b></div><div class="cs-conn"></div><div class="cs-ads">';
 st.forEach(function(t,i){
-h+='<div class="cs-ad"><span class="cs-stage '+t[1]+'">'+t[0]+'</span><p>'+esc(x[2][i])+'</p><div class="cs-arrow">&#8595;</div><div class="cs-lp '+t[2]+'">'+t[3]+'</div><div class="cs-photo" data-k="'+si+'-'+i+'"></div></div>'});
+h+='<div class="cs-ad"><span class="cs-stage '+t[1]+'">'+t[0]+'</span>'+(i===0?'<span class="cs-type">Example: native static</span>':'')+'<p>'+esc(x[2][i])+'</p><div class="cs-arrow">&#8595;</div><div class="cs-lp '+t[2]+'">'+t[3]+'</div><div class="cs-photo" data-k="'+si+'-'+i+'"></div></div>'});
 h+='</div></div>'});
 h+='<div class="cs-col"><div class="cs-set cs-rt"><small>Ad set = retargeting</small><b>Past 90 days, BOF</b><div class="cs-aud"><span>Product aware</span><span>Most aware</span></div></div><div class="cs-conn"></div><div class="cs-ads">';
 rt.forEach(function(n,i){

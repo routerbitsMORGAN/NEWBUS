@@ -35,7 +35,7 @@ table{border-collapse:collapse;margin-top:.4rem}th{text-align:left;padding:.2rem
 .brandhero .kicker{display:inline-block;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:999px;padding:.25rem .9rem;font-size:.85rem;margin-bottom:1rem}
 .brandhero h2{font-size:clamp(2.4rem,8vw,5.5rem);line-height:1.02;letter-spacing:-.03em;color:var(--ink);margin:0}
 .brandhero h2 em{font-style:normal;color:var(--blue)}
-.brandhero .slogan{font-size:clamp(1.4rem,3.6vw,2.2rem);font-weight:800;letter-spacing:-.01em;color:var(--blue);margin:1.1rem auto 0;max-width:none}.brandhero p{max-width:640px;margin:1rem auto 0;color:var(--muted);font-size:1.05rem}
+.brandhero .slogan{font-size:clamp(1.4rem,3.6vw,2.2rem);font-weight:800;letter-spacing:-.01em;color:var(--blue);margin:1.1rem auto 0;max-width:none}.brandhero .descr{font-size:clamp(1.1rem,2.4vw,1.5rem);font-weight:700;color:var(--ink);margin:.7rem auto 0;max-width:none}.brandhero p{max-width:640px;margin:1rem auto 0;color:var(--muted);font-size:1.05rem}
 .proofhead{margin:1.6rem 0 .2rem;font-size:1.6rem;color:var(--ink)}
 .proofgrid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
 .proofgrid .card h2{font-size:1.15rem}
@@ -138,7 +138,7 @@ const PAINS=[
 "Not trusting reviews and \"luxury\" marketing."
 ];
 function brandPage(){
- return '<div class="brandhero"><span class="kicker">New brand: The Rough Towel Co.</span><h2>Scratchy towels that <em>actually dry you</em></h2><p class="slogan">Soft moves, rough removes.</p><p>Crisp, firm, fast-drying towels for people done with damp, heavy, musty plush. Draft concept, not a finished brand.</p></div>'+
+ return '<div class="brandhero"><span class="kicker">New brand</span><h2>The Rough <em>Towel Co.</em></h2><p class="slogan">Soft moves, rough removes.</p><p class="descr">Scratchy towels that actually dry you.</p><p>Crisp, firm, fast-drying towels for people done with damp, heavy, musty plush. Draft concept, not a finished brand. Name and slogan chosen, not yet checked for domain or trademark.</p></div>'+
  '<div class="card" style="margin-bottom:1rem"><span class="tag">Our potential positioning</span><h2>Described as pains</h2><ul>'+PAINS.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="note" style="margin-top:.8rem">Positioning note: heavy on social proof.</p></div>'+
  '<h2 class="proofhead">Social proof</h2><p class="note">Proof from the category and from other brands. None of it is our own product yet, and it is marked that way below.</p>'+
  '<div class="grid proofgrid">'+

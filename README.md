@@ -1,5 +1,5 @@
 # NEWBUS
 
-New Business Dash: avatar profiles for the jewellery brand. Served from `public/` on Cloudflare.
+New Business Dash for The Rough Towel Company: brand, proof, product research and product links. Served from `public/` on Cloudflare.
 
 Build command is empty: this is a static site.

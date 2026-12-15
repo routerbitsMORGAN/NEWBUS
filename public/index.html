@@ -216,6 +216,12 @@ const AVB={
   "Whether the same person suits the UK, the US or both."
  ]
 };
+const WEAVES=[
+["Plain weave","Flat, coarse and firm, particularly with linen."],
+["Waffle weave","Raised, grid-like texture with a pronounced textured feel."],
+["Short-loop terry weave","Dense, scratchy, traditional towel texture."],
+["Ribbed weave","Raised ridges that create friction against the skin."]
+];
 function brandPage(){
  return '<div class="brandhero"><span class="kicker">New brand</span><h2 class="wordmark"><span class="lb">The Rough</span> <em>Towel Company</em></h2><p class="slogan">Soft moves, rough removes.</p><p class="descr">Scratchy towels that actually dry you.</p><p>Crisp, firm, fast-drying towels for people done with damp, heavy, musty plush. Draft concept, not a finished brand. Name and slogan chosen, not yet checked for domain or trademark.</p></div>'+
  '<div class="card wide" style="margin-bottom:1rem"><span class="tag">Avatar building</span><h2>Main avatar: '+esc(AVB.name)+'</h2>'+
@@ -230,6 +236,12 @@ function brandPage(){
  '<div class="gap"><b>Still unknown:</b><ul style="margin:.3rem 0 0">'+AVB.unknown.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>'+
  '<div class="card" style="margin-bottom:1rem"><span class="tag">UP: Unique positioning</span><h2>How the brand will be positioned</h2><ul>'+UP.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="note" style="margin-top:.8rem">Claims to prove with our own drying and smell tests before they go in ads. The smell and drying-speed points are what people say on Reddit, not something we have measured.</p></div>'+
  '<div class="card" style="margin-bottom:1rem"><span class="tag">Our potential positioning</span><h2>Described as pains</h2><ul>'+PAINS.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="note" style="margin-top:.8rem">Positioning note: heavy on social proof.</p></div>'+
+ '<div class="card wide" style="margin-bottom:1rem"><span class="tag">Product development</span><h2>Which weave? The roughest towel weave designs</h2>'+
+ '<p class="note">General guide from the owner\'s research (source not shown on the screenshot). Not tested by us yet.</p>'+
+ '<div class="qgrid"><div><ul>'+WEAVES.map(w=>'<li><b>'+esc(w[0])+'</b>: '+esc(w[1])+'</li>').join('')+'</ul>'+
+ '<h3 style="margin-top:1rem">Next steps</h3>'+ul(['Order sample swatches or small towels of each weave.','Test each one for drying speed, how it feels on the skin, and how it looks after 10 washes with no softener.','Pick one or two weaves to take to a supplier, then ask about weight (GSM), cotton type and minimum order.'])+
+ '<div class="gap"><b>Open question:</b> which weave dries you best <i>and</i> stays rough after washing? The Reddit proof says rough and thin, with no softener. Waffle is the crowded one (Onsen and others), so plain weave or short-loop terry may be the easiest way to stand out.</div></div>'+
+ '<div class="shots"><figure><a href="img/proof/20-roughest-weave-designs.png" target="_blank" rel="noopener"><img loading="lazy" src="img/proof/20-roughest-weave-designs.png" alt="The roughest towel weave designs: plain, waffle, short-loop terry and ribbed"></a><figcaption>The roughest towel weave designs: plain, waffle, short-loop terry, ribbed.</figcaption></figure></div></div></div>'+
  '<h2 class="proofhead">Social proof</h2><p class="note">Proof from the category and from other brands. None of it is our own product yet, and it is marked that way below.</p>'+
  '<div class="grid proofgrid">'+
  '<div class="card"><span class="tag">Soft proof of concept</span><h2>Do firm, rougher towels dry you properly?</h2>'+

@@ -137,8 +137,15 @@ const PAINS=[
 "Decision fatigue: too many near-identical brands and claims.",
 "Not trusting reviews and \"luxury\" marketing."
 ];
+const UP=[
+"Anti musty smell, especially in cold damp British houses and humid bathrooms.",
+"Rougher material doesn’t trap smells like fluffy does.",
+"Dries you considerably better than softer towels.",
+"Rougher towels dry quicker than soft, fuzzy ones."
+];
 function brandPage(){
  return '<div class="brandhero"><span class="kicker">New brand</span><h2 class="wordmark"><span class="lb">The Rough</span> <em>Towel Company</em></h2><p class="slogan">Soft moves, rough removes.</p><p class="descr">Scratchy towels that actually dry you.</p><p>Crisp, firm, fast-drying towels for people done with damp, heavy, musty plush. Draft concept, not a finished brand. Name and slogan chosen, not yet checked for domain or trademark.</p></div>'+
+ '<div class="card" style="margin-bottom:1rem"><span class="tag">UP: Unique positioning</span><h2>How the brand will be positioned</h2><ul>'+UP.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="note" style="margin-top:.8rem">Claims to prove with our own drying and smell tests before they go in ads. The smell and drying-speed points are what people say on Reddit, not something we have measured.</p></div>'+
  '<div class="card" style="margin-bottom:1rem"><span class="tag">Our potential positioning</span><h2>Described as pains</h2><ul>'+PAINS.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="note" style="margin-top:.8rem">Positioning note: heavy on social proof.</p></div>'+
  '<h2 class="proofhead">Social proof</h2><p class="note">Proof from the category and from other brands. None of it is our own product yet, and it is marked that way below.</p>'+
  '<div class="grid proofgrid">'+

@@ -44,6 +44,34 @@ table{border-collapse:collapse;margin-top:.4rem}th{text-align:left;padding:.2rem
 .q{border-left:4px solid var(--blue);background:#f1f5fb;margin:.5rem 0;padding:.5rem .8rem;border-radius:6px}.q cite{display:block;color:var(--muted);font-size:.8rem;font-style:normal;margin-top:.25rem}.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:.2rem 1rem}.wide{grid-column:1/-1}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;align-items:start}.shots figure{margin:0;background:#0f1114;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.shots img{width:100%;display:block}.shots figcaption{background:#fff;color:var(--muted);font-size:.82rem;padding:.5rem .7rem}
 .gap{border-left:4px solid #e5a000;background:#fff8e6;padding:.5rem .8rem;border-radius:6px;margin-top:.8rem;font-size:.92rem}
+
+.cs{--c1:#0057B8;--c2:#4FA8E8;text-align:center}
+.cs-top{display:inline-block;background:linear-gradient(135deg,#0057B8,#4FA8E8);color:#fff;border-radius:14px;padding:.8rem 2.2rem;box-shadow:0 6px 18px rgba(0,87,184,.25)}
+.cs-top small,.cs-set small{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:700}
+.cs-top b{font-size:1.15rem}
+.cs-line{width:2px;height:26px;background:#b9c7da;margin:0 auto}
+.cs-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;position:relative;padding-top:26px}
+.cs-cols:before{content:"";position:absolute;top:0;left:16.66%;right:16.66%;height:2px;background:#b9c7da}
+.cs-col{position:relative;display:flex;flex-direction:column;align-items:center}
+.cs-col:before{content:"";position:absolute;top:-26px;left:50%;width:2px;height:26px;background:#b9c7da}
+.cs-set{background:#fff;border:2px solid var(--c1);border-radius:12px;padding:.65rem 1rem;width:100%;box-shadow:0 3px 10px rgba(0,87,184,.12)}
+.cs-set small{color:var(--c1);opacity:1}.cs-set b{display:block;font-size:1rem;color:var(--ink)}
+.cs-ads{display:flex;flex-direction:column;gap:.9rem;width:100%}
+.cs-ad{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;text-align:left;box-shadow:0 1px 3px rgba(0,40,90,.07)}
+.cs-stage{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .55rem;border-radius:999px;color:#fff}
+.cs-s1{background:#8a97aa}.cs-s2{background:#4FA8E8}.cs-s3{background:#0057B8}
+.cs-ad p{margin:.4rem 0 .15rem;font-size:.85rem;color:var(--ink);min-height:2.6em}
+.cs-photo{margin-top:.5rem;border:2px dashed #b9c7da;border-radius:10px;min-height:90px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.2rem;cursor:pointer;color:#8aa0bd;font-size:.75rem;font-weight:700;background:#f9fbfe;overflow:hidden;position:relative}
+.cs-photo:hover{border-color:var(--blue);color:var(--blue)}
+.cs-photo img{width:100%;display:block}
+.cs-photo .rm{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:6px;font-size:.7rem;padding:.15rem .45rem;cursor:pointer}
+.cs-arrow{text-align:center;color:#8aa0bd;font-size:1rem;line-height:1;margin:.25rem 0}
+.cs-lp{border-radius:8px;padding:.4rem .6rem;font-size:.8rem;font-weight:700;text-align:center}
+.cs-lp.ed{background:#fff4e0;border:1px dashed #e0a030;color:#8a5a00}
+.cs-lp.pdp{background:#e6f1ff;border:1px solid #0057B8;color:#0057B8}
+.cs-conn{width:2px;height:14px;background:#b9c7da;margin:0 auto}
+.cs-key{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:1.2rem}
+@media(max-width:900px){.cs-cols{grid-template-columns:1fr}.cs-cols:before,.cs-col:before{display:none}}
 </style></head><body>
 <header style="display:flex;align-items:center;gap:.9rem"><img src="img/logo-icon-white.png" alt="The Rough Towel Company logo" style="height:64px;width:auto;display:block"><div><h1>The Rough Towel Company</h1><p>Soft moves, rough removes.</p></div></header>
 <main><p class="note">Drafts built from judgement and Reddit research, not measured data. Photos are reference only, not for ads. Product, materials and price still to confirm.</p>
@@ -56,7 +84,7 @@ const ul=a=>'<ul>'+a.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
 const linkify=s=>esc(s).replace(/(https:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">link</a>');
 const ulL=a=>'<ul>'+a.map(i=>'<li>'+linkify(i)+'</li>').join('')+'</ul>';
 const pages=A.filter(x=>x.tab);
-const TABS=[{k:'brand',n:'Brand'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'},{k:'concepts',n:'Concepts'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
+const TABS=[{k:'brand',n:'Brand'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'},{k:'concepts',n:'Concepts'},{k:'campaign',n:'Campaign structure'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
 TABS.forEach(x=>{const b=document.createElement('button');b.textContent=x.n;b.onclick=()=>go(x.k);b.dataset.k=x.k;t.appendChild(b)});
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function tick(k,el){store(k,el.checked?'1':'0');el.parentNode.style.textDecoration=el.checked?'line-through':'none';el.parentNode.style.color=el.checked?'#889':''}
@@ -415,6 +443,26 @@ const MUSTYISSUES=[
 ['When to give up','At what point do you give up on them?','r/CleaningTips, 3y ago'],
 ['Open question on material','what type of material would you recommend for future purchases?','r/CleaningTips, 2y ago']
 ];
+
+function campaignPage(){
+const sets=[
+['Musty-towel haters','Thin, so it dries fast, even in a cold, damp house.',['Does your towel smell musty a day after washing?','Why your towel never dries between showers','Thin and rough, so it dries before the next shower']],
+['Scratchy-towel fans','Thin and rough, so it dries you in one go.',['You like rough towels. Nobody sells them.','Soft towels just move the wet around','Soft moves, rough removes']],
+['Body acne sufferers','Thin and rough, so it dries fast and lifts off dead skin.',['Is your towel part of your body acne?','A damp towel sits on skin you are trying to keep clean','A thin, dry towel for every shower']]];
+const st=[['Unaware','cs-s1','ed','Editorial (advertorial) page'],['Problem aware','cs-s2','pdp','Product page (PDP)'],['Solution aware','cs-s3','pdp','Product page (PDP)']];
+let h='<div class="card cs"><h3 style="margin:0 0 .3rem;text-align:left">Campaign structure</h3><p class="muted" style="text-align:left;margin:0 0 1.2rem">One campaign, one ad set per concept, three ads per ad set (one per stage of awareness). Ad wording below is a placeholder for now. Click a dashed box to add a photo of that page; photos stay in your own browser only.</p>';
+h+='<div class="cs-top"><small>Campaign level</small><b>The Rough Towel Company</b></div><div class="cs-line"></div><div class="cs-cols">';
+sets.forEach(function(x,si){
+h+='<div class="cs-col"><div class="cs-set"><small>Ad set = concept</small><b>'+esc(x[0])+'</b></div><div class="cs-conn"></div><div class="cs-ads">';
+st.forEach(function(t,i){
+h+='<div class="cs-ad"><span class="cs-stage '+t[1]+'">'+t[0]+'</span><p>'+esc(x[2][i])+'</p><div class="cs-arrow">&#8595;</div><div class="cs-lp '+t[2]+'">'+t[3]+'</div><div class="cs-photo" data-k="'+si+'-'+i+'"></div></div>'});
+h+='</div></div>'});
+h+='</div><div class="cs-key"><span><b style="color:#8a5a00">Dashed</b> = editorial page (unaware ads)</span><span><b style="color:#0057B8">Solid blue</b> = product page (problem and solution aware ads)</span></div></div>';
+setTimeout(csPhotos,0);return h}
+function csPhotos(){document.querySelectorAll('.cs-photo').forEach(function(b){var k='csphoto:'+b.dataset.k,v=null;try{v=localStorage.getItem(k)}catch(e){}
+if(v){b.innerHTML='<img src="'+v+'" alt="Landing page photo"><button class="rm" type="button">Remove</button>';b.querySelector('.rm').onclick=function(ev){ev.stopPropagation();try{localStorage.removeItem(k)}catch(e){}csPhotos()}}
+else b.innerHTML='<span style="font-size:1.3rem">+</span><span>Add a photo of this page</span>';
+b.onclick=function(){var f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=function(){var fl=f.files[0];if(!fl)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var w=Math.min(520,im.width),c=document.createElement('canvas');c.width=w;c.height=Math.round(im.height*w/im.width);c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{localStorage.setItem(k,c.toDataURL('image/jpeg',.8))}catch(e){alert('Could not save the photo here (browser storage is full).')}csPhotos()};im.src=r.result};r.readAsDataURL(fl)};f.click()}})}
 let CONCEPT='musty';
 function conceptsPage(){
  const svg='<svg viewBox="0 0 320 250" style="width:100%;max-width:320px;flex:none" role="img" aria-label="Persona, Angle and Offer overlap to make a concept"><circle cx="112" cy="92" r="72" fill="#0057B8" fill-opacity=".14" stroke="#0057B8" stroke-width="2"/><circle cx="208" cy="92" r="72" fill="#4FA8E8" fill-opacity=".18" stroke="#4FA8E8" stroke-width="2"/><circle cx="160" cy="162" r="72" fill="#ABABAB" fill-opacity=".25" stroke="#8a8a8a" stroke-width="2"/><circle cx="160" cy="118" r="26" fill="#0057B8"/><text x="62" y="66" font-size="15" font-weight="700" fill="#0057B8">Persona</text><text x="226" y="66" font-size="15" font-weight="700" fill="#2b86c9">Angle</text><text x="132" y="226" font-size="15" font-weight="700" fill="#555">Offer</text><text x="160" y="122" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">CONCEPT</text></svg>';
@@ -550,6 +598,7 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar')?
  if(k==='motive'){o.innerHTML=motivePage();return}
  if(k==='soph'){o.innerHTML=sophPage();return}
  if(k==='concepts'){o.innerHTML=conceptsPage();return}
+ if(k==='campaign'){o.innerHTML=campaignPage();return}
  const p=A.find(x=>x.key===k);
  if(p.swipes&&!p.swipes.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div><div class="card"><p class="note">No ads saved yet. Towel ads worth learning from (Onsen, Parachute, Brooklinen) will go here.</p></div>';return}
  if(p.swipes){const cur=p.swipes.find(x=>x.key===sub)||p.swipes[0];
@@ -559,5 +608,5 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar')?
  if(!p.sections.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><p class="note">Nothing here yet.</p></div>';return}
  o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+p.sections.map((s,i)=>sec(s,i===0)).join('');}
 const h0=location.hash.slice(1);
-if(h0==='brand')go('brand');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='concepts')go('concepts');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
+if(h0==='brand')go('brand');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='concepts')go('concepts');else if(h0==='campaign')go('campaign');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
 </script></body></html>

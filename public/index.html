@@ -56,7 +56,7 @@ const ul=a=>'<ul>'+a.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
 const linkify=s=>esc(s).replace(/(https:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">link</a>');
 const ulL=a=>'<ul>'+a.map(i=>'<li>'+linkify(i)+'</li>').join('')+'</ul>';
 const pages=A.filter(x=>x.tab);
-const TABS=[{k:'brand',n:'Brand'},{k:'avatar',n:'Avatar'},{k:'soph',n:'Market sophistication'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
+const TABS=[{k:'brand',n:'Brand'},{k:'avatar',n:'Avatar'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
 TABS.forEach(x=>{const b=document.createElement('button');b.textContent=x.n;b.onclick=()=>go(x.k);b.dataset.k=x.k;t.appendChild(b)});
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function tick(k,el){store(k,el.checked?'1':'0');el.parentNode.style.textDecoration=el.checked?'line-through':'none';el.parentNode.style.color=el.checked?'#889':''}
@@ -305,11 +305,19 @@ function HERO(){
 
 function MOTIVE(){
  const h='font-weight:700;color:var(--blue);margin:.9rem 0 .2rem';
- return '<div class="card wide" style="margin-bottom:1rem"><span class="tag">Draft</span><h2>Buying motivator</h2>'+
- '<div style="'+h+'">[Make own tab!]</div><p style="margin:0">Move this to its own tab once it is settled.</p>'+
- '<div style="'+h+'">Really decide where this product sits first</div><ul style="margin:.2rem 0 0"><li>Draft guess: fixing an annoyance and wanting it to just work (cortisol, order and stability), with a pull towards feeling fresh and settled (oxytocin, comfort).</li><li>Not a thrill buy. They want it reliable, so name the failure first, then the mechanism, with proof.</li><li>Judgement from the social proof, not measured data.</li></ul></div>'}
+ const q=(x,y,c,t1,t2,al)=>'<rect x="'+x+'" y="'+y+'" width="150" height="150" fill="'+c+'"/><text x="'+(al==='r'?x+142:x+8)+'" y="'+(t2[1]==='t'?y+18:y+132)+'" font-size="11" font-weight="700" fill="#0057B8" text-anchor="'+(al==='r'?'end':'start')+'">'+t1+'</text><text x="'+(al==='r'?x+142:x+8)+'" y="'+(t2[1]==='t'?y+31:y+145)+'" font-size="8.5" fill="#556" text-anchor="'+(al==='r'?'end':'start')+'">'+t2[0]+'</text>';
+ const svg='<svg viewBox="0 0 440 380" style="width:100%;max-width:440px;display:block;margin:auto" font-family="inherit">'+
+  '<text x="220" y="22" font-size="12" text-anchor="middle" fill="#333">Action</text><text x="220" y="372" font-size="12" text-anchor="middle" fill="#333">Rest</text>'+
+  '<text x="34" y="195" font-size="12" text-anchor="middle" fill="#333">Pleasure</text><text x="406" y="195" font-size="12" text-anchor="middle" fill="#333">Control</text>'+
+  '<g transform="translate(0,0)">'+q(70,30,'#E6F0FB','DOPAMINE',['Inspiration & ease','t'])+q(220,30,'#CFE2F6','TESTOSTERONE',['Enforcement & influence','t'],'r')+q(70,180,'#E6F0FB','OXYTOCIN',['Harmony & security','b'])+q(220,180,'#A9CBEF','CORTISOL',['Order & stability','b'],'r')+'</g>'+
+  '<rect x="70" y="30" width="300" height="300" fill="none" stroke="#9db6d3" rx="14"/>'+
+  '<circle cx="282" cy="262" r="14" fill="#0057B8" stroke="#fff" stroke-width="3"/><text x="282" y="267" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text></svg>';
+ return '<div class="card wide" style="margin-bottom:1rem"><span class="tag">Draft</span><h2>Buying motivator</h2><p class="note" style="margin:.2rem 0 1rem">Where The Rough Towel Company sits on the buyer motive map: from action to rest, and from pleasure to control.</p>'+
+ '<div style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center"><div style="flex:1 1 320px">'+svg+'</div><div style="flex:1 1 280px"><p style="margin:0 0 .6rem"><b>1. The Rough Towel Company</b> · Cortisol, with a pull towards oxytocin: fixing an annoyance and wanting it to just work, then feeling fresh and settled.</p>'+
+ '<div style="'+h+'">Really decide where this product sits first</div><ul style="margin:.2rem 0 0"><li>Draft guess: fixing an annoyance and wanting it to just work (cortisol, order and stability), with a pull towards feeling fresh and settled (oxytocin, comfort).</li><li>Not a thrill buy. They want it reliable, so name the failure first, then the mechanism, with proof.</li><li>Judgement from the social proof, not measured data.</li></ul></div></div></div>'}
 
-function avatarPage(){return HERO()+MOTIVE()}
+function avatarPage(){return HERO()}
+function motivePage(){return MOTIVE()}
 
 const SOPH=[['Onsen','“No more musty towels”, “dries 2x faster than terry”, “up to 45% stronger”, “America’s #1 Waffle Towel”','The towel dries itself'],['Brooklinen Ultralight','Lighter 320 GSM alternative to plush; named fastest drying by one reviewer','The towel dries itself'],['Pottery Barn HydroCotton','Quick-dry plush terry','The towel dries itself'],['Parachute, Brooklinen waffle','Lightweight waffle, long-staple cotton','Light, premium look'],['Frontgate, Boll & Branch','Plush, hotel-soft terry','Softness and luxury'],['The Citizenry','Imabari, Japan-made waffle','Craft and origin'],['Coyuchi','GOTS organic cotton','Sustainability'],['Target Casaluna','Waffle at about $12 to $16','Price']];
 const STAGES=[['1','First to claim it','“A towel that dries you.” Just say it.'],['2','Others copy the claim','Say it bigger: “dries you faster”.'],['3','Claim is believed less, so give the mechanism','“Why” it works: waffle weave, no softener.'],['4','Mechanism is copied, so give proof and numbers','“5 hours vs 15 to 24”, test results.'],['5','Buyers are sceptical of everything','Identify with the buyer, not the product.']];
@@ -322,6 +330,7 @@ function sophPage(){
 function go(k,sub){[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));location.hash=sub||k;window.scrollTo(0,0);
  if(k==='brand'){o.innerHTML=brandPage();return}
  if(k==='avatar'){o.innerHTML=avatarPage();return}
+ if(k==='motive'){o.innerHTML=motivePage();return}
  if(k==='soph'){o.innerHTML=sophPage();return}
  const p=A.find(x=>x.key===k);
  if(p.swipes&&!p.swipes.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div><div class="card"><p class="note">No ads saved yet. Towel ads worth learning from (Onsen, Parachute, Brooklinen) will go here.</p></div>';return}
@@ -332,5 +341,5 @@ function go(k,sub){[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.
  if(!p.sections.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><p class="note">Nothing here yet.</p></div>';return}
  o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+p.sections.map((s,i)=>sec(s,i===0)).join('');}
 const h0=location.hash.slice(1);
-if(h0==='brand')go('brand');else if(h0==='avatar')go('avatar');else if(h0==='soph')go('soph');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
+if(h0==='brand')go('brand');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
 </script></body></html>

@@ -42,6 +42,7 @@ table{border-collapse:collapse;margin-top:.4rem}th{text-align:left;padding:.2rem
 .big{white-space:nowrap;font-size:1.9rem;font-weight:800;color:var(--blue);line-height:1.1}
 .stat{display:flex;gap:.8rem;align-items:baseline;margin:.6rem 0}.stat span:last-child{color:var(--muted);font-size:.92rem}
 .q{border-left:4px solid var(--blue);background:#f1f5fb;margin:.5rem 0;padding:.5rem .8rem;border-radius:6px}.q cite{display:block;color:var(--muted);font-size:.8rem;font-style:normal;margin-top:.25rem}.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:.2rem 1rem}.wide{grid-column:1/-1}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;align-items:start}.shots figure{margin:0;background:#0f1114;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.shots img{width:100%;display:block}.shots figcaption{background:#fff;color:var(--muted);font-size:.82rem;padding:.5rem .7rem}
 .gap{border-left:4px solid #e5a000;background:#fff8e6;padding:.5rem .8rem;border-radius:6px;margin-top:.8rem;font-size:.92rem}
 </style></head><body>
 <header><h1>New Business Dash</h1><p>Plus-size jewelry for American women 40 to 60: rings and bracelets made for real hands.</p></header>
@@ -93,6 +94,19 @@ const Q=[
 ["Fabric softeners and dryer sheets usually have a lot of oil in them. Stops static and smells nice but terrible for absorbency.","r/unpopularopinion, reply (2 upvotes), about 4 years ago"],
 ["I don’t think they have to be scratchy, but they can’t have that weird flimsy soft that dryer sheets give.","r/unpopularopinion, reply (2 upvotes), about 4 years ago"]
 ];
+const SH=[
+["01-changemyview-post.png","r/changemyview: “CMV: scratchy towels are better than soft towel” (679 upvotes, 103 comments), about 1 year ago"],
+["06-changemyview-top-reply.png","r/changemyview: the top reply (216 upvotes) on why old scratchy towels absorb well, and the 700 GSM towel suggestion"],
+["02-girlsurvivalguide-post.png","r/TheGirlSurvivalGuide: “how do i make my towels scratchy”, about 1 year ago"],
+["03-girlsurvivalguide-replies.png","r/TheGirlSurvivalGuide: replies on why people want scratchy towels (“they get wet and cold too fast”)"],
+["04-unpopularopinion-i-like-scratchy.png","r/unpopularopinion: “I like scratchy towels”, about 6 years ago"],
+["05-nostupidquestions-post.png","r/NoStupidQuestions: “How do I make my towels scratchy?”, about 7 years ago"],
+["07-homemaking-post.png","r/homemaking: “Looking for bath towels that are just a little scratchy”, about 4 years ago"],
+["08-unpopularopinion-old-scratchy-post.png","r/unpopularopinion: “I love old scratchy towels and I hate new soft ones”, about 7 years ago"],
+["09-unpopularopinion-old-scratchy-comments.png","Same thread (183 upvotes, 31 comments): the post and first replies"],
+["10-unpopularopinion-old-scratchy-replies.png","Same thread: more replies (“layer of un-dried wetness”, towel fluff, washcloths)"],
+["11-unpopularopinion-superior-post.png","r/unpopularopinion: “Scratchy towels are superior to soft towels” (50 upvotes, 16 comments), about 4 years ago"]
+];
 function brandPage(){
  return '<div class="brandhero"><span class="kicker">New brand</span><h2>Scratchy towels that <em>actually dry you</em></h2><p>Crisp, firm, fast-drying towels for people done with damp, heavy, musty plush. Draft concept, not a finished brand.</p></div>'+
  '<h2 class="proofhead">Social proof</h2><p class="note">Proof from the category and from other brands. None of it is our own product yet, and it is marked that way below.</p>'+
@@ -120,6 +134,7 @@ function brandPage(){
  '<h3 style="margin-top:1rem">Why it works, according to the top reply (216 upvotes)</h3>'+
  ul(['Softness comes from three things: cotton quality, weave, and coatings or softeners put on to feel soft in the shop.','Coatings make a towel less absorbent and wash out over time, which is why old "scratchy" towels absorb well.','A heavy, high-GSM terry towel with no softener should beat both a thin towel and a shop-soft towel at drying you. This is one Reddit commenter\'s explanation, not tested by us.','Another reply links a 700 GSM, 100% combed organic cotton towel made in Portugal at about 20 euros (out of stock). The original poster said they would buy one but that it "looks like any other towel", so the look of the product matters too.','A second thread says the same about softeners: fabric softeners and dryer sheets contain oil that makes towels bad at absorbing. One commenter there adds that towels do not have to be scratchy, they just must not have the flimsy dryer-sheet softness. So the real selling point may be "no softener, dries you properly", with scratchy as the feel.'])+
  '<div class="gap"><b>What this tells us:</b> people want the feel and the drying, and some will pay more for it (one poster is "willing to invest"). A product to test: uncoated, no-softener cotton with a firm, crisp finish. Pricing, size of the group and who buys are not known yet.</div></div>'+
+ '<div class="card wide" style="margin-top:1rem"><span class="tag">Screenshots</span><h2>The Reddit threads (all 11 screenshots)</h2><p class="note">Click an image to open it full size. Reddit posts are public; the screenshots were captured by the owner.</p><div class="shots">'+SH.map(x=>'<figure><a href="img/proof/'+x[0]+'" target="_blank" rel="noopener"><img loading="lazy" src="img/proof/'+x[0]+'" alt="'+esc(x[1])+'"></a><figcaption>'+esc(x[1])+'</figcaption></figure>').join('')+'</div></div>'+
  '<p class="note" style="margin-top:1rem">Sources: Wirecutter, CNN Underscored, Homes &amp; Gardens, NBC Select, Today, Kickstarter, Onsen\'s own site, and Reddit (r/changemyview, r/unpopularopinion, r/TheGirlSurvivalGuide, r/NoStupidQuestions, r/homemaking), via research on 14 to 15 Dec 2026. Draft, judgement and secondary research, not our own data.</p>'}
 function go(k,sub){[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));location.hash=sub||k;window.scrollTo(0,0);
  if(k==='brand'){o.innerHTML=brandPage();return}

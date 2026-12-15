@@ -107,8 +107,20 @@ const SH=[
 ["10-unpopularopinion-old-scratchy-replies.png","Same thread: more replies (“layer of un-dried wetness”, towel fluff, washcloths)"],
 ["11-unpopularopinion-superior-post.png","r/unpopularopinion: “Scratchy towels are superior to soft towels” (50 upvotes, 16 comments), about 4 years ago"]
 ];
+const PAINS=[
+"The musty or sour smell, especially in humid bathrooms.",
+"It feels gross to reuse, and users worry about mildew or bacteria.",
+"Having to wash towels too often because they smell.",
+"Towels that smell even after washing.",
+"Too scratchy, or stiff after drying on a line.",
+"Hard to pack for travel, the gym or camping.",
+"Embarrassment when guests see old, grey, mismatched towels.",
+"Decision fatigue: too many near-identical brands and claims.",
+"Not trusting reviews and \"luxury\" marketing."
+];
 function brandPage(){
  return '<div class="brandhero"><span class="kicker">New brand</span><h2>Scratchy towels that <em>actually dry you</em></h2><p>Crisp, firm, fast-drying towels for people done with damp, heavy, musty plush. Draft concept, not a finished brand.</p></div>'+
+ '<div class="card" style="margin-bottom:1rem"><span class="tag">Our potential positioning</span><h2>Described as pains</h2><ul>'+PAINS.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="note" style="margin-top:.8rem">Positioning note: heavy on social proof.</p></div>'+
  '<h2 class="proofhead">Social proof</h2><p class="note">Proof from the category and from other brands. None of it is our own product yet, and it is marked that way below.</p>'+
  '<div class="grid proofgrid">'+
  '<div class="card"><span class="tag">Soft proof of concept</span><h2>Do firm, rougher towels dry you properly?</h2>'+

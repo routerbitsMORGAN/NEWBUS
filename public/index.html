@@ -428,11 +428,13 @@ function conceptsPage(){
  '<p style="margin:0 0 .5rem;font-size:1.05rem;font-weight:700">A concept is one specific person, the reason it matters to them, and how our towel fixes it, all lined up.</p>'+
  '<ul style="margin:0;padding-left:1.1rem"><li style="'+li+'"><b>Persona:</b> who it is for (one of our avatars).</li><li style="'+li+'"><b>Angle:</b> the frustration or reason it matters to them, in their own words.</li><li style="'+li+'"><b>Offer:</b> how our towel fixes it, with proof.</li></ul></div></div></div>'+
  '<div class="card" style="margin-top:1rem;border-left:4px solid #4FA8E8"><span class="tag">Note: formats</span><p style="margin:.5rem 0 0">Adding new formats can help us further a winning concept. A new format can even count as a new concept, because the format may appeal to a different pool of Instagram users and potential buyers.</p></div>';
- const subs=[['musty','Musty-towel haters'],['skin','Skin-first scrubbers'],['scratchy','Scratchy-towel fans']];
+ const subs=[['musty','Musty-towel haters'],['skin','Skin-first scrubbers'],['scratchy','Scratchy-towel fans'],['bodyacne','Body acne sufferers']];
  const nav='<div class="subnav" style="margin-top:1rem">'+subs.map(x=>'<button class="'+(CONCEPT===x[0]?'on':'')+'" onclick="setConcept(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>';
  let body;
  if(CONCEPT==='musty')body=conceptMusty();
  else if(CONCEPT==='scratchy')body=conceptScratchy();
+ else if(CONCEPT==='skin')body=conceptSkin();
+ else if(CONCEPT==='bodyacne')body=conceptBodyAcne();
  else body='<div class="card"><h2>'+subs.find(x=>x[0]===CONCEPT)[1]+'</h2><p class="note" style="margin:.3rem 0 0">Nothing here yet.</p></div>';
  return top+nav+body;
 }
@@ -462,6 +464,33 @@ function conceptScratchy(){
  PDPROOF.filter(g=>g.q.length).map((g,i)=>'<tr><td style="padding:.5rem 1rem .5rem 0;font-weight:700;vertical-align:top;width:210px;'+(i?bt:'')+'">'+esc(g.t)+'</td><td style="padding:.5rem 0;vertical-align:top;'+(i?bt:'')+'">'+esc(g.q[0][0])+' <span style="color:#777;font-size:.88rem">('+esc(g.q[0][1])+')</span></td></tr>').join('')+
  '</table></div>'+
  '<div class="card" style="margin-top:1rem"><span class="tag">Potential angles</span><p class="note" style="margin:.4rem 0 .8rem">Draft angles taken from the social proof on Reddit. Edit freely.</p><ol style="margin:0;padding-left:1.3rem">'+SCRATCHANGLES.map(r=>'<li style="margin:.55rem 0"><b>'+r[0]+'</b> '+r[1]+'</li>').join('')+'</ol></div>';
+}
+function qboxes(groups){
+ return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.8rem">'+groups.map(g=>'<div class="card" style="margin:0'+(g.q.length?'':';border:2px dashed #ABABAB;background:#fafafa')+'"><h3 style="margin:0">'+esc(g.t)+'</h3><p class="note" style="margin:.2rem 0 .5rem">'+esc(g.n)+' ('+g.q.length+' quote'+(g.q.length===1?'':'s')+')</p>'+(g.q.length?g.q.map(x=>'<div style="border-left:3px solid #4FA8E8;padding:.15rem 0 .15rem .7rem;margin:.45rem 0">'+esc(x[0])+'<div class="note" style="margin:.1rem 0 0">'+esc(x[1])+'</div></div>').join(''):'<p class="note" style="margin:0">Nothing on the dash yet.</p>')+'</div>').join('')+'</div>';
+}
+function poaTable(h,rows){
+ const th='padding:.5rem 1rem .5rem 0;font-weight:700;vertical-align:top;width:120px;color:#0057B8';
+ const bt='border-top:1px solid var(--line)';
+ return '<h2 style="margin:1.6rem 0 .6rem;font-size:1.35rem;letter-spacing:.02em;color:#0057B8">'+h+'</h2><div class="card" style="border:2px solid #0057B8"><table style="width:100%;border-collapse:collapse">'+rows.map((r,i)=>'<tr><td style="'+th+(i?';'+bt:'')+'">'+r[0]+'</td><td style="padding:.5rem 0;vertical-align:top;'+(i?bt:'')+'">'+r[1]+'</td></tr>').join('')+'</table></div>';
+}
+function conceptSkin(){
+ return poaTable('CONCEPT: Skin-first scrubbers',[['Persona','Want their skin to feel clean and refreshed.'],['Angle','They suspect a damp, dirty towel is getting in the way.'],['Offer','Thin and rough, so it’s dry and fresh every time, with nothing left on your skin.']])+
+ '<div class="card" style="margin-top:1rem"><span class="tag">Social proof backing it up</span><p class="note" style="margin:.4rem 0 .8rem">Every quote on the dash that relates to skin. Evidence is thin, and none of it mentions acne.</p>'+qboxes(SKINPROOF)+'</div>';
+}
+function conceptBodyAcne(){
+ const f=t=>SKINPROOF.find(g=>g.t.indexOf(t)===0);
+ const groups=[
+  {t:'Lifts off dead skin (backs the offer)',n:'One reply says a thin towel helps remove dead skin. Others say exfoliation.',q:[Qf('helps remove any dead skin'),Qf('exfoliating scrub'),Qf('a bit of an exfoliation'),Qf('also exfoliates')]},
+  {t:'Soft towels do not get them clean',n:'The closest we have to a skin complaint.',q:[Qf('can’t get clean with the soft ones'),Qf('Fluffy thick towels never dry your skin')]},
+  f('Damp towels feel gross'),
+  f('Build-up on the towel'),
+  f('Lint and fluff on the skin'),
+  {t:'Acne, breakouts, back and chest',n:'The gap. Waiting on Reddit posts from you.',q:[]},
+  f('Too harsh')
+ ].filter(Boolean);
+ return poaTable('CONCEPT: Body acne sufferers',[['Persona','Have breakouts on their back or chest.'],['Angle','<span style="color:#777">To decide, in their own words, from the social proof. Open to people who suspect their towel is part of the problem (problem aware).</span>'],['Offer','Thin and rough, so it dries fast and lifts off dead skin that fluffy towels just glide over.']])+
+ '<div class="card" style="margin-top:1rem"><span class="tag">Social proof already on the dash</span><p class="note" style="margin:.4rem 0 .8rem">Nothing here mentions acne yet. These are the quotes that relate to the offer and to how their skin feels.</p>'+qboxes(groups)+'</div>'+
+ '<div class="card" style="margin-top:1rem;border-left:4px solid #4FA8E8"><span class="tag">Careful with</span><ul style="margin:.5rem 0 0;padding-left:1.1rem"><li style="margin:.3rem 0">Do not say it prevents or treats acne. That is a health claim and we have no proof.</li><li style="margin:.3rem 0">Dermatology sites (acne.org, mindbodygreen) warn that physical scrubs and rough towels can irritate acne-prone skin. Keep the rub gentle.</li><li style="margin:.3rem 0">“Lifts off dead skin” rests on one reply and needs our own sample tests.</li></ul></div>';
 }
 function setConcept(k){CONCEPT=k;o.innerHTML=conceptsPage();window.scrollTo(0,0)}
 const MUSTYANGLES=[

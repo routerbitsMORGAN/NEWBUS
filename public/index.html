@@ -144,42 +144,90 @@ const UP=[
 "Rougher towels dry quicker than soft, fuzzy ones."
 ];
 const AVB={
- signals:[
-  "Soft, fluffy towels “don’t dry you, they just move the wet around”. This is the most repeated point, in almost every thread.",
-  "People who shower every day notice it most: “Rough definitely makes me feel more dry.”",
-  "Skin routine matters: “I want to be good and dry when I’m applying my lotion.” Some like the light exfoliation, some say “exfoliant is a step too far”.",
-  "Fluff and lint on wet skin is a separate annoyance. Soft towels also “get wet and cold too fast”.",
-  "Small spots are hard to dry with a thick towel (the ear and “towel origami” comment). Thin and light is easier to handle.",
-  "A group already hacks their towels to stay scratchy: cold wash, line-dry, no softener, no dryer sheets. They ask how to keep the feel (three separate “how do I make my towels scratchy?” threads).",
-  "They feel alone in the preference: “apparently nobody else does”, “my family calls me crazy”, “secretly prefer the sandpaper special”. An under-served, quiet minority.",
-  "Some will pay: “Willing to invest here, so am ok with towels that are pricier.” And Onsen shows premium towels sell at scale."
+ name:"The Properly-Dry Showerer",
+ working:"Working name. Rename it whenever you like.",
+ line:"Showers every day, judges a towel by one thing (does it actually dry me?) and is tired of soft, fluffy towels that just move the wet around.",
+ common:[
+  "They judge a towel by how well it dries, not by how soft or luxurious it feels.",
+  "They have tried soft and fluffy and been let down: “terrible decision”, “it doesn’t dry my skin”.",
+  "They feel it on their skin: still damp, cold, or covered in fluff after drying off.",
+  "They want to feel properly dry and a bit refreshed, often before putting lotion on.",
+  "They have worked out the cause and hack it themselves: cold wash, line-dry, no softener, no dryer sheets.",
+  "They prefer thin, light, simple towels that are easy to handle and dry quickly.",
+  "They think they are in a small minority: “nobody else does”, “my family calls me crazy”, “secretly prefer”.",
+  "They are practical and modest, not showy: “to each their own”. They will pay for something that works."
  ],
- gaps:[
-  "Almost none of the proof says who these people are. Reddit posters are anonymous: age, gender, country and income are unknown.",
-  "Musty smell is in our positioning, but the Reddit proof is mostly about drying and feel, not smell. The musty story comes from Onsen’s own marketing and our own UK angle, so it still needs evidence.",
-  "The 40 to 60 women idea is not shown by the proof. Some posters are women, but their ages are unknown, and softness may matter more to that group.",
-  "Onsen’s traffic is 92% US (BrandSearch estimate), but that does not tell us who the buyers are."
+ snapshot:[
+  ["Who","An everyday adult who showers daily and has noticed how bad soft towels are at drying."],
+  ["Age, gender, country, income","Not shown by the proof yet. To fill in."],
+  ["Mindset","Practical, a bit contrarian, trusts what works over what is marketed."],
+  ["Buying","Replaces old towels, will pay more for one that works, keeps a soft set for guests."],
+  ["Feels","Quietly annoyed, a little lonely in the preference, relieved when someone agrees."]
  ],
- cands:[
-  ["Strong evidence","The Properly-Dry Daily Showerer","Showers every day, hates stepping out still damp, feels soft towels just push the wet around. Often puts on lotion after, so wants to be properly dry first.","Core pain: “it doesn’t dry me”. Words: dry, wet, damp, fluff, rough, scrub.","Need: age, gender, country and how much they would pay."],
-  ["Medium evidence","The Self-Taught Scratchy Fan","Already hacks towels to keep them rough (cold wash, line-dry, no softener) and keeps looking for one that stays that way. The easiest early customer to reach.","Core pain: “my towels turn soft and I can’t find ones that stay rough”.","Need: where they look (search terms such as “how to make towels scratchy”), and how many there are."],
-  ["Weak to medium","The Linen-Closet Replacer","Replacing old towels, happy to pay more, buys a set for themselves and a soft set for guests.","Core pain: “super soft towels don’t absorb water as well”. Willing to invest.","Need: only one post so far, plus Onsen’s sales as indirect proof."],
-  ["Weak (our hypothesis)","The Damp-House Resident (UK)","Lives in a cold, damp British house or humid bathroom where towels stay wet and smell musty.","Core pain: musty or sour smell, towels never fully dry.","Need: UK evidence. Reddit proof here is thin, so it needs its own research."],
-  ["Weak (our hypothesis)","Women 40 to 60","The earlier idea. Wants a clean, well-kept bathroom, trusts proof over “luxury” claims.","Possible pain: embarrassment about tired towels, distrust of luxury marketing.","Need: proof they want rough. Softness may be their top need, so test or drop."]
+ pains:[
+  "“Fluffy thick towels never dry your skin, it just moves the wet.”",
+  "“Soft towels get too wet before they can get your body completely dry, leaving you damp.”",
+  "“I feel like they get wet and cold too fast.”",
+  "“Towel fluff on my wet arms.”",
+  "Hard to dry small spots like ears with a thick towel (“towel origami”).",
+  "Their rough towels turn soft after a few washes and they can’t find ones that stay rough."
  ],
- template:["Name and one-line summary","Age, gender, country, income","Daily situation (when and where they use the towel)","Main pain, in their own words","What they have already tried","What they want instead","Objections (such as “will it scratch my skin?”)","Where they look and what they search for","Words to use and words to avoid","Three ad hooks to test"],
- next:["Pick one hero avatar and one or two sub-avatars, like the jewelry dash did.","Suggested start: the Properly-Dry Daily Showerer as hero (strongest proof), with the Self-Taught Scratchy Fan as the first sub-avatar (easiest to reach).","Fill the gaps: age, gender, country and spend. Ways to get them: read Onsen’s customer reviews, run small ad tests on different audiences, or ask a few people directly.","Keep Damp-House Resident and Women 40 to 60 as hypotheses until there is proof."]
+ wants:[
+  "To step out of the shower and actually be dry, in one go.",
+  "A towel that “soaks the water off me”, with no fluff.",
+  "That light, crisp, refreshed feeling after drying off.",
+  "A towel that stays that way wash after wash, not one that goes soft.",
+  "Thin, light and quick to dry, so it is ready for the next shower."
+ ],
+ tried:[
+  "Buying soft and plush towels, then regretting it.",
+  "Washing cold, line-drying, skipping fabric softener and dryer sheets.",
+  "Keeping their old, worn, rough towels for as long as possible.",
+  "Searching for “how do I make my towels scratchy?”."
+ ],
+ objections:[
+  "“Will it scratch my skin?” They like it rough, but some say “exfoliant is a step too far”. Lead with “dries you”, not “scrubs you”.",
+  "“Is this just a worn-out, cheap towel?” It needs to look and feel deliberately made, not threadbare.",
+  "“Why pay more for a rough towel?” Show a drying test and customer proof.",
+  "“Will it stay rough?” Say how it is made and how to wash it."
+ ],
+ words:[
+  "Use: dry, properly dry, wet, damp, fluff, rough, crisp, thin, light, soak, wicks, refreshed.",
+  "Avoid: luxury, plush, silky, cloud-soft, spa, pamper, “exfoliating scrub”, and any medical or antibacterial claim we cannot prove."
+ ],
+ where:[
+  "Reddit: r/unpopularopinion, r/changemyview, r/DoesAnybodyElse, r/NoStupidQuestions, r/homemaking, r/TheGirlSurvivalGuide.",
+  "Searches such as “how to make towels scratchy” and “towels that actually dry you”.",
+  "People who already care about laundry details: no softener, line-drying, quick-dry gear."
+ ],
+ hooks:[
+  "Soft moves, rough removes.",
+  "Fluffy towels don’t dry you.",
+  "You’re not crazy. Soft towels don’t dry you.",
+  "Ever tried drying your ear with a fluffy towel?",
+  "Bought a soft towel and ended up wetter?",
+  "The towel for people who just want to be dry."
+ ],
+ unknown:[
+  "Age, gender, country, income and job.",
+  "How big this group is.",
+  "How much they would pay for a rough towel.",
+  "How many care about smell (the proof is thin on musty smell).",
+  "Whether the same person suits the UK, the US or both."
+ ]
 };
 function brandPage(){
  return '<div class="brandhero"><span class="kicker">New brand</span><h2 class="wordmark"><span class="lb">The Rough</span> <em>Towel Company</em></h2><p class="slogan">Soft moves, rough removes.</p><p class="descr">Scratchy towels that actually dry you.</p><p>Crisp, firm, fast-drying towels for people done with damp, heavy, musty plush. Draft concept, not a finished brand. Name and slogan chosen, not yet checked for domain or trademark.</p></div>'+
- '<div class="card wide" style="margin-bottom:1rem"><span class="tag">Avatar building</span><h2>Who is this brand for? (not decided yet)</h2>'+
- '<p class="note">First read of who the social proof (below) points to. We choose the avatar together from this. Judgement, not measured data.</p>'+
- '<h3>What the proof tells us</h3>'+ul(AVB.signals)+
- '<h3 style="margin-top:1rem">What the proof does not tell us</h3>'+ul(AVB.gaps)+
- '<h3 style="margin-top:1rem">Candidate avatars</h3><div class="grid proofgrid" style="margin-top:.4rem">'+
- AVB.cands.map(c=>'<div class="card" style="margin:0"><span class="tag">'+esc(c[0])+'</span><h2>'+esc(c[1])+'</h2><p>'+esc(c[2])+'</p><ul><li>'+esc(c[3])+'</li><li>'+esc(c[4])+'</li></ul></div>').join('')+'</div>'+
- '<h3 style="margin-top:1rem">To fill in once we pick one</h3>'+ul(AVB.template)+
- '<h3 style="margin-top:1rem">Next steps</h3>'+ul(AVB.next)+'</div>'+
+ '<div class="card wide" style="margin-bottom:1rem"><span class="tag">Avatar building</span><h2>Main avatar: '+esc(AVB.name)+'</h2>'+
+ '<p class="note">'+esc(AVB.working)+' Built from what the people in the social proof (below) have in common. Judgement, not measured data.</p>'+
+ '<p class="strong" style="font-size:1.05rem;margin:.4rem 0 1rem">'+esc(AVB.line)+'</p>'+
+ '<h3>What they all have in common</h3>'+ul(AVB.common)+
+ '<h3 style="margin-top:1rem">Snapshot</h3><table>'+AVB.snapshot.map(r=>'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>').join('')+'</table>'+
+ '<div class="qgrid" style="margin-top:1rem"><div><h3>Their pains, in their words</h3>'+ul(AVB.pains)+'</div><div><h3>What they want</h3>'+ul(AVB.wants)+'</div>'+
+ '<div><h3>What they have already tried</h3>'+ul(AVB.tried)+'</div><div><h3>Objections to answer</h3>'+ul(AVB.objections)+'</div>'+
+ '<div><h3>Words to use and avoid</h3>'+ul(AVB.words)+'</div><div><h3>Where to find them</h3>'+ul(AVB.where)+'</div></div>'+
+ '<h3 style="margin-top:1rem">Ad hooks to test</h3>'+ul(AVB.hooks)+
+ '<div class="gap"><b>Still unknown:</b><ul style="margin:.3rem 0 0">'+AVB.unknown.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>'+
  '<div class="card" style="margin-bottom:1rem"><span class="tag">UP: Unique positioning</span><h2>How the brand will be positioned</h2><ul>'+UP.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="note" style="margin-top:.8rem">Claims to prove with our own drying and smell tests before they go in ads. The smell and drying-speed points are what people say on Reddit, not something we have measured.</p></div>'+
  '<div class="card" style="margin-bottom:1rem"><span class="tag">Our potential positioning</span><h2>Described as pains</h2><ul>'+PAINS.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="note" style="margin-top:.8rem">Positioning note: heavy on social proof.</p></div>'+
  '<h2 class="proofhead">Social proof</h2><p class="note">Proof from the category and from other brands. None of it is our own product yet, and it is marked that way below.</p>'+

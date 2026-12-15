@@ -56,7 +56,7 @@ const ul=a=>'<ul>'+a.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
 const linkify=s=>esc(s).replace(/(https:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">link</a>');
 const ulL=a=>'<ul>'+a.map(i=>'<li>'+linkify(i)+'</li>').join('')+'</ul>';
 const pages=A.filter(x=>x.tab);
-const TABS=[{k:'brand',n:'Brand'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
+const TABS=[{k:'brand',n:'Brand'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'},{k:'concepts',n:'Concepts'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
 TABS.forEach(x=>{const b=document.createElement('button');b.textContent=x.n;b.onclick=()=>go(x.k);b.dataset.k=x.k;t.appendChild(b)});
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function tick(k,el){store(k,el.checked?'1':'0');el.parentNode.style.textDecoration=el.checked?'line-through':'none';el.parentNode.style.color=el.checked?'#889':''}
@@ -403,6 +403,7 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar')?
  if(k==='avatar'){o.innerHTML=avatarPage();return}
  if(k==='motive'){o.innerHTML=motivePage();return}
  if(k==='soph'){o.innerHTML=sophPage();return}
+ if(k==='concepts'){o.innerHTML='<div class="card"><h2>Concepts</h2><p class="note" style="margin:.3rem 0 0">Nothing here yet.</p></div>';return}
  const p=A.find(x=>x.key===k);
  if(p.swipes&&!p.swipes.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div><div class="card"><p class="note">No ads saved yet. Towel ads worth learning from (Onsen, Parachute, Brooklinen) will go here.</p></div>';return}
  if(p.swipes){const cur=p.swipes.find(x=>x.key===sub)||p.swipes[0];
@@ -412,5 +413,5 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar')?
  if(!p.sections.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><p class="note">Nothing here yet.</p></div>';return}
  o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+p.sections.map((s,i)=>sec(s,i===0)).join('');}
 const h0=location.hash.slice(1);
-if(h0==='brand')go('brand');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
+if(h0==='brand')go('brand');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='concepts')go('concepts');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
 </script></body></html>

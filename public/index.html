@@ -432,8 +432,36 @@ function conceptsPage(){
  const nav='<div class="subnav" style="margin-top:1rem">'+subs.map(x=>'<button class="'+(CONCEPT===x[0]?'on':'')+'" onclick="setConcept(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>';
  let body;
  if(CONCEPT==='musty')body=conceptMusty();
+ else if(CONCEPT==='scratchy')body=conceptScratchy();
  else body='<div class="card"><h2>'+subs.find(x=>x[0]===CONCEPT)[1]+'</h2><p class="note" style="margin:.3rem 0 0">Nothing here yet.</p></div>';
  return top+nav+body;
+}
+const SCRATCHIMGS=['12-doesanybodyelse-rough-towels.png','01-changemyview-post.png','06-changemyview-top-reply.png','08-unpopularopinion-old-scratchy-post.png','10-unpopularopinion-old-scratchy-replies.png','11-unpopularopinion-superior-post.png','22-radvice-towels-that-actually-dry.png','16-rough-thin-and-cant-stand-fluffy.png','17-soft-towels-pet-cat.png','18-rough-feels-more-dry.png','03-girlsurvivalguide-replies.png','07-homemaking-post.png'];
+const SCRATCHANGLES=[
+['“Soft moves, rough removes.”','Their most repeated complaint is that fluffy towels just move the wet around. Your slogan says it in five words.'],
+['Dry in one go.','Rough towels get them properly dry. The offer is the result, not the texture.'],
+['Not scratchy for the sake of it.','Some want firm, not harsh: “I don’t want scratchy but I hate towels that are too soft.” Lead with “dries you”, not “scratchy”.'],
+['The towel you’ve been hunting for.','They look in stores and online and can’t find one. “I seriously have to hunt them down in stores.”'],
+['Your old towel was right.','They love their old, rough towels and hate the new soft ones. This is a way back to that towel.'],
+['The luxury towel doesn’t dry you.','Reverses what the shops sell. “Soft” and “hotel” are what they are trying to get away from.'],
+['You’re not the only one.','Identity: “Is this more popular than I thought? My family calls me crazy.” A message for people who feel odd for liking rough towels.']
+];
+function conceptScratchy(){
+ const th='padding:.5rem 1rem .5rem 0;font-weight:700;vertical-align:top;width:120px;color:#0057B8';
+ const td='padding:.5rem 0;vertical-align:top';
+ const bt='border-top:1px solid var(--line)';
+ return '<h2 style="margin:1.6rem 0 .6rem;font-size:1.35rem;letter-spacing:.02em;color:#0057B8">CONCEPT: Scratchy-towel fans</h2>'+
+ '<div class="card" style="border:2px solid #0057B8"><table style="width:100%;border-collapse:collapse">'+
+ '<tr><td style="'+th+'">Persona</td><td style="'+td+'">Like rough, thin towels, and can’t stand fluffy ones.</td></tr>'+
+ '<tr><td style="'+th+';'+bt+'">Angle</td><td style="'+td+';'+bt+'">Fluffy towels just move the wet around.</td></tr>'+
+ '<tr><td style="'+th+';'+bt+'">Offer</td><td style="'+td+';'+bt+'">Thin and rough, so it actually dries you in one go.</td></tr></table></div>'+
+ '<div class="card" style="margin-top:1rem"><span class="tag">Social proof backing it up</span><p class="note" style="margin:.4rem 0 .8rem">Click any screenshot to open it full size.</p><div style="column-width:340px;column-gap:.8rem">'+
+ SCRATCHIMGS.map(i=>'<a href="img/proof/'+i+'" target="_blank" rel="noopener" style="display:block;margin:0 0 .8rem;break-inside:avoid"><img loading="lazy" src="img/proof/'+i+'" style="width:100%;display:block;border:1px solid var(--line);border-radius:8px"></a>').join('')+
+ '</div></div>'+
+ '<div class="card" style="margin-top:1rem"><span class="tag">Issues to work with when making ads</span><table style="width:100%;border-collapse:collapse;margin-top:.5rem">'+
+ PDPROOF.filter(g=>g.q.length).map((g,i)=>'<tr><td style="padding:.5rem 1rem .5rem 0;font-weight:700;vertical-align:top;width:210px;'+(i?bt:'')+'">'+esc(g.t)+'</td><td style="padding:.5rem 0;vertical-align:top;'+(i?bt:'')+'">'+esc(g.q[0][0])+' <span style="color:#777;font-size:.88rem">('+esc(g.q[0][1])+')</span></td></tr>').join('')+
+ '</table></div>'+
+ '<div class="card" style="margin-top:1rem"><span class="tag">Potential angles</span><p class="note" style="margin:.4rem 0 .8rem">Draft angles taken from the social proof on Reddit. Edit freely.</p><ol style="margin:0;padding-left:1.3rem">'+SCRATCHANGLES.map(r=>'<li style="margin:.55rem 0"><b>'+r[0]+'</b> '+r[1]+'</li>').join('')+'</ol></div>';
 }
 function setConcept(k){CONCEPT=k;o.innerHTML=conceptsPage();window.scrollTo(0,0)}
 const MUSTYANGLES=[

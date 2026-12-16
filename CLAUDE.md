@@ -12,7 +12,7 @@ When the owner says **"new business dash"**, **"newbus"**, **"the towel brand"**
 
 **The jewelry / ring business was dropped on 15 Dec 2026 and removed from the dash.** Only The Dry Towel Company belongs here. Remove anything that is not about it.
 
-- **Name:** The Dry Towel Company. **Slogan:** "Soft moves, rough removes." Descriptor: "Scratchy towels that actually dry you." Wordmark colours: light blue `#4FA8E8` and blue `#0057B8`. Logo is variant 03 (white on navy `#10254F`, `img/logo-full.jpg`); header bar is navy `#10254F`. Brand colours are still being decided (three directions shown to the owner).
+- **Name:** The Dry Towel Company. **Slogan:** "Soft moves, rough removes." Descriptor: "Scratchy towels that actually dry you." Wordmark colours: light blue `#4FA8E8` and blue `#0057B8`. Logo is variant 03 (white on navy `#10254F`, `img/logo-full.jpg`); header bar is navy `#10254F`. Decided brand colours: deep navy `#10254F` and soft white `#FAF8F4` (Brand colours card on the Brand tab). More still being decided.
 - **Domain:** `theroughtowelcompany.com` (Namecheap, bought around 15 Dec 2026). Handles and UK trademark not yet checked.
 - **Market:** UK first (US second). Not confirmed.
 - **Product idea:** a firm, textured, thin-to-light 100% cotton bath towel with no softener, silicone or coating. Working pick: small-square waffle at about 280 to 340 GSM, with a short-loop terry and a heavier uncoated towel as controls. Must dry you in one pass, leave no fluff, stay crisp after washing. Second product idea: a soft robe ("Towels rough, robes soft").

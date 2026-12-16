@@ -451,7 +451,7 @@ const MUSTYISSUES=[
 function campaignPage(){
 const sets=[
 ['Musty-towel haters','Cold audience',['Does your towel smell musty a day after washing?','Why your towel never dries between showers','Thin and rough, so it dries before the next shower']],
-['Scratchy-towel fans','Cold audience',['You like rough towels. Nobody sells them.','Soft towels just move the wet around','Soft moves, rough removes']],
+['The Properly-Dry Showerer','Cold audience',['Ever dried off and still felt damp?','Soft towels just move the wet around','Soft moves, rough removes']],
 ['Body acne sufferers','Cold audience',['Is your towel part of your body acne?','A damp towel sits on skin you are trying to keep clean','A thin, dry towel for every shower']]];
 const st=[['Unaware','cs-s1','ed','Editorial (advertorial) page'],['Problem aware','cs-s2','pdp','Product page (PDP)'],['Solution aware','cs-s3','pdp','Product page (PDP)']];
 const rt=['Scarcity','FOMO','Short review','Sale','Price handling','Guarantee / promise'];
@@ -485,7 +485,7 @@ function conceptsPage(){
  '<p style="margin:0 0 .5rem;font-size:1.05rem;font-weight:700">A concept is one specific person, the reason it matters to them, and how our towel fixes it, all lined up.</p>'+
  '<ul style="margin:0;padding-left:1.1rem"><li style="'+li+'"><b>Persona:</b> who it is for (one of our avatars).</li><li style="'+li+'"><b>Angle:</b> the frustration or reason it matters to them, in their own words.</li><li style="'+li+'"><b>Offer:</b> how our towel fixes it, with proof.</li></ul></div></div></div>'+
  '<div class="card" style="margin-top:1rem;border-left:4px solid #4FA8E8"><span class="tag">Note: formats</span><p style="margin:.5rem 0 0">Adding new formats can help us further a winning concept. A new format can even count as a new concept, because the format may appeal to a different pool of Instagram users and potential buyers.</p></div>';
- const subs=[['musty','Musty-towel haters'],['scratchy','Scratchy-towel fans'],['bodyacne','Body acne sufferers']];
+ const subs=[['musty','Musty-towel haters'],['scratchy','The Properly-Dry Showerer'],['bodyacne','Body acne sufferers']];
  const nav='<div class="subnav" style="margin-top:1rem">'+subs.map(x=>'<button class="'+(CONCEPT===x[0]?'on':'')+'" onclick="setConcept(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>';
  let body;
  if(CONCEPT==='musty')body=conceptMusty();
@@ -508,12 +508,12 @@ function conceptScratchy(){
  const th='padding:.5rem 1rem .5rem 0;font-weight:700;vertical-align:top;width:120px;color:#0057B8';
  const td='padding:.5rem 0;vertical-align:top';
  const bt='border-top:1px solid var(--line)';
- return '<h2 style="margin:1.6rem 0 .6rem;font-size:1.35rem;letter-spacing:.02em;color:#0057B8">CONCEPT: Scratchy-towel fans</h2>'+
+ return '<h2 style="margin:1.6rem 0 .6rem;font-size:1.35rem;letter-spacing:.02em;color:#0057B8">CONCEPT: The Properly-Dry Showerer</h2>'+
  '<div class="card" style="border:2px solid #0057B8"><table style="width:100%;border-collapse:collapse">'+
- '<tr><td style="'+th+'">Persona</td><td style="'+td+'">Like rough, thin towels, and can’t stand fluffy ones.</td></tr>'+
+ '<tr><td style="'+th+'">Persona</td><td style="'+td+'">People who want to be properly dry after every shower. They may not know they need a firm towel.</td></tr>'+
  '<tr><td style="'+th+';'+bt+'">Angle</td><td style="'+td+';'+bt+'">Fluffy towels just move the wet around.</td></tr>'+
- '<tr><td style="'+th+';'+bt+'">Offer</td><td style="'+td+';'+bt+'">Thin and rough, so it actually dries you in one go.</td></tr>'+
-  '<tr><td style="'+th+';'+bt+'">Our UP</td><td style="'+td+';'+bt+'">Firm, rough, uncoated cotton that pulls the water off you instead of gliding over it.</td></tr></table></div>'+
+ '<tr><td style="'+th+';'+bt+'">Offer</td><td style="'+td+';'+bt+'">Thin and firm, so it dries you in one go.</td></tr>'+
+  '<tr><td style="'+th+';'+bt+'">Our UP</td><td style="'+td+';'+bt+'">Firm, uncoated waffle that pulls the water off you instead of gliding over it.</td></tr></table></div>'+
  '<div class="card" style="margin-top:1rem"><span class="tag">Social proof backing it up</span><p class="note" style="margin:.4rem 0 .8rem">Click any screenshot to open it full size.</p><div style="column-width:340px;column-gap:.8rem">'+
  SCRATCHIMGS.map(i=>'<a href="img/proof/'+i+'" target="_blank" rel="noopener" style="display:block;margin:0 0 .8rem;break-inside:avoid"><img loading="lazy" src="img/proof/'+i+'" style="width:100%;display:block;border:1px solid var(--line);border-radius:8px"></a>').join('')+
  '</div></div>'+

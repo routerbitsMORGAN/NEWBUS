@@ -451,6 +451,14 @@ const MUAV=[
 ['Their words','“Wash the towels, they’re fine for a day, then that musty smell comes back within hours of a shower.” (r/smartbuysforlife) · “I’m so tired of grabbing a “fresh towel” try dry my face and smell nothing but ick.” (r/CleaningTips) · “I assumed the towels were just old and kept buying new ones, but that wasn’t the case…” (r/smartbuysforlife)',''],
 ['Still to find out','US quotes (most of ours may be UK or mixed). Whether she dries in a machine dryer or indoors. How many have dark spots. Whether “mold” or “mildew” is the word she uses.','']
 ];
+const MUEDIT=[
+['Hook: the symptom',['“Washed it. Still smells.”','Or: “Fine for a day, then the smell is back.”']],
+['Diagnose: why it keeps coming back',['“A thick towel stays damp for hours after you use it. Damp is where mold, mildew and bacteria can build up, so the smell keeps coming back, however often you wash it.”']],
+['Why it matters: the stakes',['“It’s the towel you put on your face and skin every day. For some people, damp, musty towels can also irritate sensitive skin, eyes and noses.”']],
+['Why it spreads',['“And a damp towel on a damp bathroom hook is exactly the setup mold likes.”']],
+['The fix',['“Thin and uncoated, so it dries before your next shower. Nothing damp left to build up.”']],
+['CTA (pick one)',['“Get a towel that actually dries.”','“Try one and feel the difference.”','“Shop the thin towel.”']]
+];
 const MUSTYISSUES=[
 ['The smell comes back fast','No matter how often I wash them, a couple of my bath towels always end up smelling musty after a day or two.','Reddit, Laundry'],
 ['Nothing they try works','I’ve tried hot water, detergent boosters, and even vinegar, but it keeps coming back.','Reddit, Laundry'],
@@ -619,7 +627,8 @@ function conceptMusty(){
  '<div class="card" style="margin-top:1rem"><span class="tag">Issues to work with when making ads</span><table style="width:100%;border-collapse:collapse;margin-top:.5rem">'+
  MUSTYISSUES.map((r,i)=>'<tr><td style="padding:.5rem 1rem .5rem 0;font-weight:700;vertical-align:top;width:210px;'+(i?bt:'')+'">'+r[0]+'</td><td style="padding:.5rem 0;vertical-align:top;'+(i?bt:'')+'">“'+r[1]+'” <span style="color:#777;font-size:.88rem">('+r[2]+')</span></td></tr>').join('')+
  '</table></div>'+
- '<div class="card" style="margin-top:1rem"><span class="tag">Potential angles</span><p class="note" style="margin:.4rem 0 .8rem">We are working on potential angles taken from the social proof on Reddit.</p><ol style="margin:0;padding-left:1.3rem">'+MUSTYANGLES.map(r=>'<li style="margin:.55rem 0"><b>'+r[0]+'</b> '+r[1]+'</li>').join('')+'</ol></div>';
+ '<div class="card" style="margin-top:1rem"><span class="tag">Potential angles</span><p class="note" style="margin:.4rem 0 .8rem">We are working on potential angles taken from the social proof on Reddit.</p><ol style="margin:0;padding-left:1.3rem">'+MUSTYANGLES.map(r=>'<li style="margin:.55rem 0"><b>'+r[0]+'</b> '+r[1]+'</li>').join('')+'</ol></div>'+
+ '<div class="card" style="margin-top:1rem"><span class="tag">Editorial example</span><p class="note" style="margin:.4rem 0 .8rem">Copy timeline for Musty-towel haters. A first idea to polish later.</p><ol style="margin:0;padding-left:1.3rem">'+MUEDIT.map(r=>'<li style="margin:.7rem 0"><b>'+r[0]+'</b>'+r[1].map(x=>'<div style="margin:.25rem 0">'+x+'</div>').join('')+'</li>').join('')+'</ol></div>';
 }
 
 function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar')?'none':'';[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));location.hash=sub||k;window.scrollTo(0,0);

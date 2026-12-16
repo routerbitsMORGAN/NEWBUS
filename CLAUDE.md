@@ -21,11 +21,11 @@ When the owner says **"new business dash"**, **"newbus"**, **"the towel brand"**
 
 ## The tabs (15 Dec 2026)
 
-Brand (hero, UP, pains, product development, social proof, notes), All avatars, Buying motivator (draft map), Market sophistication, Tools to use, Expenses, Notes (empty on purpose), Market (empty on purpose), Setup checklist, To-do, Ad swipe (empty).
+Brand (hero, UP, pains, product development, social proof, notes), All avatars, Buying motivator (draft map), Market sophistication, Tools to use, Expenses, Notes (empty on purpose), Market (empty on purpose), To do list, Ad swipe (empty).
 
 ## Daily to-do
 
-Each evening, add a new section to the **To-do** tab (object `key: "todo"`, sections with `todo: true`) for the next day, newest at the top, short and in priority order. Carry over anything unfinished.
+Each evening, add a new section to the **To do list** tab (object `key: "todo"`, sections with `todo: true`) for the next day, newest at the top, short and in priority order. Carry over anything unfinished.
 
 ## How the site works
 

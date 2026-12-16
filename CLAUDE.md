@@ -2,7 +2,7 @@
 
 ## Code word: "new business dash"
 
-When the owner says **"new business dash"**, **"newbus"**, **"the towel brand"** or **"the rough towel company"** (any case), they mean this repo (`routerbitsMORGAN/NEWBUS`), the public dash for their NEW brand, **The Rough Towel Company**. It is **a separate business from Routerbits**. Never mix the two, and never use Routerbits data, CNC avatars or the `ad-command-centre` repo here.
+When the owner says **"new business dash"**, **"newbus"**, **"the towel brand"** or **"the dry towel company"** (any case), they mean this repo (`routerbitsMORGAN/NEWBUS`), the public dash for their NEW brand, **The Dry Towel Company**. It is **a separate business from Routerbits**. Never mix the two, and never use Routerbits data, CNC avatars or the `ad-command-centre` repo here.
 
 1. Send the live link first: https://newbus.morganadams.workers.dev/
 2. Use this repo (clone it if it is not in the session; `add_repo` owner `routerbitsMORGAN`, repo `NEWBUS`). Treat this file as the source of truth.
@@ -10,9 +10,9 @@ When the owner says **"new business dash"**, **"newbus"**, **"the towel brand"**
 
 ## The business (decided 14 to 15 Dec 2026)
 
-**The jewelry / ring business was dropped on 15 Dec 2026 and removed from the dash.** Only The Rough Towel Company belongs here. Remove anything that is not about it.
+**The jewelry / ring business was dropped on 15 Dec 2026 and removed from the dash.** Only The Dry Towel Company belongs here. Remove anything that is not about it.
 
-- **Name:** The Rough Towel Company. **Slogan:** "Soft moves, rough removes." Descriptor: "Scratchy towels that actually dry you." Wordmark colours: light blue `#4FA8E8` and blue `#0057B8`. The logo is a text placeholder.
+- **Name:** The Dry Towel Company. **Slogan:** "Soft moves, rough removes." Descriptor: "Scratchy towels that actually dry you." Wordmark colours: light blue `#4FA8E8` and blue `#0057B8`. The uploaded logo image (`img/logo-full.jpg`) still shows the old name and needs redoing.
 - **Domain:** `theroughtowelcompany.com` (Namecheap, bought around 15 Dec 2026). Handles and UK trademark not yet checked.
 - **Market:** UK first (US second). Not confirmed.
 - **Product idea:** a firm, textured, thin-to-light 100% cotton bath towel with no softener, silicone or coating. Working pick: small-square waffle at about 280 to 340 GSM, with a short-loop terry and a heavier uncoated towel as controls. Must dry you in one pass, leave no fluff, stay crisp after washing. Second product idea: a soft robe ("Towels rough, robes soft").

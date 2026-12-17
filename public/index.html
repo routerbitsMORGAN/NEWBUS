@@ -93,7 +93,7 @@ const ul=a=>'<ul>'+a.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
 const linkify=s=>esc(s).replace(/(https:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">link</a>');
 const ulL=a=>'<ul>'+a.map(i=>'<li>'+linkify(i)+'</li>').join('')+'</ul>';
 const pages=A.filter(x=>x.tab);
-const TABS=[{k:'brand',n:'Brand'},{k:'myproduct',n:'My product'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'},{k:'comp',n:'Competition research'},{k:'concepts',n:'Concepts'},{k:'campaign',n:'Campaign structure'},{k:'created',n:'Created ads'},{k:'landing',n:'Landing pages'},{k:'email',n:'Email flows'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
+const TABS=[{k:'brand',n:'Brand'},{k:'myproduct',n:'My product'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'},{k:'comp',n:'Competition research'},{k:'compare',n:'Comparing competition'},{k:'concepts',n:'Concepts'},{k:'campaign',n:'Campaign structure'},{k:'created',n:'Created ads'},{k:'landing',n:'Landing pages'},{k:'email',n:'Email flows'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
 TABS.forEach(x=>{const b=document.createElement('button');b.textContent=x.n;b.onclick=()=>go(x.k);b.dataset.k=x.k;t.appendChild(b)});
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function tick(k,el){store(k,el.checked?'1':'0');el.parentNode.style.textDecoration=el.checked?'line-through':'none';el.parentNode.style.color=el.checked?'#889':''}
@@ -920,6 +920,26 @@ function compRows(list){
    '<td style="'+T+'">'+esc(a.who)+'</td><td style="'+T+'">'+qs(a)+'</td><td style="'+T+'">'+esc(a.driver)+'</td><td style="'+T+'">'+ob(a)+'</td><td style="'+T+'">'+li(a.trigger)+'</td><td style="'+T+'">'+li(a.proof)+'</td></tr>').join('')+'</table>'+adsBox(b)+'</div>';
  }).join('');
 }
+function comparePage(){
+ const B=['Onsen','Onuia','Geometry','Brooklinen','Parachute'];
+ const R=[
+ ['Sells in the US?',['Yes. US-based, ships internationally.','Yes. US-based, ships to about 35 countries.','Yes. US-based, ships internationally.','Yes. US and Canada.','Yes. US and Canada only.']],
+ ['What the brand is',['Waffle towels only (37 products).','Hotel-style towels. Waffle is a new line.','Home textiles, about 2,000 products.','Bedding and bath.','Bedding and bath.']],
+ ['Leads with',['“Dries fast, never musty.”','Waffle ads: “dries fast, no musty smell”. Rest of store: up to 60% off.','The look: “quiet luxury”, “a $40 swap”.','The 50% holiday sale.','The 20% sitewide sale.']],
+ ['Names a towel problem?',['Yes. Damp, musty towels.','Yes, in the waffle ads. Damp, musty towels.','Barely. “Less mildew” is a side line.','No.','No.']],
+ ['Waffle towel claim',['Supima cotton in a deeper waffle. Absorbs 3x its weight. No chemical softeners.','Open honeycomb weave that dries noticeably faster than plush terry. Another of its ads ranks waffle 2 out of 10, “thin by design”.','Quick-dry weave, “less mildew, less washing”. Also “ultra-soft, velvety”.','Honeycomb weave that soaks up water fast. 290 GSM Turkish cotton, OEKO-TEX.','“Soft honeycomb towels inspired by the world’s finest spas.” Light and quick drying. Made in Portugal.']],
+ ['Who it speaks to (our read)',['A US adult fed up with thick towels that stay damp and go musty, ready to pay a premium.','A value-minded buyer who wants hotel-style towels that last, plus people fed up with damp, musty towels.','A design-minded home buyer replacing faded towels so the bathroom looks chosen.','An existing Brooklinen customer or holiday gift shopper. Not someone with a towel problem.','A style-led home shopper refreshing bed and bath by season or around the big sale.']],
+ ['Price',['$59 a towel. Set of 2 $105.90.','One ad shows $99.95, was $249.80.','“A $40 swap.”','Set of 2 $89. Bundle $138.','From $29 a towel. 2+2 bundle $156.']],
+ ['Colours',['8','6 shown in one ad','9','9 on the bath towel','3 in the store now']],
+ ['Guarantee',['60-day returns.','30-day money back. Free shipping.','Not stated in the ads.','365-day returns, with a $9.95 return fee.','60-day returns. $8 flat-rate return postage.']],
+ ['Waffle towel ads live',['15','6 of 1,232','24 of 992','4 of 418','1 of 160']],
+ ['Est. revenue a month (whole store)',['$289k to $525k','$1.36M to $2.48M','$1.45M to $2.64M','$12.9M to $23.4M','$4.7M to $8.6M']]
+ ];
+ const T='padding:.55rem .7rem;vertical-align:top;border-top:1px solid var(--line);font-size:.84rem;line-height:1.45';
+ const head='<tr><th style="'+T+';background:#10254F;color:#fff;text-align:left;min-width:150px;border-top:0"></th>'+B.map(b=>'<th style="'+T+';background:#10254F;color:#fff;text-align:left;min-width:190px;font-size:.95rem;border-top:0">'+esc(b)+'</th>').join('')+'</tr>';
+ const rows=R.map((r,i)=>'<tr style="background:'+(i%2?'#FAF8F4':'#fff')+'"><td style="'+T+';font-weight:700;color:#10254F">'+esc(r[0])+'</td>'+r[1].map(c=>'<td style="'+T+'">'+esc(c)+'</td>').join('')+'</tr>').join('');
+ return '<div class="card"><h2>Comparing competition</h2><div>How the US waffle towel brands differ from each other.</div></div><div class="card" style="padding:0;overflow-x:auto"><table style="border-collapse:collapse;width:100%">'+head+rows+'</table></div><div class="card"><p class="note" style="margin:0">Only brands that sell in the US and run waffle towel ads on Meta. Revenue is a BrandSearch estimate for the whole store. The detail on each brand is on the Competition research tab.</p></div>';
+}
 function compRoster(){
  const T='padding:.4rem .55rem;vertical-align:top;border-top:1px solid var(--line);font-size:.78rem;line-height:1.38';
  return '<div class="card" style="padding:0;overflow:hidden"><div style="padding:.7rem .9rem"><span class="tag">Who is advertising waffle towels on Meta</span><div style="margin-top:.3rem;font-size:.84rem">BrandSearch shows <b>143 live Meta ads that mention “waffle towel”</b>. I read the 40 brands with the most ads, plus a bath-towel search that added 14 more. About <b>20 brands sell waffle towels as a product</b> (listed below). Another 14 or so only use a waffle towel as a free gift or add-on (golf, car cleaning, sauna and coffee kits) and are left out. <b>Nobody leads with rough.</b> A few lead with light, but none with firm or thin. Each brand owns a different angle: Onsen “dries, never musty”, Geometry the look, Onuia discount plus hotel durability, Newlyfe travel and space, Brooklinen and Parachute the sale. Not all are US brands: the main US sellers are Geometry, Onuia, Brooklinen, Parachute and Onsen. Revenue is the whole store, not waffle towels alone.</div></div><table style="width:100%;border-collapse:collapse;table-layout:fixed"><tr style="text-align:left;color:var(--blue);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;background:#f3f7fc">'+[['Brand',14],['Based',6],['Sells in the US?',15],['What they sell',22],['Their angle',20],['Waffle ads',7],['Est. revenue a month',16]].map(h=>'<th style="padding:.4rem .55rem;width:'+h[1]+'%">'+h[0]+'</th>').join('')+'</tr>'+COMPROSTER.map(r=>'<tr>'+r.map((c,i)=>'<td style="'+T+(i===0?';font-weight:700':'')+'">'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table></div>';
@@ -956,13 +976,14 @@ function emailPage(open){
  '<p class="note">Saved in this browser only, so it will not show on another device or in a private window.</p>';
 }
 
-function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||k==='created'||k==='comp')?'none':'';[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));location.hash=sub||k;window.scrollTo(0,0);
+function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||k==='created'||k==='comp'||k==='compare')?'none':'';[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));location.hash=sub||k;window.scrollTo(0,0);
  if(k==='brand'){o.innerHTML=brandPage();return}
  if(k==='myproduct'){o.innerHTML=myProductPage();return}
  if(k==='avatar'){o.innerHTML=avatarPage();return}
  if(k==='motive'){o.innerHTML=motivePage();return}
  if(k==='soph'){o.innerHTML=sophPage();return}
  if(k==='comp'){compPage(sub);return}
+ if(k==='compare'){o.innerHTML=comparePage();return}
  if(k==='concepts'){o.innerHTML=conceptsPage();return}
  if(k==='campaign'){o.innerHTML=campaignPage();return}
  if(k==='created'){createdPage(sub);return}
@@ -976,5 +997,5 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||
  if(!p.sections.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><p class="note">Nothing here yet.</p></div>';return}
  o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+p.sections.map((s,i)=>sec(s,i===0)).join('');}
 const h0=location.hash.slice(1);
-if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='comp'||h0.indexOf('cp-')===0)go('comp',h0);else if(h0==='concepts')go('concepts');else if(h0==='campaign')go('campaign');else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(h0==='email'||h0.indexOf('ef-')===0)go('email',h0);else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
+if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='comp'||h0.indexOf('cp-')===0)go('comp',h0);else if(h0==='compare')go('compare');else if(h0==='concepts')go('concepts');else if(h0==='campaign')go('campaign');else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(h0==='email'||h0.indexOf('ef-')===0)go('email',h0);else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
 </script></body></html>

@@ -994,7 +994,13 @@ const BLUEPRINT=[
    'Reviews: 4.7 out of 5 from 4,350 reviews. Reviewers praise the softness, absorbency and fast drying.'],
   ['To come.']],
  ['Their market UP',
-  ['To come.'],
+  ['In one line: the Japanese-hotel waffle towel that dries itself, so it never goes musty. A spa-grade upgrade on plush cotton that you only buy once.',
+   'Who they say they are: the towel that brings the Japanese hotel towel home. “If you’ve been to Japan, you know these towels.” “Bringing my Japan experience home.”',
+   'Against plush and ordinary waffle: “Not plush. Not ordinary waffle.” “Plush towels stay wet. That’s the problem. This one dries.” “Not All Waffle Towels Are Equal.”',
+   'The promise: “Dries Fast. Feels Fresh. Lasts Forever.” “Dries you fast. Dries itself even faster.” Never smells musty, absorbs 3x its weight, softens with every wash.',
+   'Buy once: “Cheap towels are only cheap the first time. Do the bathroom once.” “Twice the strength of regular cotton.” 60-day returns.',
+   'Status: “The Internet’s Favorite Towel.” “As seen in Wirecutter.” “The first towel you’ll buy that makes you a towel snob.” A bathroom that “looks like it came from a spa brochure”.',
+   'Who speaks: creators and customers on selfie video (“testing the Onsen waffle towel bundle for 30 days so you don’t have to”), not the brand. Proof: 4.7 out of 5 from about 4,350 reviews.'],
   ['To come.']]
 ];
 function blueprintPage(){
@@ -1005,7 +1011,7 @@ function blueprintPage(){
  const rows=BLUEPRINT.map((r,i)=>'<tr style="background:'+(i%2?'#FAF8F4':'#fff')+'"><td style="'+T+';font-weight:700;color:#10254F;vertical-align:top">'+esc(r[0])+'</td>'+cell(r[1],false)+cell(r[2],true)+'</tr>').join('');
  return '<div class="card"><h2>Blue-Print</h2><div>Onsen is our blueprint. Their full brand and positioning on one side, ours on the other, so we can see where we match and where we differ.</div></div>'+
  '<div class="card" style="padding:0;overflow-x:auto"><table style="border-collapse:collapse;width:100%;margin:0;table-layout:fixed">'+head+rows+'</table></div>'+
- '<p class="note">The blue column is us. Onsen’s logo, guarantee, material, size, care, offers and colours are taken from its own website (home page, refund policy, FAQ, bath towel page and site code, checked 17 Dec 2026). Our guarantee and care wording are from the owner and our brand colours and colours offered are from the Brand tab; our slogans are from the Brand tab; our material, size and weight are from the My product tab. Onsen has no official slogan on its site, so its two lines are its homepage headline and the headline on its live ads. The swatches for colours offered are approximate: Onsen’s are sampled from its product page and ours are the approximate hex codes on the Brand tab. GSM is weight divided by area for both towels, not a lab test, because Onsen gives no GSM; where our cotton comes from and where we design are from the owner.</p>';
+ '<p class="note">The blue column is us. Onsen’s logo, guarantee, material, size, care, offers and colours are taken from its own website (home page, refund policy, FAQ, bath towel page and site code, checked 17 Dec 2026). Our guarantee and care wording are from the owner and our brand colours and colours offered are from the Brand tab; our slogans are from the Brand tab; our material, size and weight are from the My product tab. Onsen has no official slogan on its site, so its two lines are its homepage headline and the headline on its live ads. The swatches for colours offered are approximate: Onsen’s are sampled from its product page and ours are the approximate hex codes on the Brand tab. Onsen’s market UP is our read of its longest-running and widest-reach Meta ads and the voice-overs of five of its video ads (BrandSearch, checked 17 Dec 2026). GSM is weight divided by area for both towels, not a lab test, because Onsen gives no GSM; where our cotton comes from and where we design are from the owner.</p>';
 }
 function comparePage(){
  const B=['Onsen','Onuia','Geometry','Brooklinen','Parachute'];

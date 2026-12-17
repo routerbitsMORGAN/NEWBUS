@@ -923,17 +923,20 @@ function compRows(list){
 }
 const BLUEPRINT=[
  ['Brand name','Onsen','The Dry Towel Company'],
- ['Brand logo',{img:'img/onsen-logo.png',alt:'Onsen logo',w:260},{img:'img/logo-full.jpg',alt:'The Dry Towel Company logo',w:260}]
+ ['Brand logo',{img:'img/onsen-logo.png',alt:'Onsen logo',w:260},{img:'img/logo-full.jpg',alt:'The Dry Towel Company logo',w:260}],
+ ['Guarantee',
+  ['60-day guarantee: “Use them, wash them, and live with them for 60 days.”','“If you aren’t completely in love with how they dry (or how they smell) after two months, you can return them for a full refund.”','In their ads: “Try them risk-free.” and “We’ll take them back, if you can give them up.”','Small print: the customer pays return postage (taken off the refund), original shipping is not refunded, “Final Sale” items can’t be returned. Exchanges are allowed.'],
+  ['90-day money-back guarantee.','30 days longer than Onsen’s 60.']]
 ];
 function blueprintPage(){
  const T='padding:.8rem 1rem;vertical-align:middle;border-top:1px solid var(--line);font-size:.95rem;line-height:1.5';
  const HL='background:#EAF3FF;box-shadow:inset 3px 0 0 #0057B8,inset -3px 0 0 #0057B8';
- const cell=(c,ours)=>typeof c==='string'?'<td style="'+T+';'+(ours?HL+';':'')+'font-weight:700;font-size:1.15rem;color:#10254F">'+esc(c)+'</td>':'<td style="'+T+';'+(ours?HL:'')+'"><img src="'+esc(c.img)+'" alt="'+esc(c.alt)+'" style="display:block;width:100%;max-width:'+c.w+'px;height:auto;border-radius:6px"></td>';
- const head='<tr><th style="'+T+';background:#10254F;border-top:0;width:20%"></th><th style="'+T+';background:#10254F;color:#fff;text-align:left;border-top:0;font-size:1rem">Onsen</th><th style="'+T+';background:#0057B8;color:#fff;text-align:left;border-top:0;font-size:1rem">The Dry Towel Company</th></tr>';
- const rows=BLUEPRINT.map((r,i)=>'<tr style="background:'+(i%2?'#FAF8F4':'#fff')+'"><td style="'+T+';font-weight:700;color:#10254F;vertical-align:middle">'+esc(r[0])+'</td>'+cell(r[1],false)+cell(r[2],true)+'</tr>').join('');
+ const cell=(c,ours)=>Array.isArray(c)?'<td style="'+T+';'+(ours?HL:'')+';vertical-align:top"><ul style="margin:0;padding-left:1.1rem">'+c.map(x=>'<li style="margin:.3rem 0">'+esc(x)+'</li>').join('')+'</ul></td>':typeof c==='string'?'<td style="'+T+';'+(ours?HL+';':'')+'font-weight:700;font-size:1.15rem;color:#10254F">'+esc(c)+'</td>':'<td style="'+T+';'+(ours?HL:'')+'"><img src="'+esc(c.img)+'" alt="'+esc(c.alt)+'" style="display:block;width:100%;max-width:'+c.w+'px;height:auto;border-radius:6px"></td>';
+ const head='<tr><th style="'+T+';background:#10254F;border-top:0;width:16%"></th><th style="'+T+';background:#10254F;color:#fff;text-align:left;border-top:0;font-size:1rem;width:42%">Onsen</th><th style="'+T+';background:#0057B8;color:#fff;text-align:left;border-top:0;font-size:1rem;width:42%">The Dry Towel Company</th></tr>';
+ const rows=BLUEPRINT.map((r,i)=>'<tr style="background:'+(i%2?'#FAF8F4':'#fff')+'"><td style="'+T+';font-weight:700;color:#10254F;vertical-align:top">'+esc(r[0])+'</td>'+cell(r[1],false)+cell(r[2],true)+'</tr>').join('');
  return '<div class="card"><h2>Blue-Print</h2><div>Onsen is our blueprint. Their full brand and positioning on one side, ours on the other, so we can see where we match and where we differ.</div></div>'+
- '<div class="card" style="padding:0;overflow-x:auto"><table style="border-collapse:collapse;width:100%;margin:0">'+head+rows+'</table></div>'+
- '<p class="note">The blue column is us. Onsen’s logo is taken from its own website, for reference only.</p>';
+ '<div class="card" style="padding:0;overflow-x:auto"><table style="border-collapse:collapse;width:100%;margin:0;table-layout:fixed">'+head+rows+'</table></div>'+
+ '<p class="note">The blue column is us. Onsen’s logo and guarantee wording are taken from its own website (home page and refund policy, checked 17 Dec 2026). Our guarantee is from the Brand tab.</p>';
 }
 function comparePage(){
  const B=['Onsen','Onuia','Geometry','Brooklinen','Parachute'];

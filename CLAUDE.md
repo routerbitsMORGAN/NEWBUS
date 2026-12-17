@@ -21,7 +21,7 @@ When the owner says **"new business dash"**, **"newbus"**, **"the towel brand"**
 
 ## The tabs (15 Dec 2026)
 
-Brand (hero, UP, pains, product development, social proof, notes), All avatars, Buying motivator (draft map), Market sophistication, Tools to use, Expenses, Notes (empty on purpose), Market (empty on purpose), To do list, Ad swipe (empty).
+Brand (hero, UP, pains, product development, social proof, notes), All avatars, Buying motivator (draft map), Market sophistication, Competition research (17 Dec 2026; two sub-tabs, "Served / saturated avatars" and "Underserved avatars", both empty for now, hashes `cp-served` and `cp-under`), Tools to use, Expenses, Notes (empty on purpose), Market (empty on purpose), To do list, Ad swipe (empty).
 
 ## Daily to-do
 

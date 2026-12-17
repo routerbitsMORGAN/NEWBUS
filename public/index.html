@@ -930,6 +930,12 @@ const BLUEPRINT=[
  ['Towel material',
   ['100% cotton.','USA-grown Supima® cotton in an open waffle weave. OEKO-TEX® certified.'],
   ['100% cotton.','Firm, thin and uncoated.']],
+ ['Cotton comes from',
+  ['USA. Supima® cotton grown in the U.S.','Their FAQ says its materials overall are grown in the U.S. and Turkey.'],
+  ['Peru. Hand-harvested Peruvian cotton.']],
+ ['Designed in',
+  ['New York (their claim).'],
+  ['The UK.']],
  ['Bath towel size',
   ['31 x 57 in (79 x 145 cm).'],
   ['70 x 140 cm (about 27.6 x 55.1 in).','9 cm narrower and 5 cm shorter than Onsen’s.']],
@@ -945,7 +951,7 @@ function blueprintPage(){
  const rows=BLUEPRINT.map((r,i)=>'<tr style="background:'+(i%2?'#FAF8F4':'#fff')+'"><td style="'+T+';font-weight:700;color:#10254F;vertical-align:top">'+esc(r[0])+'</td>'+cell(r[1],false)+cell(r[2],true)+'</tr>').join('');
  return '<div class="card"><h2>Blue-Print</h2><div>Onsen is our blueprint. Their full brand and positioning on one side, ours on the other, so we can see where we match and where we differ.</div></div>'+
  '<div class="card" style="padding:0;overflow-x:auto"><table style="border-collapse:collapse;width:100%;margin:0;table-layout:fixed">'+head+rows+'</table></div>'+
- '<p class="note">The blue column is us. Onsen’s logo, guarantee, material, size and colours are taken from its own website (home page, refund policy, bath towel page and site code, checked 17 Dec 2026). Our guarantee and colours are from the Brand tab; our material and size are from the My product tab.</p>';
+ '<p class="note">The blue column is us. Onsen’s logo, guarantee, material, size and colours are taken from its own website (home page, refund policy, FAQ, bath towel page and site code, checked 17 Dec 2026). Our guarantee and colours are from the Brand tab; our material and size are from the My product tab; where our cotton comes from and where we design are from the owner.</p>';
 }
 function comparePage(){
  const B=['Onsen','Onuia','Geometry','Brooklinen','Parachute'];

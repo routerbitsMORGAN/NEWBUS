@@ -926,7 +926,13 @@ const BLUEPRINT=[
  ['Brand logo',{img:'img/onsen-logo.png',alt:'Onsen logo',w:260},{img:'img/logo-full.jpg',alt:'The Dry Towel Company logo',w:260}],
  ['Guarantee',
   ['60-day guarantee: “Use them, wash them, and live with them for 60 days.”','“If you aren’t completely in love with how they dry (or how they smell) after two months, you can return them for a full refund.”','In their ads: “Try them risk-free.” and “We’ll take them back, if you can give them up.”','Small print: the customer pays return postage (taken off the refund), original shipping is not refunded, “Final Sale” items can’t be returned. Exchanges are allowed.'],
-  ['90-day money-back guarantee.','30 days longer than Onsen’s 60.']]
+  ['90-day money-back guarantee.','30 days longer than Onsen’s 60.']],
+ ['Towel material',
+  ['100% cotton.','USA-grown Supima® cotton in an open waffle weave. OEKO-TEX® certified.'],
+  ['100% cotton.','Firm, thin and uncoated.']],
+ ['Bath towel size',
+  ['31 x 57 in (79 x 145 cm).'],
+  ['70 x 140 cm (about 27.6 x 55.1 in).','9 cm narrower and 5 cm shorter than Onsen’s.']]
 ];
 function blueprintPage(){
  const T='padding:.8rem 1rem;vertical-align:middle;border-top:1px solid var(--line);font-size:.95rem;line-height:1.5';
@@ -936,7 +942,7 @@ function blueprintPage(){
  const rows=BLUEPRINT.map((r,i)=>'<tr style="background:'+(i%2?'#FAF8F4':'#fff')+'"><td style="'+T+';font-weight:700;color:#10254F;vertical-align:top">'+esc(r[0])+'</td>'+cell(r[1],false)+cell(r[2],true)+'</tr>').join('');
  return '<div class="card"><h2>Blue-Print</h2><div>Onsen is our blueprint. Their full brand and positioning on one side, ours on the other, so we can see where we match and where we differ.</div></div>'+
  '<div class="card" style="padding:0;overflow-x:auto"><table style="border-collapse:collapse;width:100%;margin:0;table-layout:fixed">'+head+rows+'</table></div>'+
- '<p class="note">The blue column is us. Onsen’s logo and guarantee wording are taken from its own website (home page and refund policy, checked 17 Dec 2026). Our guarantee is from the Brand tab.</p>';
+ '<p class="note">The blue column is us. Onsen’s logo, guarantee, material and size are taken from its own website (home page, refund policy and bath towel page, checked 17 Dec 2026). Our guarantee is from the Brand tab; our material and size are from the My product tab.</p>';
 }
 function comparePage(){
  const B=['Onsen','Onuia','Geometry','Brooklinen','Parachute'];

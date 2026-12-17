@@ -55,3 +55,5 @@ Blue-Print Pain Points: the "Our ..." sentence in each "Why they buy" is bold so
 Concepts tab (18 Dec 2026): the three concept pages now start from `CONCEPTCORE` (owner's text): Avatar / Angle / Offer / Proof / Hooks / Why or Risk, the colour-matched USP list, and Proof issue + Why they buy (our sentence in bold). Tabs renamed to The Smelly-Towel Escapee, The Properly-Dry Showerer and The Skin-First Buyer (keys musty / scratchy / bodyacne unchanged). Social proof, ad issues and angle cards below are unchanged.
 
 No "Hooks" lines (owner, 18 Dec 2026): removed from the Concepts tab and the Blue-Print Avatars row. The avatar blocks use the same detailed, benefit-explaining style as "Why they buy".
+
+Avatar blocks (18 Dec 2026): Avatar / Angle / Offer / Proof rewritten in a fuller, benefit-explaining style on the Concepts tab (`CONCEPTCORE`) and the Blue-Print Avatars row, with the sentences about our towel in bold. Approved by the owner.

@@ -816,8 +816,8 @@ function compAvatar(a){
  return '<div class="card" style="border:2px solid #0057B8"><span class="tag">Served by '+esc(a.by)+'</span><h2 style="margin:.2rem 0 .3rem">'+esc(a.name)+'</h2>'+(a.live?'<div class="note" style="margin:0 0 .4rem"><b>'+a.live+' of 38 live ads</b> · '+esc(a.ads)+' · Lands on: '+esc(a.lp)+'</div>':'')+'<table style="width:100%;border-collapse:collapse;margin-top:0">'+rows.map((r,i)=>'<tr><td style="'+L+(i?';'+bt:'')+'">'+r[0]+'</td><td style="'+V+(i?';'+bt:'')+'">'+r[1]+'</td></tr>').join('')+'</table></div>';
 }
 const BRANDINFO={Onsen:{
- colours:'To confirm. BrandSearch does not list colours (the Supima® Waffle Bath Towel has 24 variants).',
- hero:'Supima® Waffle Bath Towel, listed at $105.90 USD on BrandSearch (check the price on their page). 37 products in the store.',
+ colours:'8 colours on the bath towel: White, Oatmeal, Cinder Grey, Charcoal, Denim, Forest, Sage, Golden Ochre.',
+ hero:'Supima® Waffle Bath Towel: $59 each, set of 2 $105.90 (was $118), set of 4 $189.90 (was $236). 37 products in the store.',
  up:['Supima® cotton in a deeper waffle: “Not plush. Not ordinary waffle.”','Absorbs 3x its weight.','Twice the strength of regular cotton, “still looks new years in”.','Dries fast and is lightweight.','Never smells musty. No chemical softeners.','Softens with every wash.'],
  guarantee:['60-day returns.','“Try them risk-free.”','“We’ll take them back, if you can give them up.”','“Returns are rare -- like the cotton we use.”']}};
 function brandBox(i){

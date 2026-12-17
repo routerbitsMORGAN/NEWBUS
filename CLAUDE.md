@@ -57,3 +57,5 @@ Concepts tab (18 Dec 2026): the three concept pages now start from `CONCEPTCORE`
 No "Hooks" lines (owner, 18 Dec 2026): removed from the Concepts tab and the Blue-Print Avatars row. The avatar blocks use the same detailed, benefit-explaining style as "Why they buy".
 
 Avatar blocks (18 Dec 2026): Avatar / Angle / Offer / Proof rewritten in a fuller, benefit-explaining style on the Concepts tab (`CONCEPTCORE`) and the Blue-Print Avatars row, with the sentences about our towel in bold. Approved by the owner.
+
+Seasonal avatars (18 Dec 2026): The Valentine's Gifter (14 Feb) and The Christmas Gifter added in three places: All avatars tab (AVATARS), Blue-Print Avatars row, and Concepts tab (CONCEPTCORE keys valentine, christmas, no pain-point card). Both are drafts from the owner's seven-field avatar format and are seasonal tests. Both need a two-towel set and price, stock, delivery cut-offs and a gift rule for the 25% used-towel fee. Christmas is only a week away, so it is realistically a plan for next Christmas.

@@ -93,7 +93,7 @@ const ul=a=>'<ul>'+a.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
 const linkify=s=>esc(s).replace(/(https:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">link</a>');
 const ulL=a=>'<ul>'+a.map(i=>'<li>'+linkify(i)+'</li>').join('')+'</ul>';
 const pages=A.filter(x=>x.tab);
-const TABS=[{k:'brand',n:'Brand'},{k:'myproduct',n:'My product'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'},{k:'comp',n:'Competition research'},{k:'compare',n:'Comparing competition'},{k:'concepts',n:'Concepts'},{k:'campaign',n:'Campaign structure'},{k:'created',n:'Created ads'},{k:'landing',n:'Landing pages'},{k:'email',n:'Email flows'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
+const TABS=[{k:'brand',n:'Brand'},{k:'myproduct',n:'My product'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'},{k:'comp',n:'Competition research'},{k:'compare',n:'Comparing competition'},{k:'blueprint',n:'Blue-Print'},{k:'concepts',n:'Concepts'},{k:'campaign',n:'Campaign structure'},{k:'created',n:'Created ads'},{k:'landing',n:'Landing pages'},{k:'email',n:'Email flows'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
 TABS.forEach(x=>{const b=document.createElement('button');b.textContent=x.n;b.onclick=()=>go(x.k);b.dataset.k=x.k;t.appendChild(b)});
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function tick(k,el){store(k,el.checked?'1':'0');el.parentNode.style.textDecoration=el.checked?'line-through':'none';el.parentNode.style.color=el.checked?'#889':''}
@@ -921,6 +921,20 @@ function compRows(list){
    '<td style="'+T+'">'+esc(a.who)+'</td><td style="'+T+'">'+qs(a)+'</td><td style="'+T+'">'+esc(a.driver)+'</td><td style="'+T+'">'+ob(a)+'</td><td style="'+T+'">'+li(a.trigger)+'</td><td style="'+T+'">'+li(a.proof)+'</td></tr>').join('')+'</table>'+adsBox(b)+'</div>';
  }).join('');
 }
+const BLUEPRINT=[
+ ['Brand name','Onsen','The Dry Towel Company'],
+ ['Brand logo',{img:'img/onsen-logo.png',alt:'Onsen logo',w:260},{img:'img/logo-full.jpg',alt:'The Dry Towel Company logo',w:260}]
+];
+function blueprintPage(){
+ const T='padding:.8rem 1rem;vertical-align:middle;border-top:1px solid var(--line);font-size:.95rem;line-height:1.5';
+ const HL='background:#EAF3FF;box-shadow:inset 3px 0 0 #0057B8,inset -3px 0 0 #0057B8';
+ const cell=(c,ours)=>typeof c==='string'?'<td style="'+T+';'+(ours?HL+';':'')+'font-weight:700;font-size:1.15rem;color:#10254F">'+esc(c)+'</td>':'<td style="'+T+';'+(ours?HL:'')+'"><img src="'+esc(c.img)+'" alt="'+esc(c.alt)+'" style="display:block;width:100%;max-width:'+c.w+'px;height:auto;border-radius:6px"></td>';
+ const head='<tr><th style="'+T+';background:#10254F;border-top:0;width:20%"></th><th style="'+T+';background:#10254F;color:#fff;text-align:left;border-top:0;font-size:1rem">Onsen</th><th style="'+T+';background:#0057B8;color:#fff;text-align:left;border-top:0;font-size:1rem">The Dry Towel Company</th></tr>';
+ const rows=BLUEPRINT.map((r,i)=>'<tr style="background:'+(i%2?'#FAF8F4':'#fff')+'"><td style="'+T+';font-weight:700;color:#10254F;vertical-align:middle">'+esc(r[0])+'</td>'+cell(r[1],false)+cell(r[2],true)+'</tr>').join('');
+ return '<div class="card"><h2>Blue-Print</h2><div>Onsen is our blueprint. Their full brand and positioning on one side, ours on the other, so we can see where we match and where we differ.</div></div>'+
+ '<div class="card" style="padding:0;overflow-x:auto"><table style="border-collapse:collapse;width:100%;margin:0">'+head+rows+'</table></div>'+
+ '<p class="note">The blue column is us. Onsen’s logo is taken from its own website, for reference only.</p>';
+}
 function comparePage(){
  const B=['Onsen','Onuia','Geometry','Brooklinen','Parachute'];
  const R=[
@@ -1001,6 +1015,7 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||
  if(k==='soph'){o.innerHTML=sophPage();return}
  if(k==='comp'){compPage(sub);return}
  if(k==='compare'){o.innerHTML=comparePage();return}
+ if(k==='blueprint'){o.innerHTML=blueprintPage();return}
  if(k==='concepts'){o.innerHTML=conceptsPage();return}
  if(k==='campaign'){o.innerHTML=campaignPage();return}
  if(k==='created'){createdPage(sub);return}
@@ -1014,5 +1029,5 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||
  if(!p.sections.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><p class="note">Nothing here yet.</p></div>';return}
  o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+p.sections.map((s,i)=>sec(s,i===0)).join('');}
 const h0=location.hash.slice(1);
-if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='comp'||h0.indexOf('cp-')===0)go('comp',h0);else if(h0==='compare')go('compare');else if(h0==='concepts')go('concepts');else if(h0==='campaign')go('campaign');else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(h0==='email'||h0.indexOf('ef-')===0)go('email',h0);else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
+if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='comp'||h0.indexOf('cp-')===0)go('comp',h0);else if(h0==='compare')go('compare');else if(h0==='blueprint')go('blueprint');else if(h0==='concepts')go('concepts');else if(h0==='campaign')go('campaign');else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(h0==='email'||h0.indexOf('ef-')===0)go('email',h0);else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
 </script></body></html>

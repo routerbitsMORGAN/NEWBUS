@@ -48,4 +48,4 @@ Blue-Print "Their market UP" row: our side now holds our own overview (Who we ar
 
 Blue-Print "Concepts targeted": our side now holds our 3 main concepts (1. Smelly-Towel Escapee, 2. Properly-Dry Showerer, 3. Skin-First Buyer) in persona / angle / offer / proof / hooks form, added 18 Dec 2026. The Concepts tab still uses the older names (Musty-towel haters, The Properly-Dry Showerer, Body acne sufferers) and is unchanged.
 
-Blue-Print "Issues with potential customers' current towels": our side holds 3 one-line pains, one per concept (18 Dec 2026).
+Blue-Print "Issues with potential customers' current towels": our side holds, per concept, a "Proof issue" and a "Why they buy" (owner's wording, 18 Dec 2026). The Moraxella osloensis, silicone-softener and skin-barrier lines are the owner's claims and are not source-checked.

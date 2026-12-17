@@ -49,3 +49,5 @@ Blue-Print "Their market UP" row: our side now holds our own overview (Who we ar
 Blue-Print "Avatars" (renamed from "Concepts targeted", 18 Dec 2026; "Persona:" is now a bold, slightly larger "Avatar:"): our side now holds our 3 main concepts (1. Smelly-Towel Escapee, 2. Properly-Dry Showerer, 3. Skin-First Buyer) in persona / angle / offer / proof / hooks form, added 18 Dec 2026. The Concepts tab still uses the older names (Musty-towel haters, The Properly-Dry Showerer, Body acne sufferers) and is unchanged.
 
 Blue-Print "Pain Points": our side holds, per concept, a "Proof issue" and a "Why they buy" (owner's wording, 18 Dec 2026). The Moraxella osloensis, silicone-softener and skin-barrier lines are the owner's claims and are not source-checked.
+
+Blue-Print Pain Points: the "Our ..." sentence in each "Why they buy" is bold so it is clear where we speak about our towel. Group bullets accept `**bold**` markup.

@@ -257,7 +257,7 @@ function copyImg(btn,id){const t=btn.textContent;const done=m=>{btn.textContent=
 function myProductPage(){
 const COL=[['Dusty mauve','#D0A7B0'],['Blush peach','#F4DFD8'],['Pale aqua','#D3EEF0'],['Cream','#EBE6DB'],['Steel blue','#72A1B8']];
 const IM=[['01-stack-all-colours','All five colours stacked'],['02-mauve-towel','Dusty mauve'],['03-peach-towel','Blush peach'],['04-aqua-towel','Pale aqua'],['05-cream-towel','Cream'],['06-steel-blue-towel','Steel blue'],['07-close-up-pink-weave','Close-up: pink waffle weave'],['08-close-up-blue-edge','Close-up: blue weave and finished edge'],['09-lint-roller-taupe','Lint roller test on taupe weave'],['10-water-pour-blue','Water poured on blue weave']];
-const U=['Dried 2.3x quicker than a thick, fluffy brown towel in our own timed test','Thin and light, so it dries fast','Rough, firm texture that takes the water off you, not just moves it','Thin and quick-drying, so it never stays damp. Mold and mildew struggle to take hold in it, where thick towels stay wet and invite them','No fluffy pile to hold damp, so less musty smell','Dries you better than soft, fuzzy towels','Dries quicker between showers, even in a cold, damp house','Small-square waffle weave, easy to recognise'];
+const U=['Dried 2.3x quicker than a thick, fluffy brown towel in our own timed test.','Thin and light, so it dries fast.','Thin and quick-drying, so it never stays damp.','Mold and mildew struggle to take hold in it, where thick towels stay wet and invite them.','Dries quicker between showers, even in a cold, damp house.','Rough, firm texture that takes the water off you, not just moves it.','Dries you better than soft, fuzzy towels.','Small-square waffle weave, easy to recognise.','Open waffle weave allows air to circulate through the towel, accelerating drying.','Using a dedicated face towel limits the transfer of old oil, makeup and skincare residue back onto your skin.','Gentle patting instead of scrubbing reduces friction against the skin, helping protect the skin barrier.'];
 const usp=U.map(x=>'<li>'+esc(x)+'</li>').join('');
 const AI=[['00-stack-all-colours','Stack of all five colours'],['01-macro-mauve-weave','Macro: mauve weave'],['02-corner-hem-blue','Corner and hem, steel blue'],['03-flat-lay-aqua','Flat lay, pale aqua'],['04-hanging-cream-rail','Hanging on a rail, cream'],['05-folded-peach-shelf','Folded on a shelf, blush peach'],['06-hand-holding-mauve','Hand holding up the towel, mauve'],['07-water-pour-blue','Water pour, steel blue'],['08-aqua-on-bathtub','Draped on a bathtub, pale aqua'],['09-five-on-hooks','Five colours on hooks'],['10-crumpled-cream','Crumpled, cream'],['11-rolled-peach-and-mauve','Rolled peach and folded mauve']];
 const gal2=AI.map(i=>'<div class="card"><a href="img/product-ai/'+i[0]+'.jpg" target="_blank"><img id="ai-'+i[0]+'" src="img/product-ai/'+i[0]+'.jpg" style="width:100%;border-radius:6px" loading="lazy"></a><p style="margin:.4rem 0 .2rem"><b>'+esc(i[1])+'</b></p><button onclick="copyImg(this,\'ai-'+i[0]+'\')">Copy</button> <a href="img/product-ai/'+i[0]+'.jpg" download>Download</a></div>').join('');
@@ -992,14 +992,17 @@ const BLUEPRINT=[
    'Free standard shipping: US orders over $95, international orders over $195.',
    'The story: “Science Backed by Tradition”. Inspired by the founder’s Japanese heritage, an “elevated basic that works without compromise”.',
    'Reviews: 4.7 out of 5 from 4,350 reviews. Reviewers praise the softness, absorbency and fast drying.'],
-  ['Dried 2.3x quicker than a thick, fluffy brown towel in our own timed test',
-   'Thin and light, so it dries fast',
-   'Rough, firm texture that takes the water off you, not just moves it',
-   'Thin and quick-drying, so it never stays damp. Mold and mildew struggle to take hold in it, where thick towels stay wet and invite them',
-   'No fluffy pile to hold damp, so less musty smell',
-   'Dries you better than soft, fuzzy towels',
-   'Dries quicker between showers, even in a cold, damp house',
-   'Small-square waffle weave, easy to recognise']],
+  ['Dried 2.3x quicker than a thick, fluffy brown towel in our own timed test.',
+   'Thin and light, so it dries fast.',
+   'Thin and quick-drying, so it never stays damp.',
+   'Mold and mildew struggle to take hold in it, where thick towels stay wet and invite them.',
+   'Dries quicker between showers, even in a cold, damp house.',
+   'Rough, firm texture that takes the water off you, not just moves it.',
+   'Dries you better than soft, fuzzy towels.',
+   'Small-square waffle weave, easy to recognise.',
+   'Open waffle weave allows air to circulate through the towel, accelerating drying.',
+   'Using a dedicated face towel limits the transfer of old oil, makeup and skincare residue back onto your skin.',
+   'Gentle patting instead of scrubbing reduces friction against the skin, helping protect the skin barrier.']],
  ['Their market UP',
   {groups:[
    ['Who they are',['A US online-only brand selling waffle towels only: 37 products, priced in dollars. The founder’s Japanese heritage is part of the story.','Designed in New York, cotton grown in the US and Turkey, made in Vietnam and China (their FAQ).','About 110,900 site visits a month, up 73% in 30 days. Estimated revenue is $289k to $525k a month. Both are BrandSearch estimates.']],

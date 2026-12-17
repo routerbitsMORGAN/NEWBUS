@@ -730,7 +730,7 @@ async function landingPage(sub){
  LPS=b;lpRender();
 }
 
-const COMPSUBS=[['cp-served','Served / saturated avatars','Customer types the competition already speaks to well. Plenty of brands and ads going after them, so it is hard to stand out.'],['cp-under','Underserved avatars','Customer types the competition barely speaks to. The gap where we can get in first.']];
+const COMPSUBS=[['cp-served','Currently serving avatars','Customer types the competition is serving right now, read from Onsen’s 38 live Meta ads (17 Dec 2026). Plenty of ads going after them, so it is hard to stand out.'],['cp-under','Underserved avatars','Customer types the competition barely speaks to. The gap where we can get in first.']];
 const ONSEN_SRC='Comment shown in Onsen’s “most-reviewed towels” ad';
 const COMPAV={'cp-served':[{name:'The Fresh-Towel Upgrader',by:'Onsen',
  who:'An adult who takes pride in their home, fed up with thick terry towels that stay damp and go musty, and ready to pay more for a better set.',
@@ -739,7 +739,69 @@ const COMPAV={'cp-served':[{name:'The Fresh-Towel Upgrader',by:'Onsen',
  driver:'Quiet disgust that the towel meant to clean them is never properly dry and smells, then relief and a small pride at having sorted it. They are also treating themselves: “investing in towels is stepping to a new level of adulthood” (comment in the same ad).',
  objection:[['“It’s just a towel.”','Reviewers answer it directly: “THIS TOWEL CHANGED MY LIFE. Don’t tell me it’s just a towel.”'],['Thick, heavy terry means quality, and waffle is unfamiliar.','Jeff E: “The waffle texture was new for me, and I read on a post online that they dry faster. That seems to be true. I’m enjoying this set. Worth the money.” Onsen’s answer: “This is what Japanese bathhouses use. Not heavy terry cloth.”'],['Too much to spend on towels.','Carrie: “The towels you don’t think you need, until you use them. You also get value for every splurged cent so it isn’t a splurge anymore, it is an investment”'],['What if I don’t like them?','Onsen: “We’ll take them back, if you can give them up.” 60-day returns.']],
  trigger:['The smell: a towel that never feels dry (the problem-aware ads).','A sale: Black Friday, Labor Day, “20% off sitewide”, “almost sold out”, up to 50% off bundles.','A treat-yourself moment: “If you’re looking to treat yourself this Labor Day, these towels are it!” (Grace M.)'],
+ live:10,lp:'Homepage',ads:'“Finally, a Towel That Dries. 25% Off” (9) and “Some towels have been damp since 2019” (1)',
  proof:['New York Times Wirecutter “Our Pick” badge, shown on many of their ads.','“Why are we the most-reviewed towels on the internet?” with a wall of customer comments.','Verified-buyer reviews (Jeff E, Carrie, Sophie, Grace M.).','Japanese bathhouse origin story: “The Japanese bathhouse inspiration really shows.” (Sophie)','60-day returns.']}],'cp-under':[]};
+
+const LV=h=>'Onsen live Meta ad: “'+h+'”';
+COMPAV['cp-served'].push(
+{name:'The Replace-Cheap-Towels-Once Buyer',by:'Onsen',live:13,lp:'Homepage',ads:'“A Towel That Dries. Up to 50% Off”',
+ who:'A homeowner buying a whole bathroom set in one go, tired of replacing towels that wear out. (our read)',
+ pain:[['Cheap towels are only cheap the first time.',LV('A Towel That Dries. Up to 50% Off')],['Do the bathroom once.',LV('A Towel That Dries. Up to 50% Off')]],
+ painNote:'The pain is repeat spending and towels that wear out, not wetness.',
+ driver:'Wanting to be done with it: buy once, never replace, and have a bathroom that still looks good years later.',
+ objection:[['Premium sets cost a lot.','Onsen: “Sets take the deepest cut for Labor Day sale.” Up to 50% off.'],['Will it really last?','Onsen: “Twice the strength of regular cotton.” “Still looks new years in.”']],
+ trigger:['A sale: Labor Day, up to 50% off, with sets getting the deepest cut. (Still live in December.)'],
+ proof:['Twice the strength of regular cotton.','Still looks new years in.']},
+{name:'The Bath-Ritual Bundle Buyer',by:'Onsen',live:5,lp:'Dedicated landing page (6-piece bundle)',ads:'“They Perfected the Bath. We Did Towels”',
+ who:'Someone who cares about their bath routine and treats the towel as the missing piece, buying a 6-piece set. (our read)',
+ pain:[['They have been perfecting the bath for centuries. We handled the towel.',LV('They Perfected the Bath. We Did Towels')],['Wash it. Hang it. See if it ever smells.',LV('They Perfected the Bath. We Did Towels')]],
+ painNote:'Smell is raised as a test they can run themselves, not as a pain in the headline.',
+ driver:'Completing the bath ritual with a proper towel, and getting a whole set sorted at once.',
+ objection:[['Will it still smell?','Onsen: “Wash it. Hang it. See if it ever smells.”'],['Six pieces is a big buy.','Onsen: “Try them risk-free.”']],
+ trigger:['A 6-piece bundle offer on its own landing page (CTA “Learn more” on some, “Shop now” on others).'],
+ proof:['No chemical softeners.','Softens with every wash.','Risk-free trial.']},
+{name:'The Internet-Curious Hotel-Towel Fan',by:'Onsen',live:3,lp:'Homepage (2), product page for the 6-piece bath sheet bundle (1)',ads:'“The Internet’s Favorite Towel” (2) and “Towels That Dry Themselves?” (1)',
+ who:'A shopper who likes finding things through online discovery content and has stayed in nice hotels. (our read)',
+ pain:[['Went down a rabbit hole on Japanese hotel towels. Here’s what I found.',LV('The Internet’s Favorite Towel')],['Every hotel in Japan had the same towels. Now I know why.',LV('Towels That Dry Themselves?')],['Not plush. Not ordinary waffle.',LV('Towels That Dry Themselves?')]],
+ painNote:'No problem is named. The hook is curiosity and a story told in a first-person video.',
+ driver:'Being in on a find and getting hotel-level quality at home.',
+ objection:[['Is it just another waffle towel?','Onsen: “Not All Waffle Towels Are Equal” (link line). “Deeper waffle, Supima® cotton.”']],
+ trigger:['A first-person story video: “See for yourself!” and “Make the switch”.'],
+ proof:['Absorbs 3x its weight.','Twice the strength of cotton.','“No musty smell — ever.” / “Never smells musty.”','60-day returns.']},
+{name:'The Sale and Gift Shopper',by:'Onsen',live:3,lp:'Homepage (1), bundles collection (2)',ads:'“Black Friday: 30–50% Off” (1) and “The Internet’s Favorite Towel” spa-comfort ads (2)',
+ who:'A deal-hunter or gift buyer looking for a spa-style towel at a lower price. (our read)',
+ pain:[],
+ painNote:'No pain is named. These ads lead with the sale and a comfort line: “Spa-level comfort, everyday performance.”',
+ driver:'Saving money on something that feels like a treat.',
+ objection:[['Is it worth the price?','Onsen: “Better towels. Black Friday prices.” 30–50% off.']],
+ trigger:['Black Friday sale event, 30–50% off.'],
+ proof:['Supima® cotton.','“Designed to dry faster, stay fresh, and get softer with every wash.”']},
+{name:'The Fast-Dry Light-Towel Buyer',by:'Onsen',live:2,lp:'Bundles collection',ads:'“Dries Fast. Feels Fresh. Lasts Forever.”',
+ who:'Someone who wants a light towel that dries quickly and is fed up with heavy ones. (our read)',
+ pain:[['They’re lightweight. They dry in a flash.',LV('Dries Fast. Feels Fresh. Lasts Forever.')]],
+ painNote:'The pain is implied (heavy, slow-drying towels). There is no sale in this ad.',
+ driver:'Convenience and never wanting to go back: “once you try them, you’ll never want to go back.”',
+ objection:[['What if I regret it?','Onsen: “Returns are rare -- like the cotton we use.”']],
+ trigger:['None stated. No sale or deadline in the copy.'],
+ proof:['Lightweight.','Dries in a flash.','Rare returns.']},
+{name:'The Cart Abandoner',by:'Onsen',live:1,lp:'Homepage',ads:'“Still in Your Cart. Now 25% Off.”',
+ who:'A visitor who added towels to the cart and left. This is a retargeting ad. (our read)',
+ pain:[['Labor Day took 25% off the decision.',LV('Still in Your Cart. Now 25% Off.')]],
+ painNote:'The hesitation is price, answered with a discount.',
+ driver:'Finishing an order they already wanted, now cheaper.',
+ objection:[['It costs too much.','Onsen: 25% off.'],['What if it’s not right?','Onsen: 60-day returns.']],
+ trigger:['25% off for people who left items in their cart.'],
+ proof:['Absorbs 3x its weight.','Never smells musty.','60-day returns.']},
+{name:'The Sweepstakes Entrant',by:'Onsen',live:1,lp:'Homepage',ads:'“The Dream Bathroom Sweepstakes”',
+ who:'A prize-seeker or bargain shopper pulled in by a competition. (our read)',
+ pain:[['Buy a towel. Get an entry. Possibly get an entirely new bathroom.',LV('The Dream Bathroom Sweepstakes')]],
+ painNote:'No pain. The hook is the prize.',
+ driver:'The chance to win a bathroom makeover or $100,000 cash.',
+ objection:[['I don’t need towels right now.','Onsen: “Towels you were going to buy anyway.”']],
+ trigger:['$1 spent = 1 entry to win a makeover or $100,000 cash.'],
+ proof:['None. The offer is the prize.']}
+);
+COMPAV['cp-served'].sort((a,b)=>b.live-a.live);
 function compAvatar(a){
  const L='padding:.8rem 1.2rem .8rem 0;font-weight:700;color:var(--blue);vertical-align:top;white-space:nowrap;width:1%';
  const V='padding:.8rem 0;vertical-align:top;line-height:1.55';
@@ -751,7 +813,11 @@ function compAvatar(a){
   ['Driver',esc(a.driver)],
   ['Objection','<ul style="margin:0;padding-left:1.1rem">'+a.objection.map(x=>'<li style="margin:.4rem 0"><b>'+esc(x[0])+'</b><div style="color:var(--muted);font-size:.92rem">'+esc(x[1])+'</div></li>').join('')+'</ul>'],
   ['Trigger + proof','<b>What makes them buy</b>'+li(a.trigger)+'<b style="display:block;margin-top:.7rem">What convinces them</b>'+li(a.proof)]];
- return '<div class="card" style="border:2px solid #0057B8"><span class="tag">Served by '+esc(a.by)+'</span><h2 style="margin:.2rem 0 .3rem">'+esc(a.name)+'</h2><table style="width:100%;border-collapse:collapse;margin-top:0">'+rows.map((r,i)=>'<tr><td style="'+L+(i?';'+bt:'')+'">'+r[0]+'</td><td style="'+V+(i?';'+bt:'')+'">'+r[1]+'</td></tr>').join('')+'</table></div>';
+ return '<div class="card" style="border:2px solid #0057B8"><span class="tag">Served by '+esc(a.by)+'</span><h2 style="margin:.2rem 0 .3rem">'+esc(a.name)+'</h2>'+(a.live?'<div class="note" style="margin:0 0 .4rem"><b>'+a.live+' of 38 live ads</b> · '+esc(a.ads)+' · Lands on: '+esc(a.lp)+'</div>':'')+'<table style="width:100%;border-collapse:collapse;margin-top:0">'+rows.map((r,i)=>'<tr><td style="'+L+(i?';'+bt:'')+'">'+r[0]+'</td><td style="'+V+(i?';'+bt:'')+'">'+r[1]+'</td></tr>').join('')+'</table></div>';
+}
+function compSummary(){
+ const L=COMPAV['cp-served'];
+ return '<div class="card"><h3 style="margin:.1rem 0 .5rem;color:var(--blue)">Onsen’s 38 live Meta ads, by avatar</h3><table style="width:100%;border-collapse:collapse"><tr style="text-align:left;color:var(--blue)"><th style="padding:.4rem .6rem .4rem 0">Avatar</th><th style="padding:.4rem .6rem">Live ads</th><th style="padding:.4rem 0 .4rem .6rem">Lands on</th></tr>'+L.map(a=>'<tr style="border-top:1px solid var(--line)"><td style="padding:.5rem .6rem .5rem 0"><b>'+esc(a.name)+'</b></td><td style="padding:.5rem .6rem;white-space:nowrap">'+a.live+' ('+Math.round(a.live/38*100)+'%)</td><td style="padding:.5rem 0 .5rem .6rem">'+esc(a.lp)+'</td></tr>').join('')+'</table><p class="note" style="margin:.7rem 0 0">Where the 38 ads send people: homepage 28, dedicated 6-piece bundle landing page 5, bundles collection 4, one product page 1. Pulled from BrandSearch on 17 Dec 2026.</p></div>';
 }
 function compPage(sub){
  const cur=COMPSUBS.find(x=>x[0]===sub)||COMPSUBS[0];location.hash=cur[0];
@@ -759,7 +825,8 @@ function compPage(sub){
  o.innerHTML='<div class="card"><h2>Competition research</h2><div>Which avatars the competition already serves, and which they leave open.</div></div>'+
  '<div class="subnav">'+COMPSUBS.map(x=>'<button class="'+(x[0]===cur[0]?'on':'')+'" onclick="compPage(\''+x[0]+'\')">'+esc(x[1])+'</button>').join('')+'</div>'+
  '<div class="card"><span class="tag">'+esc(cur[1])+'</span><div style="margin-top:.3rem">'+esc(cur[2])+'</div></div>'+
- (list.length?list.map(compAvatar).join('')+'<p class="note">Read from Onsen’s ads in the Ad swipe tab and the customer reviews shown inside them (first names are as Onsen shows them). The Who and Driver lines are our read, not measured data. Wirecutter and “most-reviewed” are Onsen’s own claims, not checked by us.</p>':'<div class="card"><p class="note" style="margin:0">Nothing here yet.</p></div>');
+ (cur[0]==='cp-served'?compSummary():'')+
+ (list.length?list.map(compAvatar).join('')+'<p class="note">Read from Onsen’s ads in the Ad swipe tab and the customer reviews shown inside them (first names are as Onsen shows them). The Who and Driver lines are our read, not measured data. For the live-ad cards, the quotes are lines from Onsen’s ad copy; Who, Driver and Objection are our read, and Onsen’s real targeting is not visible. Wirecutter and “most-reviewed” are Onsen’s own claims, not checked by us.</p>':'<div class="card"><p class="note" style="margin:0">Nothing here yet.</p></div>');
 }
 
 const EFLOWS=[['ef-signup','Email sign-up'],['ef-post','Post purchase'],['ef-atc','ATC abandonment'],['ef-checkout','Check-out abandonment']];

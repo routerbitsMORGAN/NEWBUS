@@ -29,7 +29,7 @@ table{border-collapse:collapse;margin-top:.4rem}th{text-align:left;padding:.2rem
 .five{padding-left:1rem;margin:.2rem 0 .8rem}.five li{margin:.35rem 0}
 .more{margin-top:auto;border:0;background:#f1f5fb}.more>summary{color:var(--blue)}.more[open]{background:#fff;border:1px solid var(--line)}
 .av table th{white-space:normal}
-.cad{display:grid;grid-template-columns:minmax(300px,560px) 1fr;gap:1.2rem;align-items:start}@media(max-width:800px){.cad{grid-template-columns:1fr}}.cad img{width:100%;display:block;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}.cad label{display:block;font-weight:700;font-size:.8rem;color:var(--blue);margin:.7rem 0 .2rem}.cad input,.cad textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:.55rem .7rem;font:inherit}.cad textarea{resize:vertical}.lpf{max-width:780px;margin:0 auto;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}.lps{padding:1.2rem 1.4rem;border-top:1px solid var(--line)}.lps:first-child{border-top:0}.lps h3{margin:.1rem 0 .15rem;font-size:1.05rem;color:var(--blue)}.lps .hint{margin:0 0 .5rem;color:#8a94a6;font-size:.82rem}.lps textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:.6rem .75rem;font:inherit;resize:vertical}.subnav{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 1rem}.subnav button{border:1px solid var(--blue);background:#fff;color:var(--blue);padding:.35rem .9rem;border-radius:8px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:600}.subnav button.on{background:var(--blue);color:#fff}
+.cad{display:grid;grid-template-columns:minmax(300px,560px) 1fr;gap:1.2rem;align-items:start}@media(max-width:800px){.cad{grid-template-columns:1fr}}.cad img{width:100%;display:block;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}.cad label{display:block;font-weight:700;font-size:.8rem;color:var(--blue);margin:.7rem 0 .2rem}.cad input,.cad textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:.55rem .7rem;font:inherit}.cad textarea{resize:vertical}.lpf{max-width:780px;margin:0 auto;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}.lps{padding:1.2rem 1.4rem;border-top:1px solid var(--line)}.lps:first-child{border-top:0}.lps h3{margin:.1rem 0 .15rem;font-size:1.05rem;color:var(--blue)}.lps .hint{margin:0 0 .5rem;color:#8a94a6;font-size:.82rem}.lps textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:.6rem .75rem;font:inherit;resize:vertical}.efd{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.8rem}.efd summary{display:flex;align-items:center;gap:.3rem;cursor:pointer;padding:.9rem 1.2rem;font-weight:700;color:var(--blue);font-size:1.05rem;list-style:none}.efd summary::-webkit-details-marker{display:none}.efd summary:before{content:'';flex:none;width:8px;height:8px;border-right:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg);margin:0 1rem 0 .25rem}.efd[open] summary:before{content:'';transform:rotate(45deg);margin-top:-5px}.efd .efb{padding:0 1.2rem 1.2rem}.efm{border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;margin-top:.8rem;background:#fafbfd}.efm label{display:block;font-weight:700;font-size:.78rem;color:var(--blue);margin:.6rem 0 .2rem}.efm input,.efm textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:.5rem .65rem;font:inherit;background:#fff}.efm textarea{resize:vertical}.subnav{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 1rem}.subnav button{border:1px solid var(--blue);background:#fff;color:var(--blue);padding:.35rem .9rem;border-radius:8px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:600}.subnav button.on{background:var(--blue);color:#fff}
 .ad img{width:100%;max-width:420px;border-radius:10px;display:block;margin-bottom:.6rem}
 .grid.swipe{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.7rem}
 .grid.swipe .card.ad{padding:.55rem}
@@ -93,7 +93,7 @@ const ul=a=>'<ul>'+a.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
 const linkify=s=>esc(s).replace(/(https:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">link</a>');
 const ulL=a=>'<ul>'+a.map(i=>'<li>'+linkify(i)+'</li>').join('')+'</ul>';
 const pages=A.filter(x=>x.tab);
-const TABS=[{k:'brand',n:'Brand'},{k:'myproduct',n:'My product'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'},{k:'concepts',n:'Concepts'},{k:'campaign',n:'Campaign structure'},{k:'created',n:'Created ads'},{k:'landing',n:'Landing pages'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
+const TABS=[{k:'brand',n:'Brand'},{k:'myproduct',n:'My product'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'},{k:'concepts',n:'Concepts'},{k:'campaign',n:'Campaign structure'},{k:'created',n:'Created ads'},{k:'landing',n:'Landing pages'},{k:'email',n:'Email flows'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
 TABS.forEach(x=>{const b=document.createElement('button');b.textContent=x.n;b.onclick=()=>go(x.k);b.dataset.k=x.k;t.appendChild(b)});
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function tick(k,el){store(k,el.checked?'1':'0');el.parentNode.style.textDecoration=el.checked?'line-through':'none';el.parentNode.style.color=el.checked?'#889':''}
@@ -707,6 +707,25 @@ function landingPage(sub){
  '<p class="note">Saved in this browser only, so it will not show on another device or in a private window.</p>';
 }
 
+const EFLOWS=[['ef-signup','Email sign-up'],['ef-post','Post purchase'],['ef-atc','ATC abandonment'],['ef-checkout','Check-out abandonment']];
+function efGet(k){let a=null;try{a=JSON.parse(store('ef|'+k)||'null')}catch(e){}if(!Array.isArray(a)||!a.length)a=[1,2,3].map(()=>({when:'',subject:'',preview:'',body:''}));return a}
+function efSet(k,a){store('ef|'+k,JSON.stringify(a))}
+function efSave(k,i,f,v){const a=efGet(k);a[i][f]=v;efSet(k,a)}
+function efAdd(k){const a=efGet(k);a.push({when:'',subject:'',preview:'',body:''});efSet(k,a);emailPage(k)}
+function efDel(k,i){if(!confirm('Delete this email?'))return;const a=efGet(k);a.splice(i,1);efSet(k,a);emailPage(k)}
+function emailPage(open){
+ location.hash='email';
+ o.innerHTML='<div class="card"><h2>Email flows</h2><div>Click a flow to fold it open. Type each email; it saves as you type.</div></div>'+
+ EFLOWS.map(f=>{const a=efGet(f[0]);return '<details class="efd"'+(open===f[0]?' open':'')+'><summary>'+esc(f[1])+' <span style="color:#8a94a6;font-weight:400;font-size:.85rem">('+a.length+' emails)</span></summary><div class="efb">'+
+  a.map((m,i)=>'<div class="efm"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Email '+(i+1)+'</span><button onclick="efDel(\''+f[0]+'\','+i+')" style="border:1px solid #c33;color:#c33;background:#fff;border-radius:8px;padding:.2rem .6rem;cursor:pointer">Delete</button></div>'+
+   '<label>Send when</label><input value="'+esc(m.when)+'" oninput="efSave(\''+f[0]+'\','+i+',\'when\',this.value)">'+
+   '<label>Subject line</label><input value="'+esc(m.subject)+'" oninput="efSave(\''+f[0]+'\','+i+',\'subject\',this.value)">'+
+   '<label>Preview text</label><input value="'+esc(m.preview)+'" oninput="efSave(\''+f[0]+'\','+i+',\'preview\',this.value)">'+
+   '<label>Body</label><textarea rows="8" oninput="efSave(\''+f[0]+'\','+i+',\'body\',this.value)">'+esc(m.body)+'</textarea></div>').join('')+
+  '<div class="subnav" style="margin:.9rem 0 0"><button onclick="efAdd(\''+f[0]+'\')">+ Add email</button></div></div></details>'}).join('')+
+ '<p class="note">Saved in this browser only, so it will not show on another device or in a private window.</p>';
+}
+
 function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar')?'none':'';[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));location.hash=sub||k;window.scrollTo(0,0);
  if(k==='brand'){o.innerHTML=brandPage();return}
  if(k==='myproduct'){o.innerHTML=myProductPage();return}
@@ -717,6 +736,7 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar')?
  if(k==='campaign'){o.innerHTML=campaignPage();return}
  if(k==='created'){createdPage(sub);return}
  if(k==='landing'){landingPage(sub);return}
+ if(k==='email'){emailPage(sub);return}
  const p=A.find(x=>x.key===k);
  if(p.swipes&&!p.swipes.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div><div class="card"><p class="note">No ads saved yet. Towel ads worth learning from (Onsen, Parachute, Brooklinen) will go here.</p></div>';return}
  if(p.swipes){const cur=p.swipes.find(x=>x.key===sub)||p.swipes[0];
@@ -725,5 +745,5 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar')?
  if(!p.sections.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><p class="note">Nothing here yet.</p></div>';return}
  o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+p.sections.map((s,i)=>sec(s,i===0)).join('');}
 const h0=location.hash.slice(1);
-if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='concepts')go('concepts');else if(h0==='campaign')go('campaign');else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
+if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='concepts')go('concepts');else if(h0==='campaign')go('campaign');else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(h0==='email'||h0.indexOf('ef-')===0)go('email',h0);else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
 </script></body></html>

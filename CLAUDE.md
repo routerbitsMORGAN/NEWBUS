@@ -43,3 +43,5 @@ Plain, short steps; the owner is not technical, so give exact click paths. Keep 
 ## Wording rule (owner, 18 Dec 2026)
 
 Never call our towels "rough". Call them **textured, absorbent and fast-drying** ("textured" is the more neutral, brand-fitting word). This applies to everything we write about our towel, USPs, personas, hooks and notes. Verbatim quotes from Reddit, Onsen or other brands, image file names and the dermatology warning about rough towels in general stay as they were said.
+
+Blue-Print "Their market UP" row: our side now holds our own overview (Who we are, What we say we are, What we stand for, Who we appeal to, How we sell, Strengths, Weaknesses), added 18 Dec 2026 as an owner-editable draft. Use "textured, absorbent and fast-drying", never "rough".

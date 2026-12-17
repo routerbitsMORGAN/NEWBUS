@@ -47,3 +47,5 @@ Never call our towels "rough". Call them **textured, absorbent and fast-drying**
 Blue-Print "Their market UP" row: our side now holds our own overview (Who we are, What we say we are, What we stand for, Who we appeal to, How we sell, Strengths, Weaknesses), added 18 Dec 2026 as an owner-editable draft. Use "textured, absorbent and fast-drying", never "rough".
 
 Blue-Print "Concepts targeted": our side now holds our 3 main concepts (1. Smelly-Towel Escapee, 2. Properly-Dry Showerer, 3. Skin-First Buyer) in persona / angle / offer / proof / hooks form, added 18 Dec 2026. The Concepts tab still uses the older names (Musty-towel haters, The Properly-Dry Showerer, Body acne sufferers) and is unchanged.
+
+Blue-Print "Issues with potential customers' current towels": our side holds 3 one-line pains, one per concept (18 Dec 2026).

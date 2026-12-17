@@ -929,7 +929,10 @@ const BLUEPRINT=[
   ['Slogan: “Soft moves, ours removes.”','Descriptor: “Towels that actually dry you, and dry 2.3x quicker than a fluffy towel.”']],
  ['Guarantee',
   ['60-day guarantee: “Use them, wash them, and live with them for 60 days.”','“If you aren’t completely in love with how they dry (or how they smell) after two months, you can return them for a full refund.”','In their ads: “Try them risk-free.” and “We’ll take them back, if you can give them up.”','Small print: the customer pays return postage (taken off the refund), original shipping is not refunded, “Final Sale” items can’t be returned. Exchanges are allowed.'],
-  ['90-day money-back guarantee.','30 days longer than Onsen’s 60.']],
+  ['90-day money-back guarantee.',
+   '90-day guarantee: “Use them, wash them, and live with them for 90 days.”',
+   'If you don’t adore how quickly they dry you, or how fresh they smell after three months, you can return them for a FULL refund.',
+   'Small print: the customer pays return postage (taken off the refund), original shipping is not refunded, “Final Sale” items can’t be returned. Exchanges are allowed.']],
  ['Towel material',
   ['100% cotton.','USA-grown Supima® cotton in an open waffle weave. OEKO-TEX® certified.'],
   ['100% cotton.','Firm, thin and uncoated.']],
@@ -960,7 +963,7 @@ function blueprintPage(){
  const rows=BLUEPRINT.map((r,i)=>'<tr style="background:'+(i%2?'#FAF8F4':'#fff')+'"><td style="'+T+';font-weight:700;color:#10254F;vertical-align:top">'+esc(r[0])+'</td>'+cell(r[1],false)+cell(r[2],true)+'</tr>').join('');
  return '<div class="card"><h2>Blue-Print</h2><div>Onsen is our blueprint. Their full brand and positioning on one side, ours on the other, so we can see where we match and where we differ.</div></div>'+
  '<div class="card" style="padding:0;overflow-x:auto"><table style="border-collapse:collapse;width:100%;margin:0;table-layout:fixed">'+head+rows+'</table></div>'+
- '<p class="note">The blue column is us. Onsen’s logo, guarantee, material, size and colours are taken from its own website (home page, refund policy, FAQ, bath towel page and site code, checked 17 Dec 2026). Our guarantee and colours are from the Brand tab; our slogans are from the Brand tab; our material, size and weight are from the My product tab. Onsen has no official slogan on its site, so its two lines are its homepage headline and the headline on its live ads. GSM is weight divided by area for both towels, not a lab test, because Onsen gives no GSM; where our cotton comes from and where we design are from the owner.</p>';
+ '<p class="note">The blue column is us. Onsen’s logo, guarantee, material, size and colours are taken from its own website (home page, refund policy, FAQ, bath towel page and site code, checked 17 Dec 2026). Our guarantee wording is from the owner and our colours are from the Brand tab; our slogans are from the Brand tab; our material, size and weight are from the My product tab. Onsen has no official slogan on its site, so its two lines are its homepage headline and the headline on its live ads. GSM is weight divided by area for both towels, not a lab test, because Onsen gives no GSM; where our cotton comes from and where we design are from the owner.</p>';
 }
 function comparePage(){
  const B=['Onsen','Onuia','Geometry','Brooklinen','Parachute'];

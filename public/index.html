@@ -815,9 +815,32 @@ function compAvatar(a){
   ['Trigger + proof','<b>What makes them buy</b>'+li(a.trigger)+'<b style="display:block;margin-top:.7rem">What convinces them</b>'+li(a.proof)]];
  return '<div class="card" style="border:2px solid #0057B8"><span class="tag">Served by '+esc(a.by)+'</span><h2 style="margin:.2rem 0 .3rem">'+esc(a.name)+'</h2>'+(a.live?'<div class="note" style="margin:0 0 .4rem"><b>'+a.live+' of 38 live ads</b> · '+esc(a.ads)+' · Lands on: '+esc(a.lp)+'</div>':'')+'<table style="width:100%;border-collapse:collapse;margin-top:0">'+rows.map((r,i)=>'<tr><td style="'+L+(i?';'+bt:'')+'">'+r[0]+'</td><td style="'+V+(i?';'+bt:'')+'">'+r[1]+'</td></tr>').join('')+'</table></div>';
 }
+const BRANDINFO={Onsen:{
+ colours:'To confirm. BrandSearch does not list colours (the Supima® Waffle Bath Towel has 24 variants).',
+ hero:'Supima® Waffle Bath Towel, listed at $105.90 USD on BrandSearch (check the price on their page). 37 products in the store.',
+ up:['Supima® cotton in a deeper waffle: “Not plush. Not ordinary waffle.”','Absorbs 3x its weight.','Twice the strength of regular cotton, “still looks new years in”.','Dries fast and is lightweight.','Never smells musty. No chemical softeners.','Softens with every wash.'],
+ guarantee:['60-day returns.','“Try them risk-free.”','“We’ll take them back, if you can give them up.”','“Returns are rare -- like the cotton we use.”']}};
+function brandBox(i){
+ const li=x=>'<ul style="margin:.2rem 0 0;padding-left:1rem">'+x.map(t=>'<li style="margin:.1rem 0">'+esc(t)+'</li>').join('')+'</ul>';
+ const h='font-weight:800;color:var(--blue);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em';
+ return '<div style="display:grid;grid-template-columns:1.1fr 1.4fr 1.1fr;gap:1rem;padding:.8rem .9rem;background:#f3f7fc;font-size:.8rem;line-height:1.42"><div><div style="'+h+'">Colours it sells in</div><div style="margin-top:.2rem">'+esc(i.colours)+'</div><div style="'+h+';margin-top:.6rem">Hero product</div><div style="margin-top:.2rem">'+esc(i.hero)+'</div></div><div><div style="'+h+'">Their UP</div>'+li(i.up)+'</div><div><div style="'+h+'">Their guarantee</div>'+li(i.guarantee)+'</div></div>';
+}
+function compRows(list){
+ const brands=[...new Set(list.map(a=>a.by))];
+ const T='padding:.55rem .6rem;vertical-align:top;font-size:.78rem;line-height:1.42;border-top:1px solid var(--line)';
+ const li=x=>'<ul style="margin:0;padding-left:1rem">'+x.map(i=>'<li style="margin:.1rem 0">'+esc(i)+'</li>').join('')+'</ul>';
+ const qs=a=>(a.pain.length?a.pain.map(q=>'<div style="margin:.1rem 0 .3rem;font-style:italic">“'+esc(q[0])+'”</div>').join(''):'')+'<div style="color:var(--muted)">'+esc(a.painNote)+'</div>';
+ const ob=a=>'<ul style="margin:0;padding-left:1rem">'+a.objection.map(x=>'<li style="margin:.1rem 0"><b>'+esc(x[0])+'</b> <span style="color:var(--muted)">'+esc(x[1])+'</span></li>').join('')+'</ul>';
+ return brands.map(b=>{
+  const L=list.filter(a=>a.by===b);const n=L.reduce((t,a)=>t+(a.live||0),0);
+  return '<div class="card" style="padding:0;overflow:hidden;border:2px solid #0057B8"><div style="background:#0057B8;color:#fff;padding:.55rem .9rem;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap"><span style="background:#fff;color:#0057B8;font-weight:800;letter-spacing:.06em;padding:.15rem .6rem;border-radius:6px;font-size:.85rem">'+esc(b.toUpperCase())+'</span><b>Who '+esc(b)+' is targeting right now</b><span style="opacity:.85;font-size:.85rem">'+L.length+' avatars · '+n+' live Meta ads</span></div>'+(BRANDINFO[b]?brandBox(BRANDINFO[b]):'')+
+  '<table style="width:100%;border-collapse:collapse;table-layout:fixed"><tr style="text-align:left;color:var(--blue);font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;background:#f3f7fc">'+[['Avatar',14],['Who',12],['Pain',18],['Driver',12],['Objection',16],['Trigger',12],['Proof',16]].map(h=>'<th style="padding:.45rem .6rem;width:'+h[1]+'%">'+h[0]+'</th>').join('')+'</tr>'+
+  L.map(a=>'<tr><td style="'+T+'"><span style="display:inline-block;background:#0057B8;color:#fff;font-weight:800;font-size:.62rem;letter-spacing:.06em;padding:.05rem .4rem;border-radius:4px">'+esc(b.toUpperCase())+'</span><div style="font-weight:700;color:var(--blue);font-size:.86rem;margin:.2rem 0">'+esc(a.name)+'</div>'+(a.live?'<div><b>'+a.live+' of 38</b> live ads ('+Math.round(a.live/38*100)+'%)</div><div style="color:var(--muted);margin-top:.15rem">Lands on: '+esc(a.lp)+'</div>':'')+'</td>'+
+   '<td style="'+T+'">'+esc(a.who)+'</td><td style="'+T+'">'+qs(a)+'</td><td style="'+T+'">'+esc(a.driver)+'</td><td style="'+T+'">'+ob(a)+'</td><td style="'+T+'">'+li(a.trigger)+'</td><td style="'+T+'">'+li(a.proof)+'</td></tr>').join('')+'</table></div>';
+ }).join('');
+}
 function compSummary(){
- const L=COMPAV['cp-served'];
- return '<div class="card"><h3 style="margin:.1rem 0 .5rem;color:var(--blue)">Onsen’s 38 live Meta ads, by avatar</h3><table style="width:100%;border-collapse:collapse"><tr style="text-align:left;color:var(--blue)"><th style="padding:.4rem .6rem .4rem 0">Avatar</th><th style="padding:.4rem .6rem">Live ads</th><th style="padding:.4rem 0 .4rem .6rem">Lands on</th></tr>'+L.map(a=>'<tr style="border-top:1px solid var(--line)"><td style="padding:.5rem .6rem .5rem 0"><b>'+esc(a.name)+'</b></td><td style="padding:.5rem .6rem;white-space:nowrap">'+a.live+' ('+Math.round(a.live/38*100)+'%)</td><td style="padding:.5rem 0 .5rem .6rem">'+esc(a.lp)+'</td></tr>').join('')+'</table><p class="note" style="margin:.7rem 0 0">Where the 38 ads send people: homepage 28, dedicated 6-piece bundle landing page 5, bundles collection 4, one product page 1. Pulled from BrandSearch on 17 Dec 2026.</p></div>';
+ return '<p class="note" style="margin:0 0 .8rem">Where the 38 live ads send people: homepage 28, dedicated 6-piece bundle landing page 5, bundles collection 4, one product page 1. Pulled from BrandSearch on 17 Dec 2026.</p>';
 }
 function compPage(sub){
  const cur=COMPSUBS.find(x=>x[0]===sub)||COMPSUBS[0];location.hash=cur[0];
@@ -826,7 +849,7 @@ function compPage(sub){
  '<div class="subnav">'+COMPSUBS.map(x=>'<button class="'+(x[0]===cur[0]?'on':'')+'" onclick="compPage(\''+x[0]+'\')">'+esc(x[1])+'</button>').join('')+'</div>'+
  '<div class="card"><span class="tag">'+esc(cur[1])+'</span><div style="margin-top:.3rem">'+esc(cur[2])+'</div></div>'+
  (cur[0]==='cp-served'?compSummary():'')+
- (list.length?list.map(compAvatar).join('')+'<p class="note">Read from Onsen’s ads in the Ad swipe tab and the customer reviews shown inside them (first names are as Onsen shows them). The Who and Driver lines are our read, not measured data. For the live-ad cards, the quotes are lines from Onsen’s ad copy; Who, Driver and Objection are our read, and Onsen’s real targeting is not visible. Wirecutter and “most-reviewed” are Onsen’s own claims, not checked by us.</p>':'<div class="card"><p class="note" style="margin:0">Nothing here yet.</p></div>');
+ (list.length?compRows(list)+'<p class="note">Read from Onsen’s ads in the Ad swipe tab and the customer reviews shown inside them (first names are as Onsen shows them). The Who and Driver lines are our read, not measured data. For the live-ad cards, the quotes are lines from Onsen’s ad copy; Who, Driver and Objection are our read, and Onsen’s real targeting is not visible. Wirecutter and “most-reviewed” are Onsen’s own claims, not checked by us.</p>':'<div class="card"><p class="note" style="margin:0">Nothing here yet.</p></div>');
 }
 
 const EFLOWS=[['ef-signup','Email sign-up'],['ef-post','Post purchase'],['ef-atc','ATC abandonment'],['ef-checkout','Check-out abandonment']];
@@ -848,7 +871,7 @@ function emailPage(open){
  '<p class="note">Saved in this browser only, so it will not show on another device or in a private window.</p>';
 }
 
-function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||k==='created')?'none':'';[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));location.hash=sub||k;window.scrollTo(0,0);
+function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||k==='created'||k==='comp')?'none':'';[...t.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));location.hash=sub||k;window.scrollTo(0,0);
  if(k==='brand'){o.innerHTML=brandPage();return}
  if(k==='myproduct'){o.innerHTML=myProductPage();return}
  if(k==='avatar'){o.innerHTML=avatarPage();return}

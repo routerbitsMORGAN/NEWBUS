@@ -939,6 +939,12 @@ const BLUEPRINT=[
  ['Bath towel size',
   ['31 x 57 in (79 x 145 cm).'],
   ['70 x 140 cm (about 27.6 x 55.1 in).','9 cm narrower and 5 cm shorter than Onsen’s.']],
+ ['Bath towel weight',
+  ['16.5 oz (470 g).'],
+  ['270 g.','200 g lighter than Onsen’s, about 43% lighter.']],
+ ['GSM',
+  ['About 410 GSM.','Onsen does not state a GSM. Worked out from its 470 g weight and 79 x 145 cm size.'],
+  ['About 276 GSM.','Worked out the same way, from our 270 g weight and 70 x 140 cm size.','About 134 GSM lower than Onsen’s, roughly a third lighter.']],
  ['Brand colours',
   {sw:[['#0F4C81','Onsen blue','Logo and buttons'],['#466993','Steel blue','Announcement banner'],['#CEE5FA','Light blue','Section backgrounds'],['#FFFFFF','White','Page']]},
   {sw:[['#10254F','Deep navy','Logo, header'],['#FAF8F4','Soft white','Background']]}]
@@ -951,7 +957,7 @@ function blueprintPage(){
  const rows=BLUEPRINT.map((r,i)=>'<tr style="background:'+(i%2?'#FAF8F4':'#fff')+'"><td style="'+T+';font-weight:700;color:#10254F;vertical-align:top">'+esc(r[0])+'</td>'+cell(r[1],false)+cell(r[2],true)+'</tr>').join('');
  return '<div class="card"><h2>Blue-Print</h2><div>Onsen is our blueprint. Their full brand and positioning on one side, ours on the other, so we can see where we match and where we differ.</div></div>'+
  '<div class="card" style="padding:0;overflow-x:auto"><table style="border-collapse:collapse;width:100%;margin:0;table-layout:fixed">'+head+rows+'</table></div>'+
- '<p class="note">The blue column is us. Onsen’s logo, guarantee, material, size and colours are taken from its own website (home page, refund policy, FAQ, bath towel page and site code, checked 17 Dec 2026). Our guarantee and colours are from the Brand tab; our material and size are from the My product tab; where our cotton comes from and where we design are from the owner.</p>';
+ '<p class="note">The blue column is us. Onsen’s logo, guarantee, material, size and colours are taken from its own website (home page, refund policy, FAQ, bath towel page and site code, checked 17 Dec 2026). Our guarantee and colours are from the Brand tab; our material, size and weight are from the My product tab. GSM is weight divided by area for both towels, not a lab test, because Onsen gives no GSM; where our cotton comes from and where we design are from the owner.</p>';
 }
 function comparePage(){
  const B=['Onsen','Onuia','Geometry','Brooklinen','Parachute'];

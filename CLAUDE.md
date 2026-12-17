@@ -17,7 +17,7 @@ When the owner says **"new business dash"**, **"newbus"**, **"the towel brand"**
 - **Market:** UK first (US second). Not confirmed.
 - **Product idea:** a firm, textured, thin-to-light 100% cotton bath towel with no softener, silicone or coating. Working pick: small-square waffle at about 280 to 340 GSM, with a short-loop terry and a heavier uncoated towel as controls. Must dry you in one pass, leave no fluff, stay crisp after washing. Second product idea: a soft robe ("Towels rough, robes soft").
 - **Avatars:** five on the **All avatars** tab (one row each): The Properly-Dry Showerer (blue box; merged with Scratchy-towel fans, no exfoliation wording), Skin-first scrubbers (the TARGET, dark blue box), Sweat-acne gym-goers (draft: young men who go to the gym, no proof yet), Lint-haters, Musty-towel haters (blue box). The three boxed ones have deep-dive cards and a social proof section below the table. Owner adds avatars in five lines: main desire (with a verbatim quote), buying motivator, biggest frustration, trigger moment, must believe.
-- **Claims:** everything on the Brand tab is category and competitor evidence plus self-selected Reddit posts, not our own data. Drying speed, thinness and "stays rough after 10 washes" are unproven until sample tests.
+- **Claims:** everything on the Brand tab is category and competitor evidence plus self-selected Reddit posts, not our own data. Drying speed, thinness and "stays textured after 10 washes" are unproven until sample tests.
 
 ## The tabs (15 Dec 2026)
 
@@ -39,3 +39,7 @@ Each evening, add a new section to the **To do list** tab (object `key: "todo"`,
 ## Owner preferences
 
 Plain, short steps; the owner is not technical, so give exact click paths. Keep one thing at a time. Keep replies concise.
+
+## Wording rule (owner, 18 Dec 2026)
+
+Never call our towels "rough". Call them **textured, absorbent and fast-drying** ("textured" is the more neutral, brand-fitting word). This applies to everything we write about our towel, USPs, personas, hooks and notes. Verbatim quotes from Reddit, Onsen or other brands, image file names and the dermatology warning about rough towels in general stay as they were said.

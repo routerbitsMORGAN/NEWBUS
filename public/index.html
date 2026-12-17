@@ -731,7 +731,7 @@ async function landingPage(sub){
  LPS=b;lpRender();
 }
 
-const COMPSUBS=[['cp-served','Currently serving avatars','Customer types the competition is serving right now, read from Onsen’s 38 live Meta ads (17 Dec 2026). Plenty of ads going after them, so it is hard to stand out.'],['cp-under','Underserved avatars','Customer types the competition barely speaks to. The gap where we can get in first.']];
+const COMPSUBS=[['cp-served','Currently serving avatars','Customer types the competition is serving right now, read from live Meta ads on 17 Dec 2026: Onsen’s 38, plus the waffle ads from Brooklinen (4) and Parachute (7). Plenty of ads going after them, so it is hard to stand out.'],['cp-under','Underserved avatars','Customer types the competition barely speaks to. The gap where we can get in first.']];
 const ONSEN_SRC='Comment shown in Onsen’s “most-reviewed towels” ad';
 const COMPAV={'cp-served':[{name:'The Fresh-Towel Upgrader',by:'Onsen',
  who:'An adult who takes pride in their home, fed up with thick terry towels that stay damp and go musty, and ready to pay more for a better set.',
@@ -803,6 +803,35 @@ COMPAV['cp-served'].push(
  proof:['None. The offer is the prize.']}
 );
 COMPAV['cp-served'].sort((a,b)=>b.live-a.live);
+
+const LVX=(b,h)=>b+' live Meta ad: “'+h+'”';
+COMPAV['cp-served'].push(
+{name:'The Holiday Gift-and-Bundle Deal Hunter',by:'Brooklinen',live:4,of:4,lp:'Bundles page (3), holiday sale page (1)',ads:'“50% Off Dreamweave Waffle Towel Bundle”',
+ who:'A shopper buying gifts in the holiday sale who also wants something for themselves, and already knows the brand. (our read)',
+ pain:[['Get the best. gift. ever. for the best. price. ever.',LVX('Brooklinen','50% Off Dreamweave Waffle Towel Bundle')],['Waffle you waiting for?',LVX('Brooklinen','50% Off Dreamweave Waffle Towel Bundle')]],
+ painNote:'No problem is named. The ad sells the sale and the gift, in a pun.',
+ driver:'Saving half on a gift and a treat for themselves.',
+ objection:[['Is it worth the price?','Brooklinen: “50% off during the Holiday Rush Sale.”']],
+ trigger:['Holiday Rush Sale: 50% off the bundle.'],
+ proof:['“Our best-selling Dreamweave Waffle Towel Bundle.”']},
+{name:'The Seasonal Home Refresher',by:'Parachute',live:5,of:7,lp:'Product pages (waffle robe, duvet, sham set)',ads:'Carousel ads featuring a waffle robe, a linen duvet cover and a sham set',
+ who:'Someone refreshing their bedroom and bath for the season, shopping by colour and style. (our read)',
+ pain:[['Fill your home with rich fall color in shades made to mix, layer and settle into all season long.',LVX('Parachute','Linen Duvet Cover in Moss')],['Timeless essentials designed for daily comfort. Simple, beautiful, and made to last.',LVX('Parachute','Percale Sham Set in Moss Stripe')]],
+ painNote:'No problem is named. These are catalogue carousels that feature a waffle robe, not waffle towels.',
+ driver:'A home that looks pulled together and feels comfortable.',
+ objection:[['Will it last?','Parachute: “Simple, beautiful, and made to last.”'],['Is it good quality?','“Made in Portugal” in the ad titles.']],
+ trigger:['The season: fall colours.'],
+ proof:['“Made in Portugal.”','“Made to last.”']},
+{name:'The Sale-Driven Bath Upgrader',by:'Parachute',live:2,of:7,lp:'Product pages (2+2 Waffle Bath Bundle; brushed cotton duvet set)',ads:'“2+2 Waffle Bath Bundle in White” and “Brushed Cotton Duvet Cover Set”',
+ who:'A loyal customer waiting for the big sale to upgrade their bath towels or bedding. (our read)',
+ pain:[],
+ painNote:'No pain is named. Both ads are the sale: “Our most anticipated sale is ending soon.”',
+ driver:'Not missing the sale of the year.',
+ objection:[['Is it worth the price?','Parachute: “Shop 20% off everything” and “up to 40% off bedding, bath and more”.']],
+ trigger:['The most anticipated sale of the year, ending soon: 20% sitewide, up to 40% (and “up to 60% off sale”) on the other ad.'],
+ proof:['A named waffle bath bundle (2+2).']}
+);
+COMPAV['cp-served'].sort((a,b)=>b.live-a.live);
 function compAvatar(a){
  const L='padding:.8rem 1.2rem .8rem 0;font-weight:700;color:var(--blue);vertical-align:top;white-space:nowrap;width:1%';
  const V='padding:.8rem 0;vertical-align:top;line-height:1.55';
@@ -824,10 +853,20 @@ const BRANDINFO={Onsen:{
  markets:['Based in the US, prices in USD.','Ships internationally. BrandSearch lists “International”, not individual countries.','About 110,900 site visits a month, up 73% in 30 days and 89% in 90 days.','Estimated revenue $289k to $525k a month (BrandSearch estimate).','Trustpilot 2.5 out of 5 from 7 reviews.'],
  best:[['Supima® Waffle Bath Towel','from $59 (set of 2 $105.90)','https://onsentowel.com/products/supima-waffle-bath-towel'],['Supima® Waffle Hand Towels','$79.90','https://onsentowel.com/products/supima-waffle-hand-towels'],['Supima® Waffle Bath Sheet','$159.90','https://onsentowel.com/products/supima-waffle-bath-sheet'],['Supima® Waffle Face Towels','$39.90','https://onsentowel.com/products/supima-waffle-face-towels'],['Supima® Waffle Bath Robe','$199','https://onsentowel.com/products/supima-waffle-bath-robe'],['Wool Dryer Balls','$16','https://onsentowel.com/products/wool-dryer-balls'],['Supima® Waffle 6pc Bath Towel Bundle','$159.90','https://onsentowel.com/products/supima-waffle-bath-6pc-towel-bundle'],['Supima® Waffle 4pc Bath Towel Bundle','$149.90','https://onsentowel.com/products/supima-waffle-4pc-bath-towel-bundle'],['Supima® Waffle 12pc Move-In Bundle','$309.90','https://onsentowel.com/products/supima-waffle-12pc-bath-towel-move-in-bundle'],['Supima® Waffle Bath Mat','$79.90','https://onsentowel.com/products/supima-waffle-bath-mat']],
  pages:[['Homepage','28 ads','https://onsentowel.com/'],['6-piece bundle landing page','5 ads','https://onsentowel.com/pages/6pc-bundle-lp'],['Bundles collection','4 ads','https://onsentowel.com/collections/supima-waffle-bundles'],['6-piece bath sheet bundle product page','1 ad','https://onsentowel.com/collections/supima-waffle-bundles/products/supima-waffle-6pc-bath-sheet-bundle']]}};
+BRANDINFO.Brooklinen={scope:'waffle towel ads only',colours:'Not in the ads pulled.',hero:'Dreamweave Waffle Towel Bundle, called “our best-selling” in the ad.',
+ up:['“Our best-selling Dreamweave Waffle Towel Bundle.”','The ad sells the 50% holiday discount, not a product feature.'],
+ guarantee:['Not stated in these ads.'],
+ markets:['Based in the US.','About 3.5 million site visits a month.','Estimated revenue $12.9M to $23.4M a month (BrandSearch estimate).','418 live Meta ads in total, but only 4 are about waffle towels.'],
+ best:[],pages:[['Bundles page','3 ads','https://www.brooklinen.com/pages/all-bundles'],['Holiday sale page','1 ad','https://www.brooklinen.com/pages/holiday-sale']]};
+BRANDINFO.Parachute={scope:'waffle ads only',colours:'Not in the ads pulled.',hero:'2+2 Waffle Bath Bundle (White), plus a waffle robe in several carousels.',
+ up:['“Made in Portugal” in several ad titles.','“Timeless essentials designed for daily comfort. Simple, beautiful, and made to last.”','The waffle towel ad leads with a 20% sitewide sale.'],
+ guarantee:['Not stated in these ads.'],
+ markets:['Based in the US.','About 1.5 million site visits a month.','Estimated revenue $4.7M to $8.6M a month (BrandSearch estimate).','160 live Meta ads in total. 7 mention waffle, and only 1 is a waffle towel ad (the rest feature a waffle robe).'],
+ best:[],pages:[['2+2 Waffle Bath Bundle (White) product page','1 ad','https://www.parachutehome.com/products/2-2-waffle-bath-bundle-white?variant=39747160408325'],['Waffle Robe (Tan / Grey) product pages','2 ads','https://www.parachutehome.com/products/waffle-robe-tan?variant=39747027239173'],['Linen duvet cover product page','2 ads','https://www.parachutehome.com/products/linen-duvet-cover-moss?variant=39746781905157'],['Percale sham set product page','1 ad','https://www.parachutehome.com/products/percale-sham-set-moss-stripe?variant=39748882628869'],['Brushed cotton duvet set product page','1 ad','https://www.parachutehome.com/products/brushed-cotton-duvet-cover-set-dusk-f-q?variant=39747116990725']]};
 function brandBox(i){
  const li=x=>'<ul style="margin:.2rem 0 0;padding-left:1rem">'+x.map(t=>'<li style="margin:.1rem 0">'+esc(t)+'</li>').join('')+'</ul>';
  const h='font-weight:800;color:var(--blue);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em';
- return '<div style="display:grid;grid-template-columns:1.1fr 1.4fr 1.1fr;gap:1rem;padding:.8rem .9rem;background:#f3f7fc;font-size:.8rem;line-height:1.42"><div><div style="'+h+'">Colours it sells in</div><div style="margin-top:.2rem">'+esc(i.colours)+'</div><div style="'+h+';margin-top:.6rem">Hero product</div><div style="margin-top:.2rem">'+esc(i.hero)+'</div></div><div><div style="'+h+'">Their UP</div>'+li(i.up)+'</div><div><div style="'+h+'">Their guarantee</div>'+li(i.guarantee)+'</div></div>'+(i.markets?'<div style="display:grid;grid-template-columns:1.1fr 1.4fr 1.1fr;gap:1rem;padding:.8rem .9rem;background:#f3f7fc;border-top:1px solid var(--line);font-size:.8rem;line-height:1.42"><div><div style="'+h+'">Where they sell</div>'+li(i.markets)+'</div><div><div style="'+h+'">Best-selling products (BrandSearch list)</div><ol style="margin:.2rem 0 0;padding-left:1.2rem">'+i.best.map(b=>'<li style="margin:.1rem 0"><a href="'+esc(b[2])+'" target="_blank" rel="noopener">'+esc(b[0])+'</a> · '+esc(b[1])+'</li>').join('')+'</ol></div><div><div style="'+h+'">Pages their ads send traffic to</div><ul style="margin:.2rem 0 0;padding-left:1rem">'+i.pages.map(b=>'<li style="margin:.1rem 0"><a href="'+esc(b[2])+'" target="_blank" rel="noopener">'+esc(b[0])+'</a> · '+esc(b[1])+'</li>').join('')+'</ul><div style="color:var(--muted);margin-top:.4rem">Visits per page are not available, so this is where the 38 live ads point.</div></div></div>':'');
+ return '<div style="display:grid;grid-template-columns:1.1fr 1.4fr 1.1fr;gap:1rem;padding:.8rem .9rem;background:#f3f7fc;font-size:.8rem;line-height:1.42"><div><div style="'+h+'">Colours it sells in</div><div style="margin-top:.2rem">'+esc(i.colours)+'</div><div style="'+h+';margin-top:.6rem">Hero product</div><div style="margin-top:.2rem">'+esc(i.hero)+'</div></div><div><div style="'+h+'">Their UP</div>'+li(i.up)+'</div><div><div style="'+h+'">Their guarantee</div>'+li(i.guarantee)+'</div></div>'+(i.markets?'<div style="display:grid;grid-template-columns:1.1fr 1.4fr 1.1fr;gap:1rem;padding:.8rem .9rem;background:#f3f7fc;border-top:1px solid var(--line);font-size:.8rem;line-height:1.42"><div><div style="'+h+'">Where they sell</div>'+li(i.markets)+'</div><div><div style="'+h+'">Best-selling products (BrandSearch list)</div>'+(i.best.length?'<ol style="margin:.2rem 0 0;padding-left:1.2rem">'+i.best.map(b=>'<li style="margin:.1rem 0"><a href="'+esc(b[2])+'" target="_blank" rel="noopener">'+esc(b[0])+'</a> · '+esc(b[1])+'</li>').join('')+'</ol>':'<div style="margin-top:.2rem;color:var(--muted)">Not pulled yet.</div>')+'</div><div><div style="'+h+'">Pages their ads send traffic to</div><ul style="margin:.2rem 0 0;padding-left:1rem">'+i.pages.map(b=>'<li style="margin:.1rem 0"><a href="'+esc(b[2])+'" target="_blank" rel="noopener">'+esc(b[0])+'</a> · '+esc(b[1])+'</li>').join('')+'</ul><div style="color:var(--muted);margin-top:.4rem">Visits per page are not available, so this is where the live ads point.</div></div></div>':'');
 }
 function compRows(list){
  const brands=[...new Set(list.map(a=>a.by))];
@@ -837,14 +876,14 @@ function compRows(list){
  const ob=a=>'<ul style="margin:0;padding-left:1rem">'+a.objection.map(x=>'<li style="margin:.1rem 0"><b>'+esc(x[0])+'</b> <span style="color:var(--muted)">'+esc(x[1])+'</span></li>').join('')+'</ul>';
  return brands.map(b=>{
   const L=list.filter(a=>a.by===b);const n=L.reduce((t,a)=>t+(a.live||0),0);
-  return '<div class="card" style="padding:0;overflow:hidden;border:2px solid #0057B8"><div style="background:#0057B8;color:#fff;padding:.55rem .9rem;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap"><span style="background:#fff;color:#0057B8;font-weight:800;letter-spacing:.06em;padding:.15rem .6rem;border-radius:6px;font-size:.85rem">'+esc(b.toUpperCase())+'</span><b>Who '+esc(b)+' is targeting right now</b><span style="opacity:.85;font-size:.85rem">'+L.length+' avatars · '+n+' live Meta ads</span></div>'+(BRANDINFO[b]?brandBox(BRANDINFO[b]):'')+
+  return '<div class="card" style="padding:0;overflow:hidden;border:2px solid #0057B8"><div style="background:#0057B8;color:#fff;padding:.55rem .9rem;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap"><span style="background:#fff;color:#0057B8;font-weight:800;letter-spacing:.06em;padding:.15rem .6rem;border-radius:6px;font-size:.85rem">'+esc(b.toUpperCase())+'</span><b>Who '+esc(b)+' is targeting right now</b><span style="opacity:.85;font-size:.85rem">'+L.length+' avatars · '+n+' live Meta ads'+((BRANDINFO[b]||{}).scope?' ('+BRANDINFO[b].scope+')':'')+'</span></div>'+(BRANDINFO[b]?brandBox(BRANDINFO[b]):'')+
   '<table style="width:100%;border-collapse:collapse;table-layout:fixed"><tr style="text-align:left;color:var(--blue);font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;background:#f3f7fc">'+[['Avatar',14],['Who',12],['Pain',18],['Driver',12],['Objection',16],['Trigger',12],['Proof',16]].map(h=>'<th style="padding:.45rem .6rem;width:'+h[1]+'%">'+h[0]+'</th>').join('')+'</tr>'+
-  L.map(a=>'<tr><td style="'+T+'"><span style="display:inline-block;background:#0057B8;color:#fff;font-weight:800;font-size:.62rem;letter-spacing:.06em;padding:.05rem .4rem;border-radius:4px">'+esc(b.toUpperCase())+'</span><div style="font-weight:700;color:var(--blue);font-size:.86rem;margin:.2rem 0">'+esc(a.name)+'</div>'+(a.live?'<div><b>'+a.live+' of 38</b> live ads ('+Math.round(a.live/38*100)+'%)</div><div style="color:var(--muted);margin-top:.15rem">Lands on: '+esc(a.lp)+'</div>':'')+'</td>'+
+  L.map(a=>'<tr><td style="'+T+'"><span style="display:inline-block;background:#0057B8;color:#fff;font-weight:800;font-size:.62rem;letter-spacing:.06em;padding:.05rem .4rem;border-radius:4px">'+esc(b.toUpperCase())+'</span><div style="font-weight:700;color:var(--blue);font-size:.86rem;margin:.2rem 0">'+esc(a.name)+'</div>'+(a.live?'<div><b>'+a.live+' of '+(a.of||38)+'</b> live ads ('+Math.round(a.live/(a.of||38)*100)+'%)</div><div style="color:var(--muted);margin-top:.15rem">Lands on: '+esc(a.lp)+'</div>':'')+'</td>'+
    '<td style="'+T+'">'+esc(a.who)+'</td><td style="'+T+'">'+qs(a)+'</td><td style="'+T+'">'+esc(a.driver)+'</td><td style="'+T+'">'+ob(a)+'</td><td style="'+T+'">'+li(a.trigger)+'</td><td style="'+T+'">'+li(a.proof)+'</td></tr>').join('')+'</table></div>';
  }).join('');
 }
 function compSummary(){
- return '<p class="note" style="margin:0 0 .8rem">Where the 38 live ads send people: homepage 28, dedicated 6-piece bundle landing page 5, bundles collection 4, one product page 1. Pulled from BrandSearch on 17 Dec 2026.</p>';
+ return '<p class="note" style="margin:0 0 .8rem">Onsen: where its 38 live ads send people: homepage 28, dedicated 6-piece bundle landing page 5, bundles collection 4, one product page 1. Pulled from BrandSearch on 17 Dec 2026.</p>';
 }
 function compPage(sub){
  const cur=COMPSUBS.find(x=>x[0]===sub)||COMPSUBS[0];location.hash=cur[0];

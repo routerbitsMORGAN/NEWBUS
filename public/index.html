@@ -697,14 +697,38 @@ async function createdPage(sub){
 }
 
 const LPCONC=[['lp-musty','Musty-towel haters'],['lp-dry','The Properly-Dry Showerer'],['lp-acne','Body acne sufferers']];
-const LPSECT=[['top','Top bar','Announcement or offer line above the page.',2],['hero','Hero','Headline, subheadline and button text.',5],['proofbar','Social proof bar','Rating, review count or a short trust line.',2],['problem','The problem','Describe the situation in her words.',7],['agitate','Agitate','What it keeps costing her.',7],['why','Why it keeps happening','The cause, in plain words.',7],['solution','Meet the solution','Introduce the towel.',7],['usps','USPs','The reasons it works, one per line.',7],['proof','Proof','Our own timed test and anything else that backs it up.',6],['trans','Transformations','Before and after. Tabs for different CPs go here.',7],['reviews','Reviews and social proof','',7],['compare','Ours vs fluffy towels','',7],['offer','Offer and price','',5],['guarantee','Guarantee','',4],['faq','FAQs','One question and answer per paragraph.',9],['final','Final call to action','',4]];
-function landingPage(sub){
- const cur=LPCONC.find(x=>x[0]===sub)||LPCONC[0];location.hash=cur[0];
- o.innerHTML='<div class="card"><h2>Landing pages</h2><div>One long page per concept. Type the copy for each section; it saves as you type.</div></div>'+
+const LPOLD=[['top','Top bar'],['hero','Hero'],['proofbar','Social proof bar'],['problem','The problem'],['agitate','Agitate'],['why','Why it keeps happening'],['solution','Meet the solution'],['usps','USPs'],['proof','Proof'],['trans','Transformations'],['reviews','Reviews and social proof'],['compare','Ours vs fluffy towels'],['offer','Offer and price'],['guarantee','Guarantee'],['faq','FAQs'],['final','Final call to action']];
+function lpDB(){return new Promise((res,rej)=>{const r=indexedDB.open('dtc-landing',1);r.onupgradeneeded=()=>r.result.createObjectStore('pages',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function lpGet(id){try{const d=await lpDB();return await new Promise(res=>{const q=d.transaction('pages').objectStore('pages').get(id);q.onsuccess=()=>res(q.result?q.result.blocks:null);q.onerror=()=>res(null)})}catch(e){return null}}
+async function lpPut(id,blocks){const d=await lpDB();return new Promise((res,rej)=>{const q=d.transaction('pages','readwrite').objectStore('pages').put({id,blocks});q.onsuccess=()=>res();q.onerror=()=>rej(q.error)})}
+let LPS=[],LPID='lp-musty',LPT=null;
+function lpSave(){clearTimeout(LPT);LPT=setTimeout(()=>lpPut(LPID,LPS),300)}
+function lpField(i,f,v){LPS[i][f]=v;lpSave()}
+function lpAdd(type){LPS.push(type==='text'?{type:'text',title:'',body:''}:{type:'image',img:'',caption:''});lpPut(LPID,LPS);lpRender()}
+async function lpAddImg(files){for(const f of files){if(!/^image\//.test(f.type))continue;LPS.push({type:'image',img:await crShrink(f),caption:''})}await lpPut(LPID,LPS);lpRender()}
+function lpMove(i,d){const j=i+d;if(j<0||j>=LPS.length)return;const t=LPS[i];LPS[i]=LPS[j];LPS[j]=t;lpPut(LPID,LPS);lpRender()}
+function lpDel(i){if(!confirm('Delete this section?'))return;LPS.splice(i,1);lpPut(LPID,LPS);lpRender()}
+function lpGrow(t){t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'}
+function lpRender(){
+ const cur=LPCONC.find(x=>x[0]===LPID)||LPCONC[0];
+ const bar='<div class="subnav" style="margin:.8rem 0"><button onclick="lpAdd(\'text\')">+ Text section</button><label style="margin:0"><input type="file" accept="image/*" multiple style="display:none" onchange="lpAddImg([...this.files])"><span style="display:inline-block;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:.35rem .9rem;border-radius:8px;cursor:pointer;font-weight:600;font-size:.9rem">+ Image</span></label></div>';
+ const btn='border:1px solid var(--line);background:#fff;border-radius:8px;padding:.2rem .55rem;cursor:pointer;margin-left:.3rem';
+ o.innerHTML='<div class="card"><h2>Landing pages</h2><div>One page per concept. Add text sections and images, name them, and put them in any order.</div></div>'+
  '<div class="card" style="margin-bottom:1rem;border-left:4px solid #e5a000;background:#fff8e6"><span class="tag">Note</span><p style="margin:.5rem 0 0">For transformations, have a tab that can be pressed for different CPs, just like in the Winning Product section.</p></div>'+
  '<div class="subnav">'+LPCONC.map(x=>'<button class="'+(x[0]===cur[0]?'on':'')+'" onclick="landingPage(\''+x[0]+'\')">'+esc(x[1])+'</button>').join('')+'</div>'+
- '<div class="lpf">'+LPSECT.map((r,i)=>'<div class="lps"><h3>'+(i+1)+'. '+esc(r[1])+'</h3>'+(r[2]?'<p class="hint">'+esc(r[2])+'</p>':'')+'<textarea rows="'+r[3]+'" oninput="store(\'lp|'+cur[0]+'|'+r[0]+'\',this.value)">'+esc(store('lp|'+cur[0]+'|'+r[0])||'')+'</textarea></div>').join('')+'</div>'+
+ '<div class="lpf" style="max-width:900px;padding:1rem 1.2rem">'+bar+
+ (LPS.length?LPS.map((b,i)=>'<div class="lps" style="padding:1rem 0"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem"><span class="tag">'+(b.type==='image'?'Image':'Text')+' '+(i+1)+'</span><span><button onclick="lpMove('+i+',-1)" style="'+btn+'">&uarr;</button><button onclick="lpMove('+i+',1)" style="'+btn+'">&darr;</button><button onclick="lpDel('+i+')" style="'+btn+';border-color:#c33;color:#c33">Delete</button></span></div>'+
+   (b.type==='image'?(b.img?'<img src="'+b.img+'" style="width:100%;display:block;border-radius:8px;border:1px solid var(--line)">':'')+'<input placeholder="Caption (optional)" value="'+esc(b.caption||'')+'" oninput="lpField('+i+',\'caption\',this.value)" style="width:100%;box-sizing:border-box;margin-top:.5rem;border:1px solid var(--line);border-radius:8px;padding:.5rem .65rem;font:inherit">'
+   :'<input placeholder="Section name" value="'+esc(b.title||'')+'" oninput="lpField('+i+',\'title\',this.value)" style="width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--line);padding:.3rem 0;font:inherit;font-weight:700;font-size:1.1rem;color:var(--blue);margin-bottom:.5rem"><textarea rows="5" oninput="lpGrow(this);lpField('+i+',\'body\',this.value)" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:.6rem .75rem;font:inherit;resize:vertical">'+esc(b.body||'')+'</textarea>')+'</div>').join('')+bar
+  :'<p class="note" style="margin:.4rem 0 .8rem">Empty. Add your first section above.</p>')+'</div>'+
  '<p class="note">Saved in this browser only, so it will not show on another device or in a private window.</p>';
+ document.querySelectorAll('.lpf textarea').forEach(lpGrow);
+}
+async function landingPage(sub){
+ const cur=LPCONC.find(x=>x[0]===sub)||LPCONC[0];location.hash=cur[0];LPID=cur[0];
+ let b=await lpGet(cur[0]);
+ if(b===null){b=[];for(const r of LPOLD){const v=store('lp|'+cur[0]+'|'+r[0]);if(v&&v.trim())b.push({type:'text',title:r[1],body:v})}await lpPut(cur[0],b)}
+ LPS=b;lpRender();
 }
 
 const EFLOWS=[['ef-signup','Email sign-up'],['ef-post','Post purchase'],['ef-atc','ATC abandonment'],['ef-checkout','Check-out abandonment']];
@@ -716,7 +740,7 @@ function efDel(k,i){if(!confirm('Delete this email?'))return;const a=efGet(k);a.
 function emailPage(open){
  location.hash='email';
  o.innerHTML='<div class="card"><h2>Email flows</h2><div>Click a flow to fold it open. Type each email; it saves as you type.</div></div>'+
- EFLOWS.map(f=>{const a=efGet(f[0]);return '<details class="efd"'+(open===f[0]?' open':'')+'><summary>'+esc(f[1])+' <span style="color:#8a94a6;font-weight:400;font-size:.85rem">('+a.length+' emails)</span></summary><div class="efb">'+
+ EFLOWS.map(f=>{const a=efGet(f[0]);return '<details class="efd"'+(open===f[0]?' open':'')+'><summary>'+esc(f[1])+'</summary><div class="efb">'+
   a.map((m,i)=>'<div class="efm"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">Email '+(i+1)+'</span><button onclick="efDel(\''+f[0]+'\','+i+')" style="border:1px solid #c33;color:#c33;background:#fff;border-radius:8px;padding:.2rem .6rem;cursor:pointer">Delete</button></div>'+
    '<label>Send when</label><input value="'+esc(m.when)+'" oninput="efSave(\''+f[0]+'\','+i+',\'when\',this.value)">'+
    '<label>Subject line</label><input value="'+esc(m.subject)+'" oninput="efSave(\''+f[0]+'\','+i+',\'subject\',this.value)">'+

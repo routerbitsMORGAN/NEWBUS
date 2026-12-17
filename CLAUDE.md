@@ -21,7 +21,7 @@ When the owner says **"new business dash"**, **"newbus"**, **"the towel brand"**
 
 ## The tabs (15 Dec 2026)
 
-Brand (hero, UP, pains, product development, social proof, notes), All avatars, Buying motivator (draft map), Market sophistication, Competition research (17 Dec 2026; two sub-tabs, "Served / saturated avatars" and "Underserved avatars", both empty for now, hashes `cp-served` and `cp-under`), Tools to use, Expenses, Notes (empty on purpose), Market (empty on purpose), To do list, Ad swipe (empty).
+Brand (hero, UP, pains, product development, social proof, notes), All avatars, Buying motivator (draft map), Market sophistication, Competition research (17 Dec 2026; two sub-tabs, "Served / saturated avatars" and "Underserved avatars", hashes `cp-served` and `cp-under`; data in `COMPAV` in `public/index.html`). **Avatar format for competitor avatars (owner, 17 Dec 2026):** Who (role and situation in one line), Pain (the problem, in their words), Driver (the emotion behind it), Objection (what they believe or have tried), Trigger + proof (what makes them buy and what convinces them). Served tab has one avatar so far, Onsen's "The Fresh-Towel Upgrader", read from the Ad swipe ads; Underserved is empty), Tools to use, Expenses, Notes (empty on purpose), Market (empty on purpose), To do list, Ad swipe (empty).
 
 ## Daily to-do
 

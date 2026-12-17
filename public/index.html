@@ -731,12 +731,35 @@ async function landingPage(sub){
 }
 
 const COMPSUBS=[['cp-served','Served / saturated avatars','Customer types the competition already speaks to well. Plenty of brands and ads going after them, so it is hard to stand out.'],['cp-under','Underserved avatars','Customer types the competition barely speaks to. The gap where we can get in first.']];
+const ONSEN_SRC='Comment shown in Onsen’s “most-reviewed towels” ad';
+const COMPAV={'cp-served':[{name:'The Fresh-Towel Upgrader',by:'Onsen',
+ who:'An adult who takes pride in their home, fed up with thick terry towels that stay damp and go musty, and ready to pay more for a better set.',
+ pain:[['Goodbye towel stink!!!! The only towel I’ll buy.',ONSEN_SRC],['Let’s be real, everyone got musty towels, unless you get these.',ONSEN_SRC],['These dry quicker than any other towel I’ve tried.',ONSEN_SRC]],
+ painNote:'How Onsen names it in its own ads: “Your towel stays wet longer than you think.” and “Musty towel? That smell? It’s bacteria.”',
+ driver:'Quiet disgust that the towel meant to clean them is never properly dry and smells, then relief and a small pride at having sorted it. They are also treating themselves: “investing in towels is stepping to a new level of adulthood” (comment in the same ad).',
+ objection:[['“It’s just a towel.”','Reviewers answer it directly: “THIS TOWEL CHANGED MY LIFE. Don’t tell me it’s just a towel.”'],['Thick, heavy terry means quality, and waffle is unfamiliar.','Jeff E: “The waffle texture was new for me, and I read on a post online that they dry faster. That seems to be true. I’m enjoying this set. Worth the money.” Onsen’s answer: “This is what Japanese bathhouses use. Not heavy terry cloth.”'],['Too much to spend on towels.','Carrie: “The towels you don’t think you need, until you use them. You also get value for every splurged cent so it isn’t a splurge anymore, it is an investment”'],['What if I don’t like them?','Onsen: “We’ll take them back, if you can give them up.” 60-day returns.']],
+ trigger:['The smell: a towel that never feels dry (the problem-aware ads).','A sale: Black Friday, Labor Day, “20% off sitewide”, “almost sold out”, up to 50% off bundles.','A treat-yourself moment: “If you’re looking to treat yourself this Labor Day, these towels are it!” (Grace M.)'],
+ proof:['New York Times Wirecutter “Our Pick” badge, shown on many of their ads.','“Why are we the most-reviewed towels on the internet?” with a wall of customer comments.','Verified-buyer reviews (Jeff E, Carrie, Sophie, Grace M.).','Japanese bathhouse origin story: “The Japanese bathhouse inspiration really shows.” (Sophie)','60-day returns.']}],'cp-under':[]};
+function compAvatar(a){
+ const L='padding:.8rem 1.2rem .8rem 0;font-weight:700;color:var(--blue);vertical-align:top;white-space:nowrap;width:1%';
+ const V='padding:.8rem 0;vertical-align:top;line-height:1.55';
+ const bt='border-top:1px solid var(--line)';
+ const qs=x=>x.map(q=>'<div class="q">“'+esc(q[0])+'”<cite>'+esc(q[1])+'</cite></div>').join('');
+ const li=x=>'<ul style="margin:.2rem 0 0">'+x.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
+ const rows=[['Who',esc(a.who)],
+  ['Pain',qs(a.pain)+'<p class="note" style="margin:.5rem 0 0">'+esc(a.painNote)+'</p>'],
+  ['Driver',esc(a.driver)],
+  ['Objection','<ul style="margin:0;padding-left:1.1rem">'+a.objection.map(x=>'<li style="margin:.4rem 0"><b>'+esc(x[0])+'</b><div style="color:var(--muted);font-size:.92rem">'+esc(x[1])+'</div></li>').join('')+'</ul>'],
+  ['Trigger + proof','<b>What makes them buy</b>'+li(a.trigger)+'<b style="display:block;margin-top:.7rem">What convinces them</b>'+li(a.proof)]];
+ return '<div class="card" style="border:2px solid #0057B8"><span class="tag">Served by '+esc(a.by)+'</span><h2 style="margin:.2rem 0 .3rem">'+esc(a.name)+'</h2><table style="width:100%;border-collapse:collapse;margin-top:0">'+rows.map((r,i)=>'<tr><td style="'+L+(i?';'+bt:'')+'">'+r[0]+'</td><td style="'+V+(i?';'+bt:'')+'">'+r[1]+'</td></tr>').join('')+'</table></div>';
+}
 function compPage(sub){
  const cur=COMPSUBS.find(x=>x[0]===sub)||COMPSUBS[0];location.hash=cur[0];
+ const list=COMPAV[cur[0]]||[];
  o.innerHTML='<div class="card"><h2>Competition research</h2><div>Which avatars the competition already serves, and which they leave open.</div></div>'+
  '<div class="subnav">'+COMPSUBS.map(x=>'<button class="'+(x[0]===cur[0]?'on':'')+'" onclick="compPage(\''+x[0]+'\')">'+esc(x[1])+'</button>').join('')+'</div>'+
  '<div class="card"><span class="tag">'+esc(cur[1])+'</span><div style="margin-top:.3rem">'+esc(cur[2])+'</div></div>'+
- '<div class="card"><p class="note" style="margin:0">Nothing here yet.</p></div>';
+ (list.length?list.map(compAvatar).join('')+'<p class="note">Read from Onsen’s ads in the Ad swipe tab and the customer reviews shown inside them (first names are as Onsen shows them). The Who and Driver lines are our read, not measured data. Wirecutter and “most-reviewed” are Onsen’s own claims, not checked by us.</p>':'<div class="card"><p class="note" style="margin:0">Nothing here yet.</p></div>');
 }
 
 const EFLOWS=[['ef-signup','Email sign-up'],['ef-post','Post purchase'],['ef-atc','ATC abandonment'],['ef-checkout','Check-out abandonment']];

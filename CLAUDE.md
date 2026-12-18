@@ -73,3 +73,5 @@ To do list cleared (18 Dec 2026, owner): the old launch checklist and the domain
 To do list (18 Dec 2026): added 10 more ASAP items (offer and price, landing pages, returns rule, annual sales plan, policies, payment methods, cart and checkout pages, bank funds, delivery and duties into landed COGS, engagement campaign) and 1 Later item (AOV bumpers). ASAP is now 22 items, Later 4. Owner wrote "caching"; read as Kaching (the bundle app used on the Routerbits store), to confirm.
 
 To do list (18 Dec 2026): added ASAP item "Build a Meta ads kill system" (ads launched from Claude via the custom API). ASAP is now 23 items.
+
+To do list (18 Dec 2026): added ASAP item "Create a Meta ads naming convention" (works with the kill system). ASAP is now 24 items.

@@ -79,3 +79,5 @@ To do list (18 Dec 2026): added ASAP item "Create a Meta ads naming convention" 
 To do list (18 Dec 2026): added ASAP item "Talk to the supplier about import duties" (what they will declare, for the unit economics). ASAP is now 25 items.
 
 To do list (18 Dec 2026): added ASAP item "Set up a PayPal account for the new business". ASAP is now 26 items.
+
+To do list (18 Dec 2026): added ASAP item "Connect every business payment to the new business bank account" (owner said "mono business account", read as the new business bank account; bank name kept off the public page). ASAP is now 27 items.

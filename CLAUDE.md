@@ -77,3 +77,5 @@ To do list (18 Dec 2026): added ASAP item "Build a Meta ads kill system" (ads la
 To do list (18 Dec 2026): added ASAP item "Create a Meta ads naming convention" (works with the kill system). ASAP is now 24 items.
 
 To do list (18 Dec 2026): added ASAP item "Talk to the supplier about import duties" (what they will declare, for the unit economics). ASAP is now 25 items.
+
+To do list (18 Dec 2026): added ASAP item "Set up a PayPal account for the new business". ASAP is now 26 items.

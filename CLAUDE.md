@@ -82,5 +82,5 @@ To do list (18 Dec 2026): added ASAP item "Set up a PayPal account for the new b
 
 To do list (18 Dec 2026): added ASAP item "Connect every business payment to the new business bank account" (owner said "mono business account", read as the new business bank account; bank name kept off the public page). ASAP is now 27 items.
 
-Ad style font (18 Dec 2026, owner): a second font card on the Brand tab, "Ad style font": League Spartan Black (headlines) + Outfit SemiBold (support line), the closest free Google Fonts matches to a reference ad the owner sent (not the exact fonts). Files in `public/fonts/`. Brand font stays Tenor Sans. The sample on the card uses our own wording, not the reference ad's.
-Montserrat (18 Dec 2026, owner): added as another brand font on the Brand tab (card with wordmark, slogan, body and an ad-style example). Black 900 and SemiBold 600 files in `public/fonts/`.
+Brand fonts (18 Dec 2026, owner): Tenor Sans and Montserrat only (the League Spartan / Outfit ad-style card was removed the same day).
+Montserrat (18 Dec 2026, owner): added as another brand font on the Brand tab (card in the same format as Tenor Sans, plus the owner's reference ad image `img/font-reference-ad.jpg` next to our ad-style example). Black 900 and SemiBold 600 files in `public/fonts/`.

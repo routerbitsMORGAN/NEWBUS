@@ -83,6 +83,7 @@ To do list (18 Dec 2026): added ASAP item "Set up a PayPal account for the new b
 To do list (18 Dec 2026): added ASAP item "Connect every business payment to the new business bank account" (owner said "mono business account", read as the new business bank account; bank name kept off the public page). ASAP is now 27 items.
 
 Brand fonts (18 Dec 2026, owner): Tenor Sans and Montserrat only (the League Spartan / Outfit ad-style card was removed the same day).
-Montserrat (18 Dec 2026, owner): added as another brand font on the Brand tab (card in the same format as Tenor Sans, plus the owner's reference ad image `img/font-reference-ad.jpg` next to our ad-style example). Black 900 and SemiBold 600 files in `public/fonts/`.
+Montserrat (18 Dec 2026, owner): added as another brand font on the Brand tab (card in the same format as Tenor Sans). Black 900 and SemiBold 600 files in `public/fonts/`.
 Created ads (18 Dec 2026): 5 ad ideas ("The longer your towel stays damp, the more bacteria grows.", Montserrat, navy/sand, with a Jennifer Miller review box) added as seeds seed-002 to seed-006 in the "Solution aware" stage (first put in Product & most aware by a misread, moved to Solution aware on the owner's say-so; the seed `rev` field makes browsers that already stored them move too). Copy fields left blank for the owner. The Jennifer Miller review is a mock-up unless it is a real review: do not run it as a live ad until it is.
 Created ads grid (18 Dec 2026, owner): ad-library style, 10 ads per row on wide screens (6 under 1400px, 4 under 1000px, 2 under 700px).
+Montserrat card (18 Dec 2026, owner): the reference ad image and our ad-style example were removed from under it; the card is just the font sample, like Tenor Sans.

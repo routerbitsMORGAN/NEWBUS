@@ -71,3 +71,5 @@ To do list sub-tabs (18 Dec 2026): the To do list tab now has two sub-tabs, To-D
 To do list cleared (18 Dec 2026, owner): the old launch checklist and the domain, email and store block were outdated and removed. The tab now holds only the owner's own lists: ASAP (12 items) and Later (3 items). New items come from the owner. Earlier lists are in git history (commit c779dd5 and before).
 
 To do list (18 Dec 2026): added 10 more ASAP items (offer and price, landing pages, returns rule, annual sales plan, policies, payment methods, cart and checkout pages, bank funds, delivery and duties into landed COGS, engagement campaign) and 1 Later item (AOV bumpers). ASAP is now 22 items, Later 4. Owner wrote "caching"; read as Kaching (the bundle app used on the Routerbits store), to confirm.
+
+To do list (18 Dec 2026): added ASAP item "Build a Meta ads kill system" (ads launched from Claude via the custom API). ASAP is now 23 items.

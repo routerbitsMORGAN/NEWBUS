@@ -75,3 +75,5 @@ To do list (18 Dec 2026): added 10 more ASAP items (offer and price, landing pag
 To do list (18 Dec 2026): added ASAP item "Build a Meta ads kill system" (ads launched from Claude via the custom API). ASAP is now 23 items.
 
 To do list (18 Dec 2026): added ASAP item "Create a Meta ads naming convention" (works with the kill system). ASAP is now 24 items.
+
+To do list (18 Dec 2026): added ASAP item "Talk to the supplier about import duties" (what they will declare, for the unit economics). ASAP is now 25 items.

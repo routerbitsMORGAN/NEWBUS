@@ -512,20 +512,19 @@ const sets=[
 ['Musty-towel haters','Cold audience',['Does your towel smell musty a day after washing?','Why your towel never dries between showers','Thin and textured, so it dries before the next shower']],
 ['The Properly-Dry Showerer','Cold audience',['Ever dried off and still felt damp?','Soft towels just move the wet around','Soft moves, ours removes']],
 ['Body acne sufferers','Cold audience',['Is your towel part of your body acne?','A damp towel sits on skin you are trying to keep clean','A thin, dry towel for every shower']]];
-const st=[['Unaware','cs-s1','ed','Editorial (advertorial) page'],['Problem aware','cs-s2','pdp','Product page (PDP)'],['Solution aware','cs-s3','pdp','Product page (PDP)']];
+const st=[['Unaware','cs-s1','ed','Editorial (advertorial) page'],['Problem aware','cs-s2','pdp','Product page (PDP)'],['Solution aware','cs-s3','pdp','Landing page (PDP), one per concept']];
 const rt=['Scarcity','FOMO','Short review','Sale','Price handling','Guarantee / promise'];
-let h='<div class="card" style="grid-column:1/-1;margin-bottom:1rem;border-left:4px solid #e5a000;background:#fff8e6"><span class="tag">Note: do this first</span><p style="margin:.5rem 0 0"><b>Run a 3-day engagement campaign before the ads,</b> to warm the ad account up and stop high CPMs.</p></div><div class="card cs"><h3 style="margin:0 0 .3rem;text-align:left">Campaign structure</h3><p class="muted" style="text-align:left;margin:0 0 1.2rem">One campaign. Three cold ad sets (one per concept), each with three ads, one per stage of awareness. A fourth ad set retargets the past 90 days with bottom-of-funnel ads. Ad wording below is a placeholder for now. Click a dashed box to add a photo of that page; photos stay in your own browser only.</p>';
-h+='<div class="cs-top"><small>Campaign level</small><b>The Dry Towel Company</b></div><div class="cs-line"></div><div class="cs-cols">';
+let h='<div class="card" style="grid-column:1/-1;margin-bottom:1rem;border-left:4px solid #e5a000;background:#fff8e6"><span class="tag">Note: do this first</span><p style="margin:.5rem 0 0"><b>Run a 3-day engagement campaign before the ads,</b> to warm the ad account up and stop high CPMs.</p></div><div class="card cs"><h3 style="margin:0 0 .3rem;text-align:left">Campaign structure</h3><p class="muted" style="text-align:left;margin:0 0 1.2rem">One CBO campaign (campaign budget optimisation, so Meta shares the budget between the ad sets). Three cold ad sets, one per concept, each running just one Solution aware ad that goes to its own landing page. A fourth ad set retargets the past 90 days with one ad, and the variations below are what we test inside it. Ad wording below is a placeholder for now. Click a dashed box to add a photo of that page; photos stay in your own browser only.</p>';
+h+='<div class="cs-top"><small>Campaign level</small><b>The Dry Towel Company</b><div class="cs-aud"><span style="background:rgba(255,255,255,.22);color:#fff">CBO: campaign budget optimisation</span></div></div><div class="cs-line"></div><div class="cs-cols">';
 sets.forEach(function(x,si){
-h+='<div class="cs-col"><div class="cs-set"><small>Ad set = concept</small><b>'+esc(x[0])+'</b></div><div class="cs-conn"></div><div class="cs-ads">';
-st.forEach(function(t,i){
+h+='<div class="cs-col"><div class="cs-set"><small>Ad set = concept (1 ad)</small><b>'+esc(x[0])+'</b></div><div class="cs-conn"></div><div class="cs-ads">';
+st.forEach(function(t,i){if(i!==2)return;
 h+='<div class="cs-ad"><span class="cs-stage '+t[1]+'">'+t[0]+'</span>'+(i===0?'<span class="cs-type">Example: native static</span>':'')+'<p>'+esc(x[2][i])+'</p><div class="cs-arrow">&#8595;</div><div class="cs-lp '+t[2]+'">'+t[3]+'</div><div class="cs-photo" data-k="'+si+'-'+i+'"></div></div>'});
 h+='</div></div>'});
 h+='<div class="cs-col"><div class="cs-set cs-rt"><small>Ad set = retargeting</small><b>Past 90 days, BOF</b><div class="cs-aud"><span>Product aware</span><span>Most aware</span></div></div><div class="cs-conn"></div><div class="cs-ads">';
-rt.forEach(function(n,i){
-h+='<div class="cs-ad"><span class="cs-stage cs-s4">'+n+'</span><div class="cs-arrow">&#8595;</div><div class="cs-lp pdp">Product page (PDP)</div><div class="cs-photo" data-k="3-'+i+'"></div></div>'});
+h+='<div class="cs-ad"><span class="cs-stage cs-s4">Retargeting ad</span><p>One ad. Variations we test inside it:</p><div class="cs-aud" style="justify-content:flex-start">'+rt.map(function(n){return '<span>'+n+'</span>'}).join('')+'</div><div class="cs-arrow">&#8595;</div><div class="cs-lp pdp">Product page (PDP)</div><div class="cs-photo" data-k="3-0"></div></div>';
 h+='</div></div>';
-h+='</div><div class="cs-key"><span><b style="color:#8a5a00">Dashed</b> = editorial page (unaware ads)</span><span><b style="color:#0057B8">Solid blue</b> = product page</span><span><b style="color:#1c2736">Dark</b> = retargeting, BOF ads</span></div></div>';
+h+='</div><div class="cs-key"><span><b style="color:#0057B8">Solid blue</b> = product page</span><span><b style="color:#1c2736">Dark</b> = retargeting, BOF ads</span></div></div>';
 setTimeout(csPhotos,0);return h}
 function csPhotos(){document.querySelectorAll('.cs-photo').forEach(function(b){var k='csphoto:'+b.dataset.k,v=null;try{v=localStorage.getItem(k)}catch(e){}
 if(v){b.innerHTML='<img src="'+v+'" alt="Landing page photo"><button class="rm" type="button">Remove</button>';b.querySelector('.rm').onclick=function(ev){ev.stopPropagation();try{localStorage.removeItem(k)}catch(e){}csPhotos()}}

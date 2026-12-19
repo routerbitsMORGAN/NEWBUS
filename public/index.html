@@ -507,7 +507,23 @@ const MUSTYISSUES=[
 ['Open question on material','what type of material would you recommend for future purchases?','r/CleaningTips, 2y ago']
 ];
 
-function campaignPage(){
+function csNav(sub){var on=sub==='cs-ideal';return '<div class="subnav"><button class="'+(on?'':'on')+'" onclick="go(\'campaign\',\'campaign\')">What we run now</button><button class="'+(on?'on':'')+'" onclick="go(\'campaign\',\'cs-ideal\')">Ideal campaign structure</button></div>'}
+function csIdeal(){
+ const cons=['Musty-towel haters','The Properly-Dry Showerer','Body acne sufferers'];
+ const st=[['Unaware','cs-s1','ed','Listicle (advertorial page)','Does not know the problem yet.'],['Problem aware','cs-s2','pdp','PDP written for problem-aware buyers','Feels the pain, does not know the fix.'],['Solution aware','cs-s3','pdp','PDP written for solution-aware buyers','Knows a fix exists and is comparing.']];
+ let h='<div class="card cs"><h3 style="margin:0 0 .3rem;text-align:left">Ideal campaign structure</h3><p class="muted" style="text-align:left;margin:0 0 1.2rem">One CBO campaign. Three cold ad sets, one per concept. Each ad set runs a <b>batch</b> of three different assets, one for each stage of awareness. Retargeting sits on the far right.</p>';
+ h+='<div class="cs-top"><small>Campaign level</small><b>The Dry Towel Company</b><div class="cs-aud"><span style="background:rgba(255,255,255,.22);color:#fff">CBO: campaign budget optimisation</span></div></div><div class="cs-line"></div><div class="cs-cols">';
+ cons.forEach(function(c){h+='<div class="cs-col"><div class="cs-set"><small>Ad set = concept (a batch of 3 ads)</small><b>'+esc(c)+'</b></div><div class="cs-conn"></div><div class="cs-ads">';
+  st.forEach(function(t){h+='<div class="cs-ad"><span class="cs-stage '+t[1]+'">'+t[0]+' ad</span><p>'+esc(t[4])+'</p><div class="cs-arrow">&#8595;</div><div class="cs-lp '+t[2]+'">'+t[3]+'</div></div>'});
+  h+='</div></div>'});
+ h+='<div class="cs-col"><div class="cs-set cs-rt"><small>Ad set = retargeting</small><b>90-day viewers</b><div class="cs-aud"><span>Product aware</span><span>Most aware</span></div></div><div class="cs-conn"></div><div class="cs-ads">';
+ [['Objection handling','Answers the reasons they have not bought yet.'],['Small, snappy reviews','Short proof they can take in at a glance.'],['BOF assets','Simple ads that make people buy.']].forEach(function(r){h+='<div class="cs-ad"><span class="cs-stage cs-s4">'+r[0]+'</span><p>'+esc(r[1])+'</p><div class="cs-arrow">&#8595;</div><div class="cs-lp pdp">Product page (PDP)</div></div>'});
+ h+='<div class="cs-ad" style="border:2px solid #1c2736"><b style="font-size:.85rem">Once the campaign is large: 3 to 10 ads running here.</b></div></div></div>';
+ h+='</div><div class="cs-key"><span><b style="color:#8a5a00">Dashed</b> = listicle (unaware ads)</span><span><b style="color:#0057B8">Solid blue</b> = product page</span><span><b style="color:#1c2736">Dark</b> = retargeting</span></div></div>';
+ h+='<div class="card" style="margin-top:1rem;border-left:4px solid #0057B8"><span class="tag">The rules</span><ol style="margin:.6rem 0 0;padding-left:1.2rem"><li style="margin:.35rem 0"><b>If an asset is working, do not touch it.</b></li><li style="margin:.35rem 0"><b>Launch a new asset with each new batch of ads.</b></li><li style="margin:.35rem 0"><b>Every batch holds different assets that target different stages of awareness</b> (unaware, problem aware, solution aware), so one batch never repeats the same stage.</li><li style="margin:.35rem 0">Problem aware and solution aware ads go to a product page written for that stage. Unaware ads go to a listicle.</li></ol></div>';
+ return h}
+function campaignPage(sub){
+if(sub==='cs-ideal')return csNav(sub)+csIdeal();
 const sets=[
 ['Musty-towel haters','Cold audience',['Does your towel smell musty a day after washing?','Why your towel never dries between showers','Thin and textured, so it dries before the next shower']],
 ['The Properly-Dry Showerer','Cold audience',['Ever dried off and still felt damp?','Soft towels just move the wet around','Soft moves, ours removes']],
@@ -525,7 +541,7 @@ h+='<div class="cs-col"><div class="cs-set cs-rt"><small>Ad set = retargeting</s
 h+='<div class="cs-ad"><span class="cs-stage cs-s4">Retargeting ad</span><p>One ad. Variations we test inside it:</p><div class="cs-aud" style="justify-content:flex-start">'+rt.map(function(n){return '<span>'+n+'</span>'}).join('')+'</div><div class="cs-arrow">&#8595;</div><div class="cs-lp pdp">Product page (PDP)</div><div class="cs-photo" data-k="3-0"></div></div>';
 h+='</div></div>';
 h+='</div><div class="cs-key"><span><b style="color:#0057B8">Solid blue</b> = product page</span><span><b style="color:#1c2736">Dark</b> = retargeting, BOF ads</span></div></div>';
-setTimeout(csPhotos,0);return h}
+setTimeout(csPhotos,0);return csNav(sub)+h}
 function csPhotos(){document.querySelectorAll('.cs-photo').forEach(function(b){var k='csphoto:'+b.dataset.k,v=null;try{v=localStorage.getItem(k)}catch(e){}
 if(v){b.innerHTML='<img src="'+v+'" alt="Landing page photo"><button class="rm" type="button">Remove</button>';b.querySelector('.rm').onclick=function(ev){ev.stopPropagation();try{localStorage.removeItem(k)}catch(e){}csPhotos()}}
 else b.innerHTML='<span style="font-size:1.3rem">+</span><span>Add a photo of this page</span>';
@@ -1169,7 +1185,7 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||
  if(k==='blueprint'){o.innerHTML=blueprintPage();return}
  if(k==='concepts'){o.innerHTML=conceptsPage();return}
  if(k==='todo'){o.innerHTML=todoPage();return}
- if(k==='campaign'){o.innerHTML=campaignPage();return}
+ if(k==='campaign'){o.innerHTML=campaignPage(sub);return}
  if(k==='created'){createdPage(sub);return}
  if(k==='landing'){landingPage(sub);return}
  if(k==='email'){emailPage(sub);return}
@@ -1182,5 +1198,5 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||
  if(!p.sections.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><p class="note">Nothing here yet.</p></div>';return}
  o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+p.sections.map((s,i)=>sec(s,i===0)).join('');}
 const h0=location.hash.slice(1);
-if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='comp'||h0.indexOf('cp-')===0)go('comp',h0);else if(h0==='compare')go('compare');else if(h0==='blueprint')go('blueprint');else if(h0==='concepts')go('concepts');else if(h0==='campaign')go('campaign');else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(h0==='email'||h0.indexOf('ef-')===0)go('email',h0);else if(h0==='sales')go('sales');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
+if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='comp'||h0.indexOf('cp-')===0)go('comp',h0);else if(h0==='compare')go('compare');else if(h0==='blueprint')go('blueprint');else if(h0==='concepts')go('concepts');else if(h0==='campaign'||h0==='cs-ideal')go('campaign',h0);else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(h0==='email'||h0.indexOf('ef-')===0)go('email',h0);else if(h0==='sales')go('sales');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
 </script></body></html>

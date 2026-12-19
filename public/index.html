@@ -530,8 +530,8 @@ function promptsPage(){
 const OFFER=[
  {n:'Buy 1',towels:1,rev:59,cogs:12.90,gp:46.10,gbp:36.02,gm:78.1,roas:1.28},
  {n:'Buy 2',towels:2,rev:99,cogs:22.70,gp:76.30,gbp:59.62,gm:77.1,roas:1.30},
- {n:'Buy 3',towels:3,rev:119,cogs:32.50,gp:86.50,gbp:67.58,gm:72.7,roas:1.38},
- {n:'Buy 4',towels:4,rev:159,cogs:42.30,gp:116.70,gbp:91.19,gm:73.4,roas:1.36,best:true} /* Buy 4 COGS + shipping is an estimate: $12.90 for the first towel + $9.80 for each extra, as in Buy 2 and Buy 3. Confirm with the supplier. */
+ {n:'Buy 3',towels:3,rev:119,cogs:32.50,gp:86.50,gbp:67.58,gm:72.7,roas:1.38,best:true},
+ {n:'Buy 4',towels:4,rev:159,cogs:42.30,gp:116.70,gbp:91.19,gm:73.4,roas:1.36} /* Buy 4 COGS + shipping is an estimate: $12.90 for the first towel + $9.80 for each extra, as in Buy 2 and Buy 3. Confirm with the supplier. */
 ];
 const DUTY_RATE=29.2,DUTY_VALUE=12.90,DUTY=Math.round(DUTY_RATE*DUTY_VALUE)/100; // owner, 19 Dec 2026: duty is 29.2% of the value paid per towel; 29.2% of $12.90 = $3.77
 function offerCalc(){
@@ -554,8 +554,10 @@ function offerCalc(){
    +'<div style="font-size:.85rem;color:#6b7a90;margin-top:.2rem">Landed cost per towel (towel + shipping + duty): <b style="color:#10254F">'+m((x.cogs+dutyT)/x.towels)+'</b></div></div>'}).join('');
 }
 function offerBestNote(){
- const per=x=>x.rev/x.towels,bv=OFFER.find(x=>x.best),cheap=OFFER.reduce((a,x)=>per(x)<per(a)?x:a),sv=59*bv.towels-bv.rev;
- return '<b>Best value</b> is '+bv.n+' ($'+bv.rev+'): it saves the most money overall ($'+sv+', '+Math.round(sv/(59*bv.towels)*100)+'% off buying single towels).'+(cheap!==bv?' '+cheap.n+' is a few cents cheaper per towel ($'+per(cheap).toFixed(2)+' against $'+per(bv).toFixed(2)+').':'');
+ const per=x=>x.rev/x.towels,save=x=>59*x.towels-x.rev,bv=OFFER.find(x=>x.best),cheap=OFFER.reduce((a,x)=>per(x)<per(a)?x:a),big=OFFER.reduce((a,x)=>save(x)>save(a)?x:a),pct=Math.round(save(bv)/(59*bv.towels)*100);
+ let t='<b>Best value</b> is '+bv.n+' ($'+bv.rev+'): '+(cheap===bv?'it has the lowest price per towel ($'+per(bv).toFixed(2)+') and saves $'+save(bv)+' ('+pct+'% off buying single towels).':'it saves $'+save(bv)+' ('+pct+'% off buying single towels).');
+ if(big!==bv)t+=' '+big.n+' saves more in total ($'+save(big)+') but costs $'+per(big).toFixed(2)+' per towel.';
+ return t;
 }
 function offerInsight(){
  const gpA=x=>x.rev-x.cogs-DUTY*x.towels,best=f=>OFFER.reduce((a,x)=>f(x)>f(a)?x:a);
@@ -1065,7 +1067,7 @@ const BLUEPRINT=[
    'Set of 4: $189.90 (was $236). Save 20%. “Save $46.10 vs buying individually.”',
    'Individual: $59.',
    'Prices are for the bath towel, the same in every colour.'],
-  ['Buy 1: $59.','Buy 2: $99 ($49.50 per towel, save $19).','Buy 3: $119 ($39.67 per towel, save $58).','Buy 4: $159 ($39.75 per towel, save $77). Best value.','Full numbers on the Offer tab.']],
+  ['Buy 1: $59.','Buy 2: $99 ($49.50 per towel, save $19).','Buy 3: $119 ($39.67 per towel, save $58). Best value.','Buy 4: $159 ($39.75 per towel, save $77).','Full numbers on the Offer tab.']],
  ['Colours offered',
   {sw:[['#FEFEFE','White',''],['#EFE6D9','Oatmeal',''],['#807E7F','Cinder Grey',''],['#3E3F43','Charcoal',''],['#456894','Denim',''],['#495533','Forest',''],['#A5BDA8','Sage',''],['#B7814D','Golden Ochre','']]},
   {sw:[['#C2BAB0','Stone grey',''],['#E0B475','Mustard',''],['#DECBCB','Blush pink',''],['#595C5D','Charcoal',''],['#21324F','Navy',''],['#97C0CD','Sky blue',''],['#C4DADF','Pale aqua',''],['#DCD6D6','Pale peach',''],['#DBDCD9','Cream','']]}],

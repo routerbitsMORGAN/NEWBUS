@@ -93,7 +93,7 @@ const ul=a=>'<ul>'+a.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
 const linkify=s=>esc(s).replace(/(https:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">link</a>');
 const ulL=a=>'<ul>'+a.map(i=>'<li>'+linkify(i)+'</li>').join('')+'</ul>';
 const pages=A.filter(x=>x.tab);
-const TABS=[{k:'brand',n:'Brand'},{k:'villain',n:'Brand Villain'},{k:'myproduct',n:'My product'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'},{k:'comp',n:'Competition research'},{k:'compare',n:'Comparing competition'},{k:'blueprint',n:'Blue-Print'},{k:'usp',n:'USP'},{k:'concepts',n:'Concepts'},{k:'campaign',n:'Campaign structure'},{k:'created',n:'Created ads'},{k:'landing',n:'Landing pages'},{k:'email',n:'Email flows'},{k:'sales',n:'Sales'},{k:'prompts',n:'Prompts'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
+const TABS=[{k:'brand',n:'Brand'},{k:'villain',n:'Brand Villain'},{k:'myproduct',n:'My product'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'},{k:'comp',n:'Competition research'},{k:'compare',n:'Comparing competition'},{k:'blueprint',n:'Blue-Print'},{k:'usp',n:'USP'},{k:'offer',n:'Offer'},{k:'concepts',n:'Concepts'},{k:'campaign',n:'Campaign structure'},{k:'created',n:'Created ads'},{k:'landing',n:'Landing pages'},{k:'email',n:'Email flows'},{k:'sales',n:'Sales'},{k:'prompts',n:'Prompts'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
 TABS.forEach(x=>{const b=document.createElement('button');b.textContent=x.n;b.onclick=()=>go(x.k);b.dataset.k=x.k;t.appendChild(b)});
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function tick(k,el){store(k,el.checked?'1':'0');el.parentNode.style.textDecoration=el.checked?'line-through':'none';el.parentNode.style.color=el.checked?'#889':''}
@@ -523,6 +523,21 @@ const PROMPTS=[
 function promptsPage(){
  const card=x=>'<div class="card" style="margin-bottom:1rem;border-left:6px solid #10254F"><span class="tag">Prompt</span><div style="font-size:1.35rem;font-weight:800;color:#10254F;margin:.5rem 0 .8rem">\u201c'+esc(x.p)+'\u201d</div><div style="margin:.4rem 0"><b>What it does:</b> '+esc(x.what)+'</div><div style="margin:.4rem 0"><b>When to use it:</b> '+esc(x.when)+'</div><div style="margin:.6rem 0 0;background:#F3F9FF;border-radius:8px;padding:.6rem .8rem"><b>Example:</b> '+esc(x.ex)+'</div></div>';
  return '<div class="card" style="margin-bottom:1rem"><h2>Prompts</h2><p style="margin:.3rem 0 0">Key phrases to type to Claude, what each one does and when to use it.</p></div>'+PROMPTS.map(card).join('');
+}
+const OFFER=[
+ {n:'Buy 1',towels:1,rev:59,cogs:12.90,gp:46.10,gbp:36.02,gm:78.1,roas:1.28},
+ {n:'Buy 2',towels:2,rev:100,cogs:22.70,gp:77.30,gbp:60.39,gm:77.3,roas:1.29},
+ {n:'Buy 3',towels:3,rev:119,cogs:32.50,gp:86.50,gbp:67.58,gm:72.7,roas:1.38}
+];
+function offerPage(){
+ const d=v=>'$'+(Number.isInteger(v)?v:v.toFixed(2));
+ const per=x=>x.rev/x.towels, save=x=>59*x.towels-x.rev;
+ const tier=(x,i)=>'<div class="card" style="margin:0;text-align:center;border-top:6px solid '+(i===2?'#D8C9AE':'#10254F')+(i===2?';box-shadow:0 0 0 2px #D8C9AE':'')+'">'+(i===2?'<div style="display:inline-block;background:#D8C9AE;color:#10254F;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .6rem;border-radius:999px;margin-bottom:.4rem">Best value</div>':'')+'<div style="font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b7a90">'+x.n+'</div><div style="font-size:2.6rem;font-weight:800;color:#10254F;margin:.2rem 0">'+d(x.rev)+'</div><div style="color:#10254F">'+x.towels+' towel'+(x.towels>1?'s':'')+' \u00b7 '+d(Math.round(per(x)*100)/100)+' each</div><div style="margin-top:.5rem;font-weight:700;color:'+(save(x)?'#2A9D8F':'#8a94a6')+'">'+(save(x)?'Save '+d(save(x))+' ('+Math.round(save(x)/(59*x.towels)*100)+'%)':'Full price')+'</div></div>';
+ const rows=[['Revenue',x=>d(x.rev)],['COGS + shipping',x=>d(x.cogs)],['Gross profit',x=>'<b>'+d(x.gp)+'</b>'],['Gross profit in GBP',x=>'\u00a3'+x.gbp.toFixed(2)],['Gross margin',x=>x.gm.toFixed(1)+'%'],['Break-even ROAS',x=>'<b>'+x.roas.toFixed(2)+'x</b>']];
+ const th='padding:.75rem 1rem;text-align:right;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:#10254F';
+ const table='<div class="card" style="margin:1rem 0;padding:0;overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:560px"><tr><th style="'+th+';text-align:left;border-top-left-radius:12px">Metric</th>'+OFFER.map((x,i)=>'<th style="'+th+(i===2?';border-top-right-radius:12px':'')+'">'+x.n+'</th>').join('')+'</tr>'+rows.map((r,i)=>'<tr style="background:'+(i%2?'#F6F8FB':'#fff')+'"><td style="padding:.7rem 1rem;font-weight:600;color:#10254F">'+r[0]+'</td>'+OFFER.map(x=>'<td style="padding:.7rem 1rem;text-align:right;font-variant-numeric:tabular-nums">'+r[1](x)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+ const notes='<div class="card" style="margin-bottom:1rem"><span class="tag">How to read it</span><ul style="margin:.5rem 0 0;padding-left:1.1rem"><li style="margin:.3rem 0"><b>Gross profit</b> = revenue minus COGS and shipping.</li><li style="margin:.3rem 0"><b>Gross margin</b> = gross profit as a share of revenue.</li><li style="margin:.3rem 0"><b>Break-even ROAS</b> = revenue \u00f7 gross profit. An ad set needs at least this return on ad spend to cover the towel and shipping. Above it, we make money on the order.</li><li style="margin:.3rem 0">Prices are in US dollars. GBP is converted at about $1 = \u00a30.78.</li><li style="margin:.3rem 0">Not included yet: import duties, payment fees and returns (including the 25% used-towel fee). The real break-even ROAS will be a little higher once these are added.</li><li style="margin:.3rem 0">Buy 1 has the highest margin. Buy 3 makes the most profit per order, but needs the highest ROAS to break even.</li></ul></div>';
+ return '<div class="card" style="margin-bottom:1rem"><h2>Offer</h2><p style="margin:.3rem 0 0">Our bath towel offer: buy 1, 2 or 3, with the unit economics behind each.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">'+OFFER.map(tier).join('')+'</div>'+table+notes;
 }
 function villainPage(){
  const big='font-family:\'Montserrat\',sans-serif;font-weight:900;line-height:1.12;color:#10254F;margin:0';
@@ -1018,7 +1033,7 @@ const BLUEPRINT=[
    'Set of 4: $189.90 (was $236). Save 20%. “Save $46.10 vs buying individually.”',
    'Individual: $59.',
    'Prices are for the bath towel, the same in every colour.'],
-  ['Not decided yet.']],
+  ['Buy 1: $59.','Buy 2: $100 ($50 per towel, save $18).','Buy 3: $119 ($39.67 per towel, save $58).','Full numbers on the Offer tab.']],
  ['Colours offered',
   {sw:[['#FEFEFE','White',''],['#EFE6D9','Oatmeal',''],['#807E7F','Cinder Grey',''],['#3E3F43','Charcoal',''],['#456894','Denim',''],['#495533','Forest',''],['#A5BDA8','Sage',''],['#B7814D','Golden Ochre','']]},
   {sw:[['#C2BAB0','Stone grey',''],['#E0B475','Mustard',''],['#DECBCB','Blush pink',''],['#595C5D','Charcoal',''],['#21324F','Navy',''],['#97C0CD','Sky blue',''],['#C4DADF','Pale aqua',''],['#DCD6D6','Pale peach',''],['#DBDCD9','Cream','']]}],
@@ -1199,6 +1214,7 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||
  if(k==='brand'){o.innerHTML=brandPage();return}
  if(k==='villain'){o.innerHTML=villainPage();return}
  if(k==='usp'){o.innerHTML=uspPage();return}
+ if(k==='offer'){o.innerHTML=offerPage();return}
  if(k==='prompts'){o.innerHTML=promptsPage();return}
  if(k==='myproduct'){o.innerHTML=myProductPage();return}
  if(k==='avatar'){o.innerHTML=avatarPage();return}
@@ -1222,5 +1238,5 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||
  if(!p.sections.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><p class="note">Nothing here yet.</p></div>';return}
  o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+p.sections.map((s,i)=>sec(s,i===0)).join('');}
 const h0=location.hash.slice(1);
-if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='comp'||h0.indexOf('cp-')===0)go('comp',h0);else if(h0==='compare')go('compare');else if(h0==='blueprint')go('blueprint');else if(h0==='concepts')go('concepts');else if(h0==='campaign'||h0==='cs-ideal')go('campaign',h0);else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(h0==='email'||h0.indexOf('ef-')===0)go('email',h0);else if(h0==='sales')go('sales');else if(h0==='villain')go('villain');else if(h0==='usp')go('usp');else if(h0==='prompts')go('prompts');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
+if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='comp'||h0.indexOf('cp-')===0)go('comp',h0);else if(h0==='compare')go('compare');else if(h0==='blueprint')go('blueprint');else if(h0==='concepts')go('concepts');else if(h0==='campaign'||h0==='cs-ideal')go('campaign',h0);else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(h0==='email'||h0.indexOf('ef-')===0)go('email',h0);else if(h0==='sales')go('sales');else if(h0==='villain')go('villain');else if(h0==='usp')go('usp');else if(h0==='offer')go('offer');else if(h0==='prompts')go('prompts');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
 </script></body></html>

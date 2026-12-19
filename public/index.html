@@ -93,7 +93,7 @@ const ul=a=>'<ul>'+a.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
 const linkify=s=>esc(s).replace(/(https:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">link</a>');
 const ulL=a=>'<ul>'+a.map(i=>'<li>'+linkify(i)+'</li>').join('')+'</ul>';
 const pages=A.filter(x=>x.tab);
-const TABS=[{k:'brand',n:'Brand'},{k:'villain',n:'Brand Villain'},{k:'myproduct',n:'My product'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'},{k:'comp',n:'Competition research'},{k:'compare',n:'Comparing competition'},{k:'blueprint',n:'Blue-Print'},{k:'usp',n:'USP'},{k:'concepts',n:'Concepts'},{k:'campaign',n:'Campaign structure'},{k:'created',n:'Created ads'},{k:'landing',n:'Landing pages'},{k:'email',n:'Email flows'},{k:'sales',n:'Sales'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
+const TABS=[{k:'brand',n:'Brand'},{k:'villain',n:'Brand Villain'},{k:'myproduct',n:'My product'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'},{k:'comp',n:'Competition research'},{k:'compare',n:'Comparing competition'},{k:'blueprint',n:'Blue-Print'},{k:'usp',n:'USP'},{k:'concepts',n:'Concepts'},{k:'campaign',n:'Campaign structure'},{k:'created',n:'Created ads'},{k:'landing',n:'Landing pages'},{k:'email',n:'Email flows'},{k:'sales',n:'Sales'},{k:'prompts',n:'Prompts'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
 TABS.forEach(x=>{const b=document.createElement('button');b.textContent=x.n;b.onclick=()=>go(x.k);b.dataset.k=x.k;t.appendChild(b)});
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function tick(k,el){store(k,el.checked?'1':'0');el.parentNode.style.textDecoration=el.checked?'line-through':'none';el.parentNode.style.color=el.checked?'#889':''}
@@ -516,6 +516,13 @@ function uspPage(){
  const shared='<div class="card" style="margin:1rem 0"><span class="tag">Shared by all three</span><ul style="list-style:none;padding:0;margin:.5rem 0 0"><li style="padding:.3rem 0">'+num(12)+'The 90-day guarantee.</li><li style="padding:.3rem 0">'+num(10)+'100% cotton.</li><li style="padding:.3rem 0">'+num(1)+'The 2.3x test.</li></ul></div>';
  const unused='<div class="card" style="margin-bottom:1rem"><span class="tag">Not used by the main three</span><ul style="list-style:none;padding:0;margin:.5rem 0 0"><li style="padding:.3rem 0">'+num(11)+num(13)+'Greek cotton and the Greek founder fit The Greek Holiday Returner best.</li><li style="padding:.3rem 0">'+num(14)+'Nine colours could help a week pack offer.</li><li style="padding:.3rem 0">'+num(15)+'Packs and travels well fits the gym and travel avatars.</li></ul></div>';
  return '<div class="card" style="margin-bottom:1rem"><h2>USP</h2><p style="margin:.3rem 0 0">All our USPs in one place, then grouped around our three main avatars.</p></div>'+all+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1rem;align-items:start">'+USPGROUPS.map(grp).join('')+'</div>'+shared+unused;
+}
+const PROMPTS=[
+ {p:'Create ads for Loutora',what:'Makes ads for Loutora in the brand style. For image ads it always uses only the two brand fonts: Montserrat for the headline and Tenor Sans for the smaller print. It also uses the brand colours (deep navy, white and sand) and our wording rules: textured, absorbent and fast-drying (never \u201crough\u201d), the 2.3x is against a fluffy towel, and no acne or antibacterial claims.',when:'Whenever you want a new ad for Loutora, especially an image ad. Add which avatar it is for (Smelly-Towel Escapee, Properly-Dry Showerer or Skin-First Mum) and the awareness stage if you know it.',ex:'Create ads for Loutora: an image ad for the Properly-Dry Showerer, solution aware.'}
+];
+function promptsPage(){
+ const card=x=>'<div class="card" style="margin-bottom:1rem;border-left:6px solid #10254F"><span class="tag">Prompt</span><div style="font-size:1.35rem;font-weight:800;color:#10254F;margin:.5rem 0 .8rem">\u201c'+esc(x.p)+'\u201d</div><div style="margin:.4rem 0"><b>What it does:</b> '+esc(x.what)+'</div><div style="margin:.4rem 0"><b>When to use it:</b> '+esc(x.when)+'</div><div style="margin:.6rem 0 0;background:#F3F9FF;border-radius:8px;padding:.6rem .8rem"><b>Example:</b> '+esc(x.ex)+'</div></div>';
+ return '<div class="card" style="margin-bottom:1rem"><h2>Prompts</h2><p style="margin:.3rem 0 0">Key phrases to type to Claude, what each one does and when to use it.</p></div>'+PROMPTS.map(card).join('');
 }
 function villainPage(){
  const big='font-family:\'Montserrat\',sans-serif;font-weight:900;line-height:1.12;color:#10254F;margin:0';
@@ -1192,6 +1199,7 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||
  if(k==='brand'){o.innerHTML=brandPage();return}
  if(k==='villain'){o.innerHTML=villainPage();return}
  if(k==='usp'){o.innerHTML=uspPage();return}
+ if(k==='prompts'){o.innerHTML=promptsPage();return}
  if(k==='myproduct'){o.innerHTML=myProductPage();return}
  if(k==='avatar'){o.innerHTML=avatarPage();return}
  if(k==='motive'){o.innerHTML=motivePage();return}
@@ -1214,5 +1222,5 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||
  if(!p.sections.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><p class="note">Nothing here yet.</p></div>';return}
  o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+p.sections.map((s,i)=>sec(s,i===0)).join('');}
 const h0=location.hash.slice(1);
-if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='comp'||h0.indexOf('cp-')===0)go('comp',h0);else if(h0==='compare')go('compare');else if(h0==='blueprint')go('blueprint');else if(h0==='concepts')go('concepts');else if(h0==='campaign'||h0==='cs-ideal')go('campaign',h0);else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(h0==='email'||h0.indexOf('ef-')===0)go('email',h0);else if(h0==='sales')go('sales');else if(h0==='villain')go('villain');else if(h0==='usp')go('usp');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
+if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='comp'||h0.indexOf('cp-')===0)go('comp',h0);else if(h0==='compare')go('compare');else if(h0==='blueprint')go('blueprint');else if(h0==='concepts')go('concepts');else if(h0==='campaign'||h0==='cs-ideal')go('campaign',h0);else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(h0==='email'||h0.indexOf('ef-')===0)go('email',h0);else if(h0==='sales')go('sales');else if(h0==='villain')go('villain');else if(h0==='usp')go('usp');else if(h0==='prompts')go('prompts');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
 </script></body></html>

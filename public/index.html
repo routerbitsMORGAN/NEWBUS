@@ -667,51 +667,13 @@ function conceptBodyAcne(){
  '<div class="card" style="margin-top:1rem;border-left:4px solid #4FA8E8"><span class="tag">Careful with</span><ul style="margin:.5rem 0 0;padding-left:1.1rem"><li style="margin:.3rem 0">Do not say it prevents or treats acne. That is a health claim and we have no proof.</li><li style="margin:.3rem 0">Dermatology sites (acne.org, mindbodygreen) warn that physical scrubs and rough towels can irritate acne-prone skin. Keep the rub gentle.</li><li style="margin:.3rem 0">“Lifts off dead skin” rests on one reply and needs our own sample tests.</li></ul></div>';
 }
 function setConcept(k){CONCEPT=k;o.innerHTML=conceptsPage();window.scrollTo(0,0)}
-const CAL=[
-['Sat 19 Dec','2026-12-19','Get the slow things moving',[['a',0],['a',1],['a',24],['a',2]]],
-['Sun 20 Dec','2026-12-20','Socials and PayPal',[['a',3],['a',4],['a',25]]],
-['Mon 21 Dec','2026-12-21','The numbers (needs the supplier\u2019s answer on duties)',[['a',20],['a',9],['a',19]]],
-['Tue 22 Dec','2026-12-22','Offer, price and the Meta connection',[['a',12],['a',6],['a',5]]],
-['Wed 23 Dec','2026-12-23','Ad rules, before any ad exists',[['a',23],['a',22],['a',26]]],
-['Thu 24 Dec','2026-12-24','Christmas Eve, a lighter day',[['a',8],['a',11]]],
-['Fri 25 Dec','2026-12-25','Christmas Day: rest. Nothing planned.',[]],
-['Sat 26 Dec','2026-12-26','Landing pages, part 1',[['a',13,'part 1 of 2',1],['a',14]]],
-['Sun 27 Dec','2026-12-27','Landing pages, part 2, and policies',[['a',13,'part 2 of 2'],['a',16]]],
-['Mon 28 Dec','2026-12-28','Checkout, payments and the 3-day engagement campaign starts',[['a',17],['a',18],['a',21,'day 1 of 3',1]]],
-['Tue 29 Dec','2026-12-29','Finish the launch ads, email flows 1 and 2, engagement day 2',[['x','Finish the launch ads | One Solution aware ad per concept (3) plus the retargeting ad, each named to the convention and pointing at its landing page.'],['a',7,'flows 1 and 2',1],['a',21,'day 2 of 3',1]]],
-['Wed 30 Dec','2026-12-30','Email flows 3 and 4, submit ads for Meta review, engagement day 3',[['x','Submit the ads for Meta review and schedule them for Fri 1 Jan | Review can take a day or more, so do not leave it to the morning.'],['a',7,'flows 3 and 4'],['a',21,'day 3 of 3']]],
-['Thu 31 Dec','2026-12-31','Test everything, then the plans',[['x','Place a test order end to end | Ad link, landing page, product page, checkout, payment, confirmation email and the pixel firing.'],['a',10],['a',15]]],
-['Fri 1 Jan','2027-01-01','LAUNCH: ads go live',[['x','Ads go live and the kill system starts checking | Watch CPMs, first spend and the first adds to cart. Let each ad spend 1.5x its TCPA before killing it.']]]
-];
-const CALLATER='After launch (the Not as important list): set up better tracking, make the Blue-Print match, build a white hat page, and create the AOV bumpers.';
-function calTick(k,el){store(k,el.checked?'1':'0');o.innerHTML=todoPage()}
-function calPage(){
- const p=A.find(x=>x.key==='todo');const asap=p.sections.find(x=>x.title==='ASAP').items;
- const kA=n=>'todo|ASAP|'+n;
- const today=new Date();const ts=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
- const done=asap.filter((x,n)=>store(kA(n))==='1').length;
- const dl=Math.round((new Date('2027-01-01T00:00:00')-new Date(ts+'T00:00:00'))/86400000);
- let h='<div class="card"><h2>Launch calendar</h2><div>Everything left on the To-Do ASAP list, day by day, from 19 Dec to launch on Fri 1 Jan 2027. '+(dl>0?'<b>'+dl+' days to launch.</b> ':'')+done+' of '+asap.length+' ASAP items ticked.</div></div>'+
- '<div class="card" style="margin-bottom:1rem;border-left:4px solid #e5a000;background:#fff8e6"><span class="tag">How it works</span><p style="margin:.5rem 0 0">Ticking a task here ticks it on the To-Do ASAP tab too, and the other way round, so it only shows what is <b>not</b> crossed off once you have ticked things. Ticks are saved in this browser only. I cannot see what you have already ticked, so every ASAP item is scheduled below. Tasks marked <b>Not on your list yet</b> are things launch needs that I added.</p></div>';
- CAL.forEach(function(d){
-  const isT=d[1]===ts;
-  h+='<div class="card" style="margin-bottom:.8rem;'+(isT?'border:2px solid #0057B8;background:#F3F9FF':'')+'"><div style="display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap"><b style="font-size:1.15rem;color:#0057B8">'+d[0]+'</b>'+(isT?'<span class="tag" style="background:#0057B8;color:#fff">Today</span>':'')+'<span style="color:#667">'+esc(d[2])+'</span></div>';
-  if(!d[3].length)h+='<p class="note" style="margin:.5rem 0 0">Nothing planned.</p>';
-  else h+='<ul style="list-style:none;padding-left:0;margin:.5rem 0 0">'+d[3].map(function(t,i){
-   let k,txt;if(t[0]==='a'){k=t[3]?'cal|part|'+d[1]+'|'+t[1]:kA(t[1]);txt=asap[t[1]];if(t[2]){const q=txt.split(' | ');q[0]+=' ('+t[2]+')';txt=q.join(' | ')}}else{k='cal|x|'+d[1]+'|'+i;txt=t[1]}
-   const c=store(k)==='1',parts=txt.split(' | ');
-   return '<li style="margin:.45rem 0;'+(c?'text-decoration:line-through;color:#889':'')+'"><label style="display:flex;gap:.6rem;align-items:flex-start;cursor:pointer"><input type="checkbox" style="margin-top:.35rem" '+(c?'checked':'')+' onchange="calTick(\''+k+'\',this)"><span><b>'+esc(parts[0])+'</b>'+(t[0]==='x'?' <span class="tag" style="background:#fff4e0;color:#8a5a00">Not on your list yet</span>':'')+(parts[1]?'<br><span style="font-size:.88rem;color:#556">'+esc(parts.slice(1).join(' | '))+'</span>':'')+'</span></label></li>'}).join('')+'</ul>';
-  h+='</div>'});
- h+='<p class="note">'+esc(CALLATER)+'</p>';
- return h}
 let TODOSUB='asap';
 function setTodoSub(k){TODOSUB=k;o.innerHTML=todoPage();window.scrollTo(0,0)}
 function todoPage(){const p=A.find(x=>x.key==='todo');
- const nav=[['asap','To-Do ASAP'],['later','Not as important'],['cal','Launch calendar']];
- if(TODOSUB==='cal')return '<div class="subnav">'+nav.map(n=>'<button class="'+(n[0]===TODOSUB?'on':'')+'" onclick="setTodoSub(\''+n[0]+'\')">'+n[1]+'</button>').join('')+'</div>'+calPage();
+ const nav=[['asap','To-Do ASAP'],['later','Not as important']];
  const cur=p.sections.filter(s=>s.group===TODOSUB);
  return '<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+
-  '<div class="subnav">'+nav.map(n=>'<button class="'+(n[0]===TODOSUB?'on':'')+'" onclick="setTodoSub(\''+n[0]+'\')">'+n[1]+(n[0]==='cal'?'':' ('+p.sections.filter(s=>s.group===n[0]).reduce((t,s)=>t+s.items.length,0)+')')+'</button>').join('')+'</div>'+
+  '<div class="subnav">'+nav.map(n=>'<button class="'+(n[0]===TODOSUB?'on':'')+'" onclick="setTodoSub(\''+n[0]+'\')">'+n[1]+' ('+p.sections.filter(s=>s.group===n[0]).reduce((t,s)=>t+s.items.length,0)+')</button>').join('')+'</div>'+
   cur.map((s,i)=>sec(s,TODOSUB==='asap'||i===0)).join('')}
 const MUSTYANGLES=[
 ['“It’s fine for a day, then the smell is back.”','This is their most common frustration, and nearly word for word.'],

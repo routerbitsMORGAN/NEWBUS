@@ -93,7 +93,7 @@ const ul=a=>'<ul>'+a.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
 const linkify=s=>esc(s).replace(/(https:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">link</a>');
 const ulL=a=>'<ul>'+a.map(i=>'<li>'+linkify(i)+'</li>').join('')+'</ul>';
 const pages=A.filter(x=>x.tab);
-const TABS=[{k:'brand',n:'Brand'},{k:'myproduct',n:'My product'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'},{k:'comp',n:'Competition research'},{k:'compare',n:'Comparing competition'},{k:'blueprint',n:'Blue-Print'},{k:'concepts',n:'Concepts'},{k:'campaign',n:'Campaign structure'},{k:'created',n:'Created ads'},{k:'landing',n:'Landing pages'},{k:'email',n:'Email flows'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
+const TABS=[{k:'brand',n:'Brand'},{k:'myproduct',n:'My product'},{k:'avatar',n:'All avatars'},{k:'motive',n:'Buying motivator'},{k:'soph',n:'Market sophistication'},{k:'comp',n:'Competition research'},{k:'compare',n:'Comparing competition'},{k:'blueprint',n:'Blue-Print'},{k:'concepts',n:'Concepts'},{k:'campaign',n:'Campaign structure'},{k:'created',n:'Created ads'},{k:'landing',n:'Landing pages'},{k:'email',n:'Email flows'},{k:'sales',n:'Sales'}].concat(pages.map(p=>({k:p.key,n:p.tab})));
 TABS.forEach(x=>{const b=document.createElement('button');b.textContent=x.n;b.onclick=()=>go(x.k);b.dataset.k=x.k;t.appendChild(b)});
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function tick(k,el){store(k,el.checked?'1':'0');el.parentNode.style.textDecoration=el.checked?'line-through':'none';el.parentNode.style.color=el.checked?'#889':''}
@@ -1121,6 +1121,31 @@ function efSet(k,a){store('ef|'+k,JSON.stringify(a))}
 function efSave(k,i,f,v){const a=efGet(k);a[i][f]=v;efSet(k,a)}
 function efAdd(k){const a=efGet(k);a.push({when:'',subject:'',preview:'',body:''});efSet(k,a);emailPage(k)}
 function efDel(k,i){if(!confirm('Delete this email?'))return;const a=efGet(k);a.splice(i,1);efSet(k,a);emailPage(k)}
+const SALES=[
+['Jan','January Sale','From Fri 1 Jan, about 2 weeks','UK and US','New year, new bathroom.'],
+['Feb','Valentine\u2019s Day','To Sun 14 Feb','UK and US','Gifting moment. Needs a two-towel set (not decided yet).'],
+['Mar','Mother\u2019s Day','To Sun 7 Mar (UK Mothering Sunday)','UK only','The US date is different (Sun 9 May), so it only matters if we sell in the US.'],
+['Mar / Apr','Easter weekend','Good Friday, Easter Saturday and Easter Monday. 2027: Fri 26 to Mon 29 Mar (Easter Sunday is 28 Mar)','UK and US','In 2027 Easter lands in March. In other years it falls in April. Good Friday and Easter Monday are UK bank holidays.'],
+['May','Spring Bank Holiday weekend','Late May. 2027: Sat 29 to Mon 31 May','UK only','UK bank holiday, so UK only.'],
+['Jun','Father\u2019s Day','To Sun 20 Jun','UK and US','Same date in the UK and the US.'],
+['Jul','Fourth of July','Sun 4 Jul','US only','Only works if we sell in the US.'],
+['Jul','Summer Sale','Mid to late July','UK and US',''],
+['Aug','End of Summer Clearance','Late August. 2027: around the UK Summer Bank Holiday, Sat 28 to Mon 30 Aug','UK and US','A clearance, so check it against the discount rule above before we commit.'],
+['Sep','Labour Day','Mon 6 Sep (US Labor Day)','US only','Only works if we sell in the US.'],
+['Oct','No sale','','','Left empty on purpose: it is just before Black Friday.'],
+['Nov','Black Friday','Fri 26 Nov. Runs Mon 22 to Mon 29 Nov (Cyber Monday)','UK and US','The one sale where we discount.'],
+['Dec','Christmas Sale','1 to 20 Dec','UK and US','Gifting moment. Needs a two-towel set (not decided yet).'],
+['Dec','End of Year Clearance','26 to 31 Dec','UK and US','A clearance, so check it against the discount rule above before we commit.']
+];
+function salesPage(){
+ const col={'UK only':'#0057B8','UK and US':'#2e8b57','US only':'#b5651d'};
+ const td='padding:.55rem .6rem;border-top:1px solid var(--line);vertical-align:top';
+ return '<div class="card"><h2>Sales</h2><div>Every sale day we plan to run, in calendar order (dates are for 2027), and whether it is UK only or UK and US.</div></div>'+
+ '<div class="card" style="margin-bottom:1rem;border-left:4px solid #e5a000;background:#fff8e6"><span class="tag">Discount rule (owner, 19 Dec 2026)</span><p style="margin:.5rem 0 0">We really only want to <b>discount Black Friday</b>, to keep our high-end business look. Every other sale day is a seasonal moment, not a price cut. What each one offers instead is still to decide.</p></div>'+
+ '<div class="card wide" style="margin-bottom:1rem"><table style="width:100%;border-collapse:collapse"><tr style="text-align:left;color:var(--blue);font-size:.85rem"><th style="padding:.4rem .6rem">Month</th><th style="padding:.4rem .6rem">Sale day</th><th style="padding:.4rem .6rem">Date (2027)</th><th style="padding:.4rem .6rem">Market</th><th style="padding:.4rem .6rem">Discount?</th><th style="padding:.4rem .6rem">Notes</th></tr>'+
+ SALES.map(r=>{const none=r[1]==='No sale',bf=r[1]==='Black Friday';return '<tr'+(none?' style="color:var(--muted);background:#fafbfd"':bf?' style="background:#eef5ff"':'')+'><td style="'+td+';white-space:nowrap">'+esc(r[0])+'</td><td style="'+td+';font-weight:700">'+esc(r[1])+'</td><td style="'+td+'">'+esc(r[2])+'</td><td style="'+td+';white-space:nowrap">'+(r[3]?'<span class="tag" style="background:'+col[r[3]]+';color:#fff">'+esc(r[3])+'</span>':'')+'</td><td style="'+td+';white-space:nowrap">'+(none?'':bf?'<b>Yes</b>':'No')+'</td><td style="'+td+';color:var(--muted)">'+esc(r[4])+'</td></tr>'}).join('')+
+ '</table></div><p class="note">UK first, US second (US not confirmed yet). Dates are worked out for 2027 and need rechecking each year. The offers, prices and gift rules for each sale are not decided yet.</p>';
+}
 function emailPage(open){
  location.hash='email';
  o.innerHTML='<div class="card"><h2>Email flows</h2><div>Click a flow to fold it open. Type each email; it saves as you type.</div></div>'+
@@ -1149,6 +1174,7 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||
  if(k==='created'){createdPage(sub);return}
  if(k==='landing'){landingPage(sub);return}
  if(k==='email'){emailPage(sub);return}
+ if(k==='sales'){o.innerHTML=salesPage();return}
  const p=A.find(x=>x.key===k);
  if(p.swipes&&!p.swipes.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div><div class="card"><p class="note">No ads saved yet. Towel ads worth learning from (Onsen, Parachute, Brooklinen) will go here.</p></div>';return}
  if(p.swipes){const cur=p.swipes.find(x=>x.key===sub)||p.swipes[0];
@@ -1157,5 +1183,5 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||
  if(!p.sections.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><p class="note">Nothing here yet.</p></div>';return}
  o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+p.sections.map((s,i)=>sec(s,i===0)).join('');}
 const h0=location.hash.slice(1);
-if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='comp'||h0.indexOf('cp-')===0)go('comp',h0);else if(h0==='compare')go('compare');else if(h0==='blueprint')go('blueprint');else if(h0==='concepts')go('concepts');else if(h0==='campaign')go('campaign');else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(h0==='email'||h0.indexOf('ef-')===0)go('email',h0);else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
+if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='comp'||h0.indexOf('cp-')===0)go('comp',h0);else if(h0==='compare')go('compare');else if(h0==='blueprint')go('blueprint');else if(h0==='concepts')go('concepts');else if(h0==='campaign')go('campaign');else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(h0==='email'||h0.indexOf('ef-')===0)go('email',h0);else if(h0==='sales')go('sales');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
 </script></body></html>

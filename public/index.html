@@ -1364,6 +1364,23 @@ function expAdd(){
  store('dtc-expenses-extra',JSON.stringify(a));expensesPage();
 }
 function expDel(id){if(!confirm('Delete this expense?'))return;store('dtc-expenses-extra',JSON.stringify(expExtra().filter(x=>x.id!==id)));expensesPage()}
+/* Money Paid In: transfers from the Routerbits business account. Newest first. The name is built from the date, so every transfer is named the same way. */
+const PAIDIN=[
+ {date:'2026-12-22',pence:15000},
+ {date:'2026-12-18',pence:300}
+];
+const paidDay=iso=>{const d=new Date(iso+'T00:00:00Z'),f=x=>d.toLocaleDateString('en-GB',Object.assign({timeZone:'UTC'},x));return f({weekday:'short'})+' '+f({day:'numeric'})+' '+d.toLocaleDateString('en-US',{timeZone:'UTC',month:'short'})+' '+f({year:'numeric'})};
+const expNav=cur=>'<div class="subnav">'+[['expenses','Expenses'],['money-paid-in','Money Paid In']].map(n=>'<button class="'+(n[0]===cur?'on':'')+'" onclick="go(\'expenses\',\''+n[0]+'\')">'+n[1]+'</button>').join('')+'</div>';
+function paidInPage(){
+ const td='padding:.55rem .6rem;border-top:1px solid var(--line);vertical-align:top',th='padding:.4rem .6rem';
+ const rows=PAIDIN.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0),total=rows.reduce((t,r)=>t+r.pence,0);
+ o.innerHTML=expNav('money-paid-in')+'<div class="card"><h2>Money Paid In</h2><div>Money paid into this business account from Routerbits. Newest at the top.</div></div>'+
+ '<div class="card" style="margin-bottom:1rem;border-left:4px solid #c33;background:#fff5f5"><span class="tag">Rule</span><p style="margin:.5rem 0 0;font-weight:700">Only send money to the new business from the business bank account, never personal.</p></div>'+
+ '<div class="card wide" style="margin-bottom:1rem"><table style="width:100%;border-collapse:collapse"><tr style="text-align:left;color:var(--blue);font-size:.85rem"><th style="'+th+'">Date transferred</th><th style="'+th+'">Name</th><th style="'+th+';text-align:right">Amount</th></tr>'+
+ rows.map(r=>'<tr><td style="'+td+';white-space:nowrap">'+paidDay(r.date)+'</td><td style="'+td+';font-weight:700">Routerbits to Loutora - '+paidDay(r.date)+'</td><td style="'+td+';text-align:right;font-weight:700;white-space:nowrap">'+expMoney(r.pence)+'</td></tr>').join('')+
+ '<tr style="background:#e6f0ff"><td colspan="2" style="'+td+';text-align:right;font-weight:700;font-size:1.15rem">Total paid in</td><td style="'+td+';text-align:right;font-weight:700;font-size:1.25rem;color:var(--blue);white-space:nowrap">'+expMoney(total)+'</td></tr></table></div>'+
+ '<p class="note">Every transfer is named the same way: Routerbits to Loutora - day and date. All amounts are in \u00a3.</p>';
+}
 function expensesPage(){
  const pg=A.find(x=>x.key==='expenses');
  const rows=EXPENSES.map(r=>Object.assign({},r)).concat(expExtra().map(r=>Object.assign({},r,{label:expDate(r.date),mine:true})));
@@ -1376,7 +1393,7 @@ function expensesPage(){
  const total=once+yr+monPaid;
  const td='padding:.55rem .6rem;border-top:1px solid var(--line);vertical-align:top',th='padding:.4rem .6rem';
  const fin='padding:.6rem .6rem;border-top:1px solid var(--line);text-align:right;font-weight:700';
- o.innerHTML='<div class="card"><h2>'+esc(pg.name)+'</h2><div>'+esc(pg.tagline)+'</div></div>'+
+ o.innerHTML=expNav('expenses')+'<div class="card"><h2>'+esc(pg.name)+'</h2><div>'+esc(pg.tagline)+'</div></div>'+
  pg.sections.map(s=>'<div class="card" style="margin-bottom:1rem;border-left:4px solid #e5a000;background:#fff8e6"><span class="tag">'+esc(s.title)+'</span>'+s.items.map(i=>'<p style="margin:.5rem 0 0">'+esc(i)+'</p>').join('')+'</div>').join('')+
  '<div class="card" style="margin-bottom:1rem"><span class="tag">Add an expense</span><div style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:flex-end;margin-top:.6rem">'+
  '<div style="flex:2;min-width:220px"><label for="exp-name">What is it?</label><input id="exp-name" style="width:100%" placeholder="e.g. Logo design"></div>'+
@@ -1428,7 +1445,7 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||
  if(k==='landing'){landingPage(sub);return}
  if(k==='email'){emailPage(sub);return}
  if(k==='sales'){o.innerHTML=salesPage();return}
- if(k==='expenses'){expensesPage();return}
+ if(k==='expenses'){if(sub==='money-paid-in')paidInPage();else expensesPage();return}
  const p=A.find(x=>x.key===k);
  if(p.swipes&&!p.swipes.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div><div class="card"><p class="note">No ads saved yet. Towel ads worth learning from (Onsen, Parachute, Brooklinen) will go here.</p></div>';return}
  if(p.swipes){const cur=p.swipes.find(x=>x.key===sub)||p.swipes[0];
@@ -1437,5 +1454,5 @@ function go(k,sub){document.querySelector('main').style.maxWidth=(k==='avatar'||
  if(!p.sections.length){o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><p class="note">Nothing here yet.</p></div>';return}
  o.innerHTML='<div class="card"><h2>'+esc(p.name)+'</h2><div>'+esc(p.tagline)+'</div></div>'+p.sections.map((s,i)=>sec(s,i===0)).join('');}
 const h0=location.hash.slice(1);
-if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='comp'||h0.indexOf('cp-')===0)go('comp',h0);else if(h0==='compare')go('compare');else if(h0==='blueprint')go('blueprint');else if(h0==='concepts')go('concepts');else if(h0==='campaign'||h0==='cs-ideal')go('campaign',h0);else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(h0==='email'||h0.indexOf('ef-')===0)go('email',h0);else if(h0==='sales')go('sales');else if(h0==='villain')go('villain');else if(h0==='usp')go('usp');else if(h0==='offer'||h0==='offer-uk')go('offer',h0);else if(h0==='prompts')go('prompts');else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
+if(h0==='brand')go('brand');else if(h0==='myproduct')go('myproduct');else if(h0==='avatar')go('avatar');else if(h0==='motive')go('motive');else if(h0==='soph')go('soph');else if(h0==='comp'||h0.indexOf('cp-')===0)go('comp',h0);else if(h0==='compare')go('compare');else if(h0==='blueprint')go('blueprint');else if(h0==='concepts')go('concepts');else if(h0==='campaign'||h0==='cs-ideal')go('campaign',h0);else if(h0==='created'||h0.indexOf('cr-')===0)go('created',h0);else if(h0==='landing'||h0.indexOf('lp-')===0)go('landing',h0);else if(h0==='email'||h0.indexOf('ef-')===0)go('email',h0);else if(h0==='sales')go('sales');else if(h0==='villain')go('villain');else if(h0==='usp')go('usp');else if(h0==='offer'||h0==='offer-uk')go('offer',h0);else if(h0==='prompts')go('prompts');else if(h0==='money-paid-in')go('expenses',h0);else if(pages.some(p=>p.key===h0))go(h0);else if(A.some(p=>p.swipes&&p.swipes.some(w=>w.key===h0)))go('swipe',h0);else go('brand');
 </script></body></html>

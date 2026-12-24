@@ -1346,6 +1346,7 @@ function salesPage(){
 }
 /* Expenses tab: table + totals. Seed rows live here (money in pence, so the sums are exact); rows added on the page are saved in this browser only. */
 const EXPENSES=[
+ {id:'e6',paidBy:'lt',name:'Business phone number',type:'monthly',pence:167,date:'2026-12-24',label:'24 Dec 2026',note:'Monthly. The new work phone number for the business.'},
  {id:'e5',paidBy:'rb',name:'Domain: Loutora business domain',type:'yearly',pence:2999,date:'2026-12-22',label:'22 Dec 2026',note:'Bought at names.co.uk. Renews annually (it is our new business domain). Paid yearly, not monthly, so it is not in the monthly total. Renewal price not noted yet.'},
  {id:'e4',paidBy:'lt',name:'Shopify',type:'monthly',pence:1500,paidPence:100,date:'2026-12-05',label:'About 5 Dec 2026',note:'\u00a31 paid so far (around 5 Dec 2026). Now \u00a315 per month because the domain was registered (price updated 22 Dec 2026). The \u00a315 is not paid yet: it starts from the next billing date, a month after the \u00a31 was paid (about 5 Jan 2027). It was going to be \u00a31 for the first 3 months, then about \u00a325.'},
  {id:'e1',paidBy:'rb',name:'Domain: thedrytowelcompany.com (with Domain Proxy privacy)',type:'once',pence:3959,date:'2026-12-01',label:'Dec 2026',note:'Bought at names.co.uk. Paid once for the first year. It no longer renews annually, so this is a one-off and not in the monthly total.'},
